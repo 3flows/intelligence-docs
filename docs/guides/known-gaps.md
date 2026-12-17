@@ -42,7 +42,20 @@ There's no evaluation API in the library. The samples have a small harness (`_sh
 
 ## Versions
 
-**Intelligence names the exact Platform version it needs.** `@3flows/intelligence@0.9.0` depends on `@3flows/platform@0.9.0`. An application that asks for another Platform version gets two Platforms in `node_modules`, and services registered in one aren't found by the other. Pin both.
+**Intelligence names the exact Platform version it needs.** `@3flows/intelligence@0.9.7` depends on `@3flows/platform@0.9.6` (`0.9.0` on `0.9.0`). An application that asks for another Platform version gets two Platforms in `node_modules`, and services registered in one aren't found by the other. Pin both.
+
+## AI gateway
+
+- **No admin UI** for the control plane yet: its routes are the interface.
+- **Shared budgets are soft across cells.** A cell learns what the others spent when it is published again
+  (`publishing.reconcile`); between two publications the cells together can spend more than the limit. Within a cell,
+  on a shared KV, a budget is exact.
+- **Budgets per person, session or run** aren't part of the control plane's alerts (its totals aren't kept per
+  those).
+- **Redaction is by patterns** (e-mail addresses, IBANs, card numbers, phone numbers, secret-looking tokens): what
+  they don't match goes upstream as it is.
+- **No file inputs** through the gateway: pass their text.
+- **Without a recording store**, a data plane's usage outbox is in memory: what wasn't sent is lost at a restart.
 
 ## Local models
 

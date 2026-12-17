@@ -41,6 +41,7 @@ prompts:
 | [`chatbots`](./chatbots.md) | Configured assistants with their own sessions |
 | [`skills` and `agents`](./skills-and-agents.md) | Agents, and the instructions and tools they work with |
 | [`tracers`](./tracers.md) | Where traces go |
+| [`gateways`](./gateways.md) | An AI gateway: a data plane, or a control plane |
 | `intelligence` | Validation and policy, see below |
 
 Workflows have no section: they're defined in code.

@@ -106,6 +106,7 @@ const sidebars = {
       label: 'Release 0.9',
       collapsed: true,
       items: [
+        'whats-new-0.9.7',
         'whats-new-0.9',
         'migration-0.8-to-0.9'
       ]
@@ -128,6 +129,7 @@ const sidebars = {
         'concepts/agent-cards',
         'concepts/ag-ui-and-ui-tools',
         'concepts/collections',
+        'concepts/ai-gateway',
         'concepts/retrieval',
         'concepts/modalities',
         'concepts/responsibility'
@@ -173,6 +175,7 @@ const sidebars = {
         'configuration/prompts',
         'configuration/chatbots',
         'configuration/skills-and-agents',
+        'configuration/gateways',
         'configuration/tracers'
       ]
     }

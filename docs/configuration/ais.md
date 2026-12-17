@@ -95,6 +95,7 @@ Capabilities: `chat`, `streaming`, `structured`, `tools`, `vision`, `embedding`,
 | `azureai`, `azure-openai` | set `endpoint` | as `openai` |
 | `anthropic` | `https://api.anthropic.com/v1` | chat, streaming, structured, tools |
 | `typesafe`, `jev` | `https://api.typesafe.ai/v1` | choice, score, noul |
+| `gateway` | `connection.service`, `connection.path`: an [AI gateway](./gateways.md) | chat, streaming, structured, tools, vision, reasoning; `embedding`, `reranking` where configured |
 
 Any other value `x` looks for a class registered as `@Register('x', 'ai')`. See [Writing a provider](../guides/custom-provider.md).
 
