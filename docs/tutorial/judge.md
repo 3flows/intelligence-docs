@@ -6,9 +6,25 @@ title: 6. Judge
 
 **Where we are:** tickets are routed and tagged.
 
-**The problem:** *"My race is on Saturday and the wheel still hasn't arrived"* waits behind *"Do you sell bells?"*. And a customer writing for the third time about the same derailleur isn't in a hurry by any deadline, but is about to leave. The team needs to know two more things: **is it urgent?** and **how does the customer feel?**
+**What we want:** two more things about every ticket: **is it urgent?** and **how frustrated is the customer?** *"My race is on Saturday and the wheel still hasn't arrived"* shouldn't wait behind *"Do you sell bells?"*, and a customer writing for the third time about the same derailleur is about to leave.
 
-## The solution: `check()` and `score()`
+## The obvious way
+
+Ask for yes or no, and for a number:
+
+```ts title="triage.ts (the obvious way)"
+const urgent = (await chat.question('Is this ticket urgent? Answer yes or no.').answer()).text?.includes('yes');
+const frustration = parseInt((await chat.question('How frustrated is the customer, 1 to 10?').answer()).text ?? '');
+```
+
+## Where it breaks
+
+- *"No, it's not urgent: yes, the race matters, but…"* includes `yes`.
+- *"I'd say about 7/10."* is `NaN` for `parseInt` once the model starts with a word, and *"7"* the next time.
+- Ask twice: 6, then 8. Nobody said what a 6 is, so the model makes up a scale per call.
+- And nothing records **why**. When the team disagrees with a score, there's nothing to look at.
+
+## The concept: `check()` and `score()`
 
 A yes-or-no question gets a boolean. A question on a scale gets a number. Both are new lines in `triage.ts`:
 
@@ -72,7 +88,7 @@ Use scores to **sort and threshold**, not as measurements. *"Frustration of 7 an
 
 With a native decision model (like TypeSafe's `jev`, see [Local and alternative models](../guides/local-models.md#decision-models)), `check` gets a calibrated probability instead of a generated answer, and `.threshold(0.8)` sets where *yes* begins. The code that reads `urgent.value` doesn't change.
 
-## Run it
+## Try it
 
 ```sh
 yarn step:06

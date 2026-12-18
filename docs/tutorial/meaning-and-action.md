@@ -7,9 +7,26 @@ sidebar_label: 8. Meaning and action
 
 **Where we are:** every ticket has a triage record: department, topics, urgency, frustration, facts.
 
-**The problem:** the team wants a queue per department, with the important tickets first. What's *important*? It's tempting to ask the model: *"Is this ticket high priority?"* But then a business rule hides inside a prompt, can't be unit-tested, and changes whenever the model does.
+**What we want:** a queue per department, with the important tickets first.
 
-## The solution: rules in code, fed by decisions
+## The obvious way
+
+It's tempting to ask the model, since it already read the ticket:
+
+```ts title="triage.ts (the obvious way)"
+const priority = await inference().check('high-priority').instructions('Is this ticket high priority?').state(ticket).decide();
+```
+
+## Where it breaks
+
+*Important* is a business rule: urgent tickets first, then frustrated customers, then the rest. Asked as a
+question, the rule hides inside a prompt:
+
+- **It can't be unit-tested.** There's no input for which you know what *high priority* must be.
+- **It changes whenever the model does**, or the prompt, without anyone changing the rule.
+- **It can't be explained.** *"Why is this ticket on top?"* — *"The model thought so."*
+
+## The concept: rules in code, fed by decisions
 
 The model delivers what the text means. What the business does with that is a rule, and rules are code:
 
@@ -67,7 +84,7 @@ This is the most useful design rule for AI features: **keep the part that can be
 
 Look at `triage.ts` now: department options with descriptions, a list of topics, a definition of urgent, an anchored scale, a schema of facts, and one rule. Everything the model decides about a ticket, and what we do with it, in about 80 lines. That's the file the team reviews, and the file Part 5 will measure and improve.
 
-## Run it
+## Try it
 
 ```sh
 yarn step:08

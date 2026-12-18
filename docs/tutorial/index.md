@@ -38,8 +38,8 @@ You won't be handed a concept and told to use it. Every chapter follows the path
 5. **In production**, where it matters: what changes when it's live.
 6. **Reviewer's view.** What a human needs to understand to approve the change, in a few lines.
 
-_The chapters are being moved to this pattern part by part; Part 1 is done. The others still follow the earlier one:
-where we are, the problem, the solution, run it, test it, reviewer's view._
+_The chapters are being moved to this pattern part by part; Parts 1 to 4 are done. The others still follow the earlier
+one: where we are, the problem, the solution, run it, test it, reviewer's view._
 
 ## The journey
 

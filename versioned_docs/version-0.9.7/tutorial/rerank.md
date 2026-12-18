@@ -6,9 +6,21 @@ title: 15. Rerank
 
 **Where we are:** every chat turn retrieves four help center passages.
 
-**The problem:** *"My e-bike battery drains fast in winter"* retrieves two passages about charging, one about the warranty, and, in fifth place, the one that answers it: *"Batteries lose up to 30% of range below 5 °C."* Vector search found it, but ranked it too low to make the cut.
+**What we want:** the passage that answers the question among those the model gets.
 
-## The solution: `reranker()`
+## The obvious way
+
+Retrieve more: `limit: 10` instead of 4, so the right passage is surely among them.
+
+## Where it breaks
+
+*"My e-bike battery drains fast in winter"* retrieves two passages about charging, one about the warranty, and,
+in fifth place, the one that answers it: *"Batteries lose up to 30% of range below 5 °C."* With four it's missing.
+
+With ten it's there, along with six that aren't: more tokens per turn, and an answer that mixes charging advice into
+a question about cold. Vector search finds what's similar; it doesn't know what answers.
+
+## The concept: `reranker()`
 
 Vector search compares two vectors, computed separately. A **reranker** is a model that reads the question and each candidate *together*, and scores how well the candidate answers the question. It's slower, so it doesn't search; it sorts a short list:
 
@@ -60,7 +72,7 @@ ais:
 
 The model name contains `rerank`, so Intelligence infers the capability. The chat handler doesn't change at all: it still asks the help center for four passages.
 
-## Run it
+## Try it
 
 ```sh
 export JINA_API_KEY=<your key>
@@ -92,7 +104,7 @@ test('the reranker decides the order of the candidates', async () => {
 });
 ```
 
-## Is it worth it?
+## In production: is it worth it?
 
 A reranker adds a call, some latency and some cost per turn. Add it when you can see the problem: the right passage is usually among the candidates, but not at the top. The evaluation in [chapter 18](./judge-the-answers.md) measures retrieval; if vector search already finds the right article, skip the reranker.
 

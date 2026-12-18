@@ -6,9 +6,20 @@ title: 13. Embeddings
 
 **Where we are:** an assistant that chats, looks up orders and reads attachments.
 
-**The problem:** Velo has a help center with forty articles: returns, warranty, brake maintenance, e-bike batteries. The assistant knows none of it. And searching it by keyword fails: *"how do I get my money back"* doesn't contain the word *refund*.
+**What we want:** the help center (forty articles: returns, warranty, brake maintenance, e-bike batteries) searchable by what a question means.
 
-## The solution: search by meaning
+## The obvious way
+
+Search by keyword, or, simpler still, paste every article into every prompt.
+
+## Where it breaks
+
+- *"How do I get my money back?"* doesn't contain the word *refund*. Neither does *"Can I send the helmet back?"*
+  Keyword search finds nothing, and synonyms lists never end.
+- Forty articles in every prompt: thousands of tokens per turn, slower answers, and the model reads past the one that
+  matters.
+
+## The concept: search by meaning
 
 An **embedding** turns text into a vector, a list of numbers, such that texts with similar meaning get similar vectors. Search then means: embed the question, find the nearest passages. See [Retrieval](../concepts/retrieval.md).
 
@@ -124,7 +135,7 @@ https:
         basepath: /help-center
 ```
 
-## Run it
+## Try it
 
 ```sh
 yarn step:13
@@ -158,7 +169,7 @@ test('imports the help center and finds passages by their vectors', async () => 
 
 Whether search finds the right article for *real* questions is an evaluation question; chapter 18 measures it.
 
-## Two rules to keep
+## In production: two rules to keep
 
 - **The same embedding model for indexing and search.** Vectors from different models aren't comparable. Changing `model` under `embeddings` means re-importing everything.
 - **The index must follow the articles.** When an article changes, its passages must be re-embedded. In production, a [pipeline](https://3flows.github.io/platform-docs/docs/tutorial/pipelines) triggered by the CMS is the right shape.

@@ -6,9 +6,25 @@ title: 10. Stream
 
 **Where we are:** customers chat with the assistant per ticket.
 
-**The problem:** an answer takes three to five seconds, and the chat shows a spinner the whole time. Models generate text token by token; the first words are ready after a fraction of a second.
+**What we want:** the first words of the answer in the chat as soon as the model has them.
 
-## The solution: `stream()`
+## The obvious way
+
+That's the `chat` handler: wait for the answer, then return it. The page shows a spinner meanwhile.
+
+## Where it breaks
+
+```sh
+yarn step:09
+time curl -s -X POST localhost:3000/chat -H 'Content-Type: application/json' \
+  -d '{"ticketId":"<id>","message":"My front brake squeaks. What can I do?"}'
+```
+
+Three to five seconds of nothing, then the whole answer at once. Models generate text token by token, and the first
+words were ready after a fraction of a second; the handler held them back. To a customer, a spinner for four seconds
+feels broken.
+
+## The concept: `stream()`
 
 `stream()` is the other terminal verb of `chat()`. It takes the same chain as `answer()`, and returns the answer as a stream of events instead of one response:
 
@@ -64,7 +80,7 @@ routes(): Route {
 
 The turn is stored as in `chat`, only later: when the last piece has been sent. If the customer closes the page halfway, the stream is aborted and nothing is stored.
 
-## Run it
+## Try it
 
 ```sh
 yarn step:10

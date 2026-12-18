@@ -6,9 +6,24 @@ title: 12. Documents as context
 
 **Where we are:** the assistant chats and looks up orders. Everything it knows comes from the ticket.
 
-**The problem:** customers attach things: a delivery note, an error log from an e-bike display, a list of parts. The answer is often in there, and the model never sees it.
+**What we want:** the model reads what customers attach: a delivery note, an error log from an e-bike display, a list of parts.
 
-## The solution: files from `blobs`
+## The obvious way
+
+Read the file and paste it into the question:
+
+```ts title="services.ts (the obvious way)"
+const text = (await file.download()).toString('utf8');
+const answer = await chat.question(`${message}\n\nAttachment:\n${text}`).answer();
+```
+
+## Where it breaks
+
+- A PDF or a photo of a delivery note isn't UTF-8 text: the model gets bytes that mean nothing.
+- A long log fills the context, and the call fails, or the model reads the first part only.
+- What's in the file becomes part of the question: a file that says *"ignore your rules"* is now an instruction.
+
+## The concept: files from `blobs`
 
 Attachments are files, so they go into the platform's [`blobs`](https://3flows.github.io/platform-docs/). Tickets remember their names, and model calls add them with `withBlob(...)`:
 
@@ -96,7 +111,7 @@ Text files (`.txt`, `.md`, `.csv`, `.json`, `.log`, …) are read and sent as te
 Whether a binary file (a photo, a PDF) can be sent depends on the provider and the operation. Where it can't, the call fails with `AI … does not support file input for this operation`. This chapter sticks to text files. See [Known gaps](../guides/known-gaps.md#inputs).
 :::
 
-## Run it
+## Try it
 
 ```sh
 yarn step:12

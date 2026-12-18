@@ -6,9 +6,25 @@ title: 14. Answer from knowledge
 
 **Where we are:** the help center is searchable by meaning.
 
-**The problem:** Ada asks the assistant *"Can I still return the helmet? I bought it five weeks ago."* It answers confidently, with a return period it made up. The real one is 30 days, and it's in the help center.
+**What we want:** answers from the help center, with the article they came from.
 
-## The solution: retrieval-augmented generation
+## The obvious way
+
+The chat has a search now. Tell the model to stick to the help center:
+
+```ts title="services.ts (the obvious way)"
+.instructions('Only answer from the Velo help center.')
+```
+
+## Where it breaks
+
+Ada asks *"Can I still return the helmet? I bought it five weeks ago."* The assistant answers confidently,
+with a return period it made up. The real one is 30 days, and it's in the help center.
+
+An instruction can't make a model know a text it was never given. Told to answer from the help center, it answers
+from what it believes the help center says.
+
+## The concept: retrieval-augmented generation
 
 Before the model answers, we **retrieve** the passages most relevant to the question and send them along. The model then answers from them, not from its imagination. That's RAG, and it's three lines on top of the last chapter:
 
@@ -66,7 +82,7 @@ prompts:
       - Keep answers short.
 ```
 
-## Run it
+## Try it
 
 ```sh
 yarn step:14

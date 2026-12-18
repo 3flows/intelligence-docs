@@ -6,11 +6,30 @@ title: 11. Act
 
 **Where we are:** customers chat with an assistant that knows their ticket.
 
-**The problem:** the most common question is *"Where's my order?"*, and the assistant can't answer it. The order status is in the shop's `OrdersService`, not in the ticket. The model makes up something plausible, or says it doesn't know.
+**What we want:** the assistant answers *"Where's my order?"*, the question customers ask most.
 
-## The solution: tools
+## The obvious way
 
-A **tool** is a function the model may ask us to call. The model doesn't run anything: it says *"call `lookupOrder` with `{ orderNumber: 'A-1042' }`"*, Intelligence runs it, sends the result back, and the model answers with the facts. See [Tools](../concepts/tools.md).
+Put the customer's orders into the conversation, so the model knows them:
+
+```ts title="services.ts (the obvious way)"
+const orders = await trigger.context.doc().collection('orders').find({ email: ticket.email }).all();
+const answer = await chat.with(orders).messages(history).answer();
+```
+
+## Where it breaks
+
+- **Every turn sends every order**, whether the customer asks about orders or about brakes: tokens, cost, and data
+  that leaves the system for no reason.
+- **It still can't act.** *"Cancel the helmet"* needs a call, not a text.
+- The next idea, *let the model look up an order by its number*, is worse: a customer who types someone else's order
+  number gets someone else's order.
+
+Without either, the model makes up something plausible, or says it doesn't know.
+
+## The concept: tools
+
+A **tool** is a function the model may ask us to call. The model doesn't run anything: it says *"call `lookupOrder` with `{ number: 'A-1042' }`"*, Intelligence runs it, sends the result back, and the model answers with the facts. See [Tools](../concepts/tools.md).
 
 On the platform, the obvious tools already exist: service handlers. They have a name, a description and an input schema, which is exactly what a model needs. Here's the orders service, standing in for the shop's order system (in the sample, `seedOrders` loads three orders):
 
@@ -125,7 +144,7 @@ prompts:
       If the customer asks about an order, look it up. Never guess an order's status.
 ```
 
-## Run it
+## Try it
 
 ```sh
 yarn step:11

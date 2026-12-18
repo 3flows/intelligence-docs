@@ -6,9 +6,28 @@ title: 7. Extract
 
 **Where we are:** four decisions per ticket: department, topics, urgency, frustration.
 
-**The problem:** agents still open every ticket to copy the order number and the product into the shop system, and to write a one-line summary for the queue.
+**What we want:** the order number, the product and a one-line summary of every ticket as fields, so nobody copies them by hand into the shop system any more.
 
-## The solution: `extract()`
+## The obvious way
+
+Ask for JSON and parse it:
+
+```ts title="triage.ts (the obvious way)"
+const answer = await chat
+    .question('Answer in JSON with orderNumber, product and summary.')
+    .answer();
+const facts = JSON.parse(answer.text ?? '{}');
+```
+
+## Where it breaks
+
+- The answer comes wrapped in a code fence (```` ```json ````), and `JSON.parse` throws.
+- It's `order_number` this time, `orderNumber` the next.
+- A ticket without an order number gets one anyway: `"VELO-12345"`, plausible and made up, because the model was
+  asked for a field and fills it.
+- Nothing checks the shape: a `summary` of three paragraphs goes into a one-line column.
+
+## The concept: `extract()`
 
 Several fields at once are a schema. Describe it with `t` (Zod), and `extract` fills it in:
 
@@ -61,7 +80,7 @@ We could put all nine fields into one schema. Separate calls are often better:
 
 The cost is more calls. They run in parallel, so latency is the slowest call, not the sum. When cost matters more, merge them.
 
-## Run it
+## Try it
 
 ```sh
 yarn step:07

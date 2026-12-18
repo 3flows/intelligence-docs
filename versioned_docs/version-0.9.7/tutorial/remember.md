@@ -6,9 +6,29 @@ title: 9. Remember
 
 **Where we are:** every ticket is triaged into data; `draftReply` drafts one reply at a time.
 
-**The problem:** Velo wants a chat on the ticket page, so customers can talk to the assistant while they wait. But every call is independent: when Ada writes *"It's the front one"*, the model has no idea what *it* is.
+**What we want:** a chat on the ticket page, so customers can talk to the assistant while they wait.
 
-## The solution: send the history along
+## The obvious way
+
+Send each message to the model as it comes, like `ask`. When that forgets, keep the messages in the service:
+
+```ts title="services.ts (the obvious way)"
+private readonly chats = new Map<string, AIMessage[]>();   // ticket id → messages
+```
+
+## Where it breaks
+
+Without history, Ada writes *"My brake squeaks"*, then *"It's the front one"*, and the model has no idea what
+*it* is: every call is independent.
+
+With the map, it works, until:
+
+- **a restart**: every conversation is gone;
+- **a second instance**: Ada's next message lands on the other one, which never heard of her;
+- **a long conversation**: every turn sends every message so far, and costs grow with each turn until the model's
+  context is full.
+
+## The concept: send the history along
 
 A model [remembers nothing](../concepts/models-for-developers.md#1-its-stateless). If it "remembers" what Ada wrote a minute ago, that's because we sent it again. So memory is our application's job: store what was said, and send the relevant part with every new question.
 
@@ -104,7 +124,7 @@ handler('transcript', t.object({ ticketId: t.string() }), t.array(Message), asyn
 Intelligence also has **chatbots**: configured assistants that keep their own sessions and history. They fit one person talking to one assistant. Here, the service owns the work: it adds the ticket to every turn, and later the customer's orders, help-center articles and guardrails. When the application owns the history and the context, a `chat()` with `messages(...)` is the right tool. [Chapter 26](./a-chatbot.md) adds a chatbot where it fits: the shop's public help chat.
 :::
 
-## Run it
+## Try it
 
 ```sh
 yarn step:09
@@ -139,7 +159,7 @@ test('the chat is stored under the ticket id, as our own record', async () => { 
 test('another ticket has its own chat', async () => { /* … its first request has no messages */ });
 ```
 
-## Memory is a product decision
+## In production: memory is a product decision
 
 Every turn resends history: more tokens, more cost, more latency, and eventually the context window is full. `History.window` bounds that: the model sees the last 20 messages (`maxTokens` bounds by size instead). What the *model* sees and what *we* keep are two decisions: the record keeps everything until we delete it.
 

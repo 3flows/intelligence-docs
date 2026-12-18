@@ -6,7 +6,7 @@ title: 5. Choose
 
 **Where we are:** an intelligent service drafts replies. Tickets themselves aren't stored anywhere.
 
-**The problem:** Velo has three teams: billing, technical and sales. Every ticket lands in one inbox, and somebody reads each one just to forward it. The shop owner also asks: *what do customers write about?*
+**What we want:** every ticket goes to one of three teams (billing, technical, sales) on its own, and the shop owner can see what customers write about.
 
 ## The shape for all of Part 2
 
@@ -38,7 +38,35 @@ docs:
     type: memory
 ```
 
-## The solution: `choice()`
+## The obvious way
+
+Ask the model, and read its answer:
+
+```ts title="triage.ts (the obvious way)"
+const answer = await inference()
+    .chat()
+    .with(ticket)
+    .question('Which team handles this ticket: billing, technical or sales? Answer with one word.')
+    .answer();
+const department = answer.text?.trim().toLowerCase();   // 'billing', hopefully
+```
+
+## Where it breaks
+
+Ask step 04's `ask` the same question a few times:
+
+```sh
+yarn step:04
+curl -X POST localhost:3000/ask -H 'Content-Type: application/json' -d '{"question":
+  "Which team handles this ticket: billing, technical or sales? Answer with one word.\nTicket: I was charged twice for my helmet."}'
+```
+
+`Billing`, `Billing.`, `**Billing**`, `billing department`, and once in a while a sentence about why. Every one of them
+is right, and `department === 'billing'` is false for most. Topics are worse: a comma list one time, bullets the
+next, and a topic nobody asked for in between. Code that branches on free text breaks on the model's style, not its
+judgement.
+
+## The concept: `choice()`
 
 Routing isn't a question for free text. It has exactly one answer from a fixed set. That's `choice().oneOf()`:
 
@@ -114,7 +142,7 @@ handler('topicReport', t.object({}).optional(), t.record(t.string(), t.number())
 })
 ```
 
-## Run it
+## Try it
 
 ```sh
 yarn step:05
