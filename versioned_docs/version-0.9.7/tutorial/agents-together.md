@@ -1,8 +1,8 @@
 ---
-title: 32. Agents that work together
+title: 33. Agents that work together
 ---
 
-# 32. Agents that work together
+# 33. Agents that work together
 
 **Where we are:** the case researcher prepares a brief for tickets a person takes over. It reads the chat, looks up orders and searches the help center.
 
@@ -127,7 +127,7 @@ Discovery finds the agents of this application. The cards have the A2A shape, so
 ## Run it
 
 ```sh
-yarn step:32
+yarn step:33
 curl -X POST localhost:3000/team -H 'Content-Type: application/json' -d '{"capability":"warranty"}'
 ```
 
@@ -178,7 +178,7 @@ test('the advisor works inside the researcher’s run, and its answer comes back
 
 ## Retention, again
 
-Asking a peer leaves records: a delegation, and the peer's run with its own model calls. `forgetRun` from [chapter 30](./skills-and-agents.md) follows them:
+Asking a peer leaves records: a delegation, and the peer's run with its own model calls. `forgetRun` from [chapter 31](./skills-and-agents.md) follows them:
 
 ```ts title="services.ts"
 const events = await AgentEvent.find(of).limit(0).all();
@@ -206,4 +206,4 @@ for (const childRunId of asked) await forgetRun(childRunId);
 
 Two agents mean two permission lists, and the tests assert both. Check what crosses between them: the researcher writes the question itself, so it could put customer details into it. The instructions say what to ask; nothing enforces it. If the advisor must never receive personal data, that needs a check of its own, like the guardrails of [chapter 19](./guard-the-input.md). And check the cost: one run of the researcher may now start up to three runs of the advisor.
 
-[Sample: step 32](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/32-agents-together) · Next: [Confirm before acting](./confirm-before-acting.md)
+[Sample: step 33](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/33-agents-together) · Next: [Confirm before acting](./confirm-before-acting.md)

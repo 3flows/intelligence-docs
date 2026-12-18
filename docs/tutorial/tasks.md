@@ -191,4 +191,4 @@ assert.ok(!taskTools?.includes('start_task'));
 Check what a task can reach: its tools are those of the person, where they asked, so review the conditions of the
 skills, not the task. Check that no tool returns more than a follow-up needs. And decide who looks at failed tasks.
 
-[Sample: step 29](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/29-tasks) · Next: [Skills and agents](./skills-and-agents.md)
+[Sample: step 29](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/29-tasks) · Next: [Rehearse before release](./rehearse-before-release.md)
