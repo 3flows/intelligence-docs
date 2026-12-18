@@ -46,8 +46,6 @@ There's no evaluation API in the library. The samples have a small harness (`_sh
 
 ## AI gateway
 
-**A remote with only `http`** (the gateway client's `remotes[]` entry) is refused by Platform 0.9.6 at start: *Remote service gateways requires url or discovery*. *Workaround:* add a `url` besides `http` (`url: https://gw.cell.internal/.jsonrpc`); it is never called.
-
 - **No admin UI** for the control plane yet: its routes are the interface.
 - **Shared budgets are soft across cells.** A cell learns what the others spent when it is published again
   (`publishing.reconcile`); between two publications the cells together can spend more than the limit. Within a cell,

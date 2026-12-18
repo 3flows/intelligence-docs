@@ -135,11 +135,9 @@ ais:
     # …
 
 remotes:
-  # Velo's AI gateway, by its address. Its routes are HTTP (`http`); Platform 0.9.6 asks for a JSON-RPC
-  # address (`url`) besides, for any remote.
+  # Velo's AI gateway, by its address: the base of its HTTP routes.
   - name: gateways
     http: http://localhost:3020
-    url: http://localhost:3020/.jsonrpc
 ```
 
 **Not a line of code changed.** `TRIAGE = 'triage'` and `.model(TRIAGE)` from [chapter 22](./the-right-model-for-each-job.md)
@@ -149,8 +147,9 @@ the reranker work as before.
 - `connection.service` is a platform service: `gateways` is found in `remotes` here, in the same process where the
   gateway runs there, or by discovery.
 - Moderation, transcription and speech aren't carried by the gateway: those AIs keep their key in the desk.
-- The `url` is a workaround: Platform 0.9.6 refuses a remote without one, although the gateway is only called over
-  `http`. A change request to Platform asks to drop that.
+- On Platform 0.9.6 (Intelligence 0.9.8, and the sample) a remote also needs a `url`, although the gateway is only
+  called over `http`: add `url: http://localhost:3020/.jsonrpc`; it is never called. From Platform 0.9.7 on, `http`
+  is enough.
 
 ### What an answer says
 
