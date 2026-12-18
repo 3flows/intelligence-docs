@@ -70,7 +70,7 @@ const sidebars = {
           type: 'category',
           label: 'Part 8: Give it a role',
           collapsed: false,
-          items: ['tutorial/a-chatbot', 'tutorial/skills-and-agents', 'tutorial/workflows']
+          items: ['tutorial/a-chatbot', 'tutorial/who-a-turn-is-for', 'tutorial/skills-and-agents', 'tutorial/workflows']
         },
         {
           type: 'category',

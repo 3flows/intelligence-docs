@@ -6,9 +6,17 @@ title: 26. A chatbot
 
 **Where we are:** the desk runs in production. Customers chat with the assistant on their ticket: the service owns that chat, and adds the ticket, the orders and the help center to every turn.
 
-**The problem:** Velo wants a help chat on the shop's website. Visitors there have no ticket, and often no order yet: *"Can I return a helmet?"*, *"How fast do you ship?"* There's nothing for our service to own: no record, no rules about whose data it is. Building `chat.ts`, a session id and two routes again, just to hold a conversation, would be code without a purpose.
+**What we want:** a help chat on the shop's website. Visitors there have no ticket, and often no order yet: *"Can I return a helmet?"*, *"How fast do you ship?"*
 
-## The solution: `chatbots`
+## The obvious way
+
+Do it as in [chapter 9](./remember.md): a `chat.ts` that stores the messages, a session id, two routes, and `chat()` with `messages(...)` in a handler.
+
+## Where it breaks
+
+It works, and it's code without a purpose. In chapter 9 the service owned the chat because it belonged to a ticket: the ticket said whose it was and what the model should know. Here there's nothing to own: no record, no rules about whose data it is. We'd write and test sessions, history windows, streaming routes and tool loops, which aren't the shop's business, and do it again for the next assistant.
+
+## The concept: `chatbots`
 
 A **chatbot** is a configured assistant that holds its own conversations: one person, one assistant, a session with a history. It's the right tool when the conversation *is* the feature. It's configuration, not code:
 
@@ -108,7 +116,7 @@ It's still a handler: `SupportService` calls it as before. What's new is the met
 
 The same discovery works in code, with `chat().toolsFrom('HelpCenterService', { tags: ['public'] })`.
 
-### Where sessions live
+## In production: where sessions live, and how long
 
 The chatbot keeps its sessions and messages in a domain of its own, registered next to the trace domain:
 
@@ -122,6 +130,8 @@ entities:
 
 Three kinds of records, three purposes: **tickets and their chats** are our business data, **chatbot sessions** are the technical state of a conversation, **traces** are the evidence of what the model did.
 
+Sessions hold what visitors typed, and they're kept until someone deletes them, with `chatbot.session(id).delete()`. As for the records of model calls in [chapter 25](./going-live.md#retention), decide who deletes them, and when, before the chat goes public.
+
 ## Chatbot, or `chat()` in a service?
 
 | | Chatbot | `chat()` with `messages(...)` |
@@ -134,7 +144,7 @@ Three kinds of records, three purposes: **tickets and their chats** are our busi
 
 The ticket assistant stays what it is: it needs the customer's ticket, the customer's orders and a review of every reply. The website chat needs none of that. **A chatbot is for a conversation; a service is for work that includes a conversation.**
 
-## Run it
+## Try it
 
 ```sh
 yarn step:26
@@ -204,6 +214,6 @@ The highlighted line is the permission list of this chatbot, as a test.
 
 > A public help chat on its own server, answering from the help center only; sessions are stored in the chatbot domain.
 
-Read the YAML as the contract: the prompt, the tool list and the server. Two questions for a public endpoint. Who may call it? That's the platform's `https` configuration. And retention: sessions hold what visitors typed, and they're kept until someone deletes them, with `chatbot.session(id).delete()`. Decide who does that, and when.
+Read the YAML as the contract: the prompt, the tool list and the server. Two questions for a public endpoint. Who may call it? Anyone: the chatbot knows nothing about who a visitor is, so it must not have a tool that needs to. And retention: who deletes sessions, and when?
 
-[Sample: step 26](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/26-a-chatbot) · Next: [Skills and agents](./skills-and-agents.md)
+[Sample: step 26](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/26-a-chatbot) · Next: [Who a turn is for](./who-a-turn-is-for.md)

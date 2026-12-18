@@ -1,8 +1,8 @@
 ---
-title: 31. A console for the team
+title: 32. A console for the team
 ---
 
-# 31. A console for the team
+# 32. A console for the team
 
 **Where we are:** the team has briefs, and decides what the researcher may do. All of it through handlers: a request goes in, a JSON document comes out.
 
@@ -146,7 +146,7 @@ Offer the few your frontend can render. Every tool an agent has is one more thin
 
 ## A yes, in the console
 
-In [chapter 30](./confirm-before-acting.md) the case researcher wanted to send a return label, and waited. A colleague answered through a handler. In the console, the colleague is already there. So the desk assistant gets the same skill, `case-actions`, and with it `send_return_label`, which is marked `requiresConfirmation`.
+In [chapter 31](./confirm-before-acting.md) the case researcher wanted to send a return label, and waited. A colleague answered through a handler. In the console, the colleague is already there. So the desk assistant gets the same skill, `case-actions`, and with it `send_return_label`, which is marked `requiresConfirmation`.
 
 The colleague writes *"Send the customer a return label."* The assistant calls the tool. The tool doesn't run; the run ends, and its last event says why:
 
@@ -178,7 +178,7 @@ curl -N -X POST localhost:3002/desk-assistant -H 'Content-Type: application/json
 - **`cancelled`** stops the run. Nothing is sent, and the run ends with `outcome: { "type": "cancelled" }`.
 - **An interrupt is answered once.** A second answer gets a `RUN_ERROR`: the run isn't waiting any more.
 
-As in chapter 30, a continued run does its task again from the start, now with the confirmation. What it does before the confirmed tool must be safe to do twice: here it's reading.
+As in chapter 31, a continued run does its task again from the start, now with the confirmation. What it does before the confirmed tool must be safe to do twice: here it's reading.
 
 ## The same tools, for other assistants: MCP
 
@@ -203,7 +203,7 @@ An agent can be offered over MCP too, with an `mcp` block: other assistants then
 ## Run it
 
 ```sh
-yarn step:31
+yarn step:32
 curl -X POST localhost:3000/orders/seedOrders
 # create a ticket, as before, then the curl from above
 curl localhost:3002/agents/desk-assistant/card
@@ -291,4 +291,4 @@ test('the same agent has run routes and a card over HTTP', async () => { /* … 
 
 A second server and a third are two more ways in. Who can reach port 3002, and who 3003? The assistant reads any ticket whose id is in the state: the console must only send ids the colleague may see, and for stricter rules the tools check it themselves. And `state` comes from a browser. It's data for the model, but the model acts on it: treat it like any other input from outside.
 
-[Sample: step 31](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/31-a-console) · Next: [Many at once](./many-at-once.md)
+[Sample: step 32](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/32-a-console) · Next: [Many at once](./many-at-once.md)

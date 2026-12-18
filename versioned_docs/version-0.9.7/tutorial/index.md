@@ -114,22 +114,23 @@ What must not reach the model, and what must not reach the customer, is checked;
 
 ### Part 8: Give it a role
 
-Up to here, every feature is a call: we decide what the model gets, and it answers. Part 8 adds the three building blocks for what a single call can't do.
+Up to here, every feature is a call: we decide what the model gets, and it answers. Part 8 adds the building blocks for what a single call can't do, and who they act for.
 
 | Chapter | Problem | Concept |
 |---|---|---|
 | [26. A chatbot](./a-chatbot.md) | The website needs a help chat, and there's no ticket to attach it to | `chatbots`, `tool(...)` |
-| [27. Skills and agents](./skills-and-agents.md) | Whoever takes over a ticket starts with the same research | `skills`, `agents`, runs |
-| [28. Workflows](./workflows.md) | The intake of a ticket is a process hidden in a handler | `workflow(...)`, steps, reports |
+| [27. Who a turn is for](./who-a-turn-is-for.md) | Signed-in visitors want their own orders, and nobody else's | The principal of a turn, conditional skills, `currentChatbotTurn()` |
+| [28. Skills and agents](./skills-and-agents.md) | Whoever takes over a ticket starts with the same research | `skills`, `agents`, runs |
+| [29. Workflows](./workflows.md) | The intake of a ticket is a process hidden in a handler | `workflow(...)`, steps, reports |
 
 ### Part 9: Grow it
 
 | Chapter | Problem | Concept |
 |---|---|---|
-| [29. Agents that work together](./agents-together.md) | One agent does two jobs | `peers`, delegation, agent cards |
-| [30. Confirm before acting](./confirm-before-acting.md) | Some things a model must not decide alone | `requiresConfirmation`, waiting runs, `resume` |
-| [31. A console for the team](./a-console.md) | The team wants to see the assistant work, and see an order, not a paragraph | AG-UI, UI tools, MCP |
-| [32. Many at once](./many-at-once.md) | A policy changed, and hundreds of tickets must be triaged again | `collection(...)` |
+| [30. Agents that work together](./agents-together.md) | One agent does two jobs | `peers`, delegation, agent cards |
+| [31. Confirm before acting](./confirm-before-acting.md) | Some things a model must not decide alone | `requiresConfirmation`, waiting runs, `resume` |
+| [32. A console for the team](./a-console.md) | The team wants to see the assistant work, and see an order, not a paragraph | AG-UI, UI tools, MCP |
+| [33. Many at once](./many-at-once.md) | A policy changed, and hundreds of tickets must be triaged again | `collection(...)` |
 
 ## The samples
 
