@@ -4,7 +4,7 @@ title: Known gaps
 
 # Known gaps
 
-This page lists what doesn't work yet in `@3flows/intelligence@0.9.0`, and how to work around it. Mention a workaround in the reviewer's view when you use one.
+This page lists what doesn't work yet in `@3flows/intelligence@0.9.7`, and how to work around it. Mention a workaround in the reviewer's view when you use one.
 
 ## Chatbots and agents
 

@@ -52,8 +52,8 @@ It's the [platform starter](https://3flows.github.io/platform-docs/docs/tutorial
     "test": "yarn build && node --test dist/*.test.js"
   },
   "dependencies": {
-    "@3flows/intelligence": "0.9.0",
-    "@3flows/platform": "0.9.0"
+    "@3flows/intelligence": "0.9.7",
+    "@3flows/platform": "0.9.6"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
