@@ -38,7 +38,7 @@ You won't be handed a concept and told to use it. Every chapter follows the path
 5. **In production**, where it matters: what changes when it's live.
 6. **Reviewer's view.** What a human needs to understand to approve the change, in a few lines.
 
-_The chapters are being moved to this pattern part by part; Parts 1 to 6 are done. The others still follow the earlier
+_The chapters are being moved to this pattern part by part; Parts 1 to 7 are done. The others still follow the earlier
 one: where we are, the problem, the solution, run it, test it, reviewer's view._
 
 ## The journey
@@ -107,10 +107,10 @@ What must not reach the model, and what must not reach the customer, is checked;
 
 | Chapter | Problem | Concept |
 |---|---|---|
-| [22. The right model for each job](./the-right-model-for-each-job.md) | One big model for everything is slow and expensive | Several `ais`, `.model()`, an evaluation decides |
+| [22. The right model for each job](./the-right-model-for-each-job.md) | One big model for everything is slow and expensive | Several `ais`, `.model()`, reasoning where a job needs it, an evaluation decides |
 | [23. Don't block, expect failure](./dont-block.md) | Creating a ticket takes five seconds, and fails when the provider does | `mq`, retries, failure as a state |
 | [24. See what it did](./see-what-it-did.md) | Why did it say that? What did it cost? | The `IntelligenceTrace` domain, metadata, traces |
-| [25. Going live](./going-live.md) | Memory providers don't survive a restart | Production YAML, strict validation, parity, retention |
+| [25. Going live](./going-live.md) | Memory providers don't survive a restart | Production YAML, strict validation, parity, retention, post-quantum |
 
 ### Part 8: Give it a role
 

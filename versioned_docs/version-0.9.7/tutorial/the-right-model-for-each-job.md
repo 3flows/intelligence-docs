@@ -6,9 +6,20 @@ title: 22. The right model for each job
 
 **Where we are:** a complete, measured and guarded desk, all on one chat model.
 
-**The problem:** the monthly bill arrives. Five triage calls per ticket, and two guardrail checks and a judge per chat turn, go to the same model that writes the replies, although picking one of three departments doesn't need it. Meanwhile, the team would like better replies, which would need a *bigger* model. One model for everything is too big for some jobs and too small for others.
+**What we want:** each job on the model it needs: cheap and fast where that's enough, the best one where it shows.
 
-## The solution: several AIs, one per job
+## The obvious way
+
+One AI, `DEFAULT`, for everything. It's what every chapter so far did, and it works.
+
+## Where it breaks
+
+The monthly bill arrives. Five triage calls per ticket, and two guardrail checks and a judge per chat turn, go
+to the same model that writes the replies, although picking one of three departments doesn't need it. Meanwhile the
+team would like better replies, which would need a *bigger* model. One model for everything is too big for some jobs
+and too small for others.
+
+## The concept: several AIs, one per job
 
 Jobs differ in what they need:
 
@@ -112,7 +123,45 @@ And for development, without a key:
 
 The code doesn't change for any of these.
 
-## Let the evaluation decide
+## When a job needs to think
+
+Some jobs aren't a matter of size but of steps: a reply to a ticket that mixes a warranty case, a return and a
+question about a part. A **reasoning model** works through such a case before it answers. In Intelligence that's a
+setting of the AI, or of one call:
+
+```yaml title="intelligence.yml (not in the sample)"
+ais:
+  - name: careful
+    provider: openai
+    model: o4-mini
+    connection:
+      apiKey: ${{ OPENAI_API_KEY }}
+    defaults:
+      reasoning: { effort: medium, output: summary }   # none | minimal | low | medium | high | xhigh
+      timeoutMs: 60000
+```
+
+```ts
+const answer = await inference()
+    .chat()
+    .model('careful')
+    .reasoning({ effort: 'high' })     // this call only
+    .prompt('support.reply', { shop: 'Velo' })
+    .with(ticket)
+    .question('Draft a reply to this ticket.')
+    .answer();
+answer.usage?.reasoningTokens;         // what the thinking cost
+```
+
+- **Thinking costs tokens and time.** Reasoning tokens are billed as output and count in `usage.reasoningTokens`;
+  answers take longer. Use it for the few jobs where the evaluation shows it pays, and `effort: none` everywhere
+  else: triage doesn't need it.
+- **What the model thought is not the answer.** With `output: summary` a stream carries a summary of the reasoning
+  as `reasoning.delta` events (over AG-UI as a message of its own); `hidden` returns none. Show it to the team, not to
+  customers.
+- OpenAI, Azure and Anthropic translate the same setting into their own; a model without reasoning refuses it.
+
+## In production: let the evaluation decide
 
 A new model is a behavior change, even when the tests pass: the tests don't call a model. Is the small model good enough for triage? Part 5 built the tool to answer that. `yarn eval:22` runs the triage evaluation with the new YAML and compares with the report from chapter 17:
 

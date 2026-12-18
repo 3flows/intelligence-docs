@@ -6,9 +6,20 @@ title: 25. Going live
 
 **Where we are:** everything works, on memory providers.
 
-**The problem:** memory providers lose tickets, chats, vectors and queued work on every restart, and share nothing between two instances. And a few things that were fine for a demo aren't fine with real customers: who may call the API, and how long do we keep what customers wrote?
+**What we want:** the desk with real customers: nothing lost on a restart, two instances that share their data, an API not everyone can call, and what customers wrote kept no longer than needed.
 
-## The solution: a production YAML, and a test that keeps it honest
+## The obvious way
+
+Deploy what runs: the YAML of the last step, with its memory providers, and a key in the environment.
+
+## Where it breaks
+
+- Restart it: tickets, chats, vectors and queued work are gone. Start a second instance: it shares nothing with the
+  first.
+- Anyone who reaches the API can read any ticket and spend tokens.
+- Chats and the records of model calls keep everything customers wrote, forever.
+
+## The concept: a production YAML, and a test that keeps it honest
 
 The code doesn't change. The production configuration names durable providers for the same sections:
 
@@ -158,7 +169,23 @@ The `subjectType` and `subjectId` from [chapter 24](./see-what-it-did.md) pay of
 | An evaluation run with the production models | `yarn eval:17`, `yarn eval:18` with production keys |
 | Someone who owns `generalQueue` | the team |
 
-## Run it
+## Post-quantum ready
+
+What the desk sends over TLS (to the model providers, the databases, the queues) and the tokens it signs can be
+post-quantum, so that what is recorded today can't be read once quantum computers can break today's key exchange.
+It's one section of the platform's YAML:
+
+```yaml title="intelligence.production.yml (not in the sample)"
+crypto:
+  postQuantum: prefer   # hybrid ML-KEM key exchange where the peer has it
+  signatures: prefer    # ML-DSA where the platform makes the key itself
+```
+
+Every model call goes through the platform's HTTP client, so it gets this mode too. `require` refuses peers without
+it: check that your providers have it before you require it. The platform's
+[post-quantum rollout guide](https://3flows.github.io/platform-docs/docs/guides/post-quantum-rollout) has the steps.
+
+## Try it
 
 ```sh
 yarn step:25                                                # development, memory providers

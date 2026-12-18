@@ -6,9 +6,25 @@ title: 23. Don't block, expect failure
 
 **Where we are:** `createTicket` stores a fully triaged ticket, with each job on its own model.
 
-**The problem:** creating a ticket takes several seconds, because five model calls run before the customer sees *"Thanks, we got your message."* And when the provider has a hiccup, the customer's ticket is lost with an error. In development nobody noticed; in production, providers have rate limits and bad minutes.
+**What we want:** *"Thanks, we got your message"* at once, and no ticket lost when the provider has a bad minute.
 
-## The solution: store first, triage from a queue
+## The obvious way
+
+That's `createTicket` as it is: five model calls, then store the ticket, then answer.
+
+## Where it breaks
+
+```sh
+yarn step:22
+time curl -s -X POST localhost:3000/createTicket -H 'Content-Type: application/json' \
+  -d '{"email":"ada@example.com","subject":"Wheel","body":"My race is on Saturday and the wheel still has not arrived."}'
+```
+
+Several seconds before the customer sees anything. And when a call fails (a rate limit, a timeout, a provider's bad
+minute), `createTicket` fails, and the customer's ticket is gone with the error. In development nobody noticed; in
+production, providers have rate limits and bad minutes.
+
+## The concept: store first, triage from a queue
 
 The customer only needs the ticket to be **received**. Triage can happen a moment later. That's the platform's [`mq`](https://3flows.github.io/platform-docs/docs/tutorial/dont-block-booking), unchanged:
 
@@ -88,7 +104,7 @@ The same for `DEFAULT`. Retryable are rate limits (except an exhausted quota), t
 
 For longer ones, the ticket gets status `triage-failed` and lands in the general queue, where a person routes it. The customer never noticed. That's the question for every AI feature: **what does the feature do without an answer?**
 
-## Run it
+## Try it
 
 ```sh
 yarn step:23

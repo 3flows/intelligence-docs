@@ -6,9 +6,19 @@ title: 24. See what it did
 
 **Where we are:** the desk is measured, guarded, on the right models, and doesn't block.
 
-**The problem:** in the first week, two questions arrive. The support lead: *"Why did ticket 5f0c go to billing?"* The shop owner: *"What does a ticket cost us?"* Neither is answerable from the logs.
+**What we want:** answers to the first two questions of the first week. The support lead: *"Why did ticket 5f0c go to billing?"* The shop owner: *"What does a ticket cost us?"*
 
-## The solution: inference runs, metadata and traces
+## The obvious way
+
+Log it: a `console.log` of the prompt and the answer around each call.
+
+## Where it breaks
+
+- The logs have the text, not the ticket: which of the thousand lines belong to 5f0c?
+- They don't add up: tokens, models and prices are in no log line, so *what does a ticket cost* has no answer.
+- They hold what customers wrote, in a place nobody deletes from, and nobody reviews who reads it.
+
+## The concept: inference runs, metadata and traces
 
 ### Every call is a record
 
@@ -125,7 +135,7 @@ tracers:
 
 Every call becomes a span with its full input and output: `structured:department`, `chat`, tool calls inside the chat that requested them. The metadata appears as span attributes, so you can filter by `subjectId`. Setup: [Observability](../guides/observability.md).
 
-## Run it
+## Try it
 
 ```sh
 yarn step:24
