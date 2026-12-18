@@ -35,3 +35,22 @@ tracers:
 | `trackingServerUsername`, `trackingServerPassword` | | Basic authentication |
 
 Without an enabled tracer, spans are not recorded, and calls run without tracing overhead.
+
+## All keys
+
+Every key of the section, read off the published build with its doc comment. Nested objects follow in tables of their own.
+
+<!-- generated:keys:start -->
+
+_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+
+#### `Configuration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `name` | yes | `string` |  |
+| `enabled` | yes | `boolean` |  |
+| `provider` | yes | `Provider` |  |
+
+
+<!-- generated:keys:end -->

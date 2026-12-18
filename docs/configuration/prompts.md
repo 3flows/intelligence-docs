@@ -62,3 +62,38 @@ rendered.version;   // 'v3'
 
 prompts.list();     // every prompt, with name, version and description
 ```
+
+## All keys
+
+Every key of the section, read off the published build with its doc comment. Nested objects follow in tables of their own.
+
+<!-- generated:keys:start -->
+
+_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+
+#### `PromptConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `name` | yes | `string` |  |
+| `title` |  | `string` |  |
+| `description` |  | `string` |  |
+| `version` |  | `string` |  |
+| `template` |  | `string` |  |
+| `source` |  | `PromptSourceConfiguration` |  |
+| `format` |  | `PromptFormat` |  |
+| `variables` |  | `string[]` |  |
+| `labels` |  | `string[]` |  |
+| `metadata` |  | `Record<string, unknown>` |  |
+
+#### `PromptSourceConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `type` |  | `"blob"` |  |
+| `blob` |  | `string` |  |
+| `container` | yes | `string` |  |
+| `path` | yes | `string` |  |
+
+
+<!-- generated:keys:end -->

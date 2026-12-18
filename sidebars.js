@@ -10,7 +10,7 @@ const sidebars = {
       items: [
         {
           type: 'category',
-          label: 'Part 1: Your first intelligent service',
+          label: 'Part 1: Build it',
           collapsed: false,
           items: [
             'tutorial/setup',
@@ -22,28 +22,19 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'Part 2: Turn language into data',
+          label: 'Part 2: Understand it',
           collapsed: false,
-          items: [
-            'tutorial/choose',
-            'tutorial/judge',
-            'tutorial/extract',
-            'tutorial/meaning-and-action'
-          ]
+          items: ['tutorial/choose', 'tutorial/judge', 'tutorial/extract', 'tutorial/meaning-and-action']
         },
         {
           type: 'category',
-          label: 'Part 3: Converse and act',
+          label: 'Part 3: Talk and act',
           collapsed: false,
-          items: [
-            'tutorial/remember',
-            'tutorial/stream',
-            'tutorial/act'
-          ]
+          items: ['tutorial/remember', 'tutorial/stream', 'tutorial/act']
         },
         {
           type: 'category',
-          label: 'Part 4: Give it knowledge',
+          label: 'Part 4: Know things',
           collapsed: false,
           items: [
             'tutorial/documents-as-context',
@@ -54,20 +45,19 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'Part 5: Quality and guardrails',
+          label: 'Part 5: Prove it',
           collapsed: false,
-          items: [
-            'tutorial/measure',
-            'tutorial/improve-with-evidence',
-            'tutorial/judge-the-answers',
-            'tutorial/guard-the-input',
-            'tutorial/guard-the-output',
-            'tutorial/humans-in-the-loop'
-          ]
+          items: ['tutorial/measure', 'tutorial/improve-with-evidence', 'tutorial/judge-the-answers']
         },
         {
           type: 'category',
-          label: 'Part 6: Run it in production',
+          label: 'Part 6: Guard it',
+          collapsed: false,
+          items: ['tutorial/guard-the-input', 'tutorial/guard-the-output', 'tutorial/humans-in-the-loop']
+        },
+        {
+          type: 'category',
+          label: 'Part 7: Run it',
           collapsed: false,
           items: [
             'tutorial/the-right-model-for-each-job',
@@ -78,17 +68,13 @@ const sidebars = {
         },
         {
           type: 'category',
-          label: 'Part 7: Chatbots, agents and workflows',
+          label: 'Part 8: Give it a role',
           collapsed: false,
-          items: [
-            'tutorial/a-chatbot',
-            'tutorial/skills-and-agents',
-            'tutorial/workflows'
-          ]
+          items: ['tutorial/a-chatbot', 'tutorial/skills-and-agents', 'tutorial/workflows']
         },
         {
           type: 'category',
-          label: 'Part 8: Beyond one agent',
+          label: 'Part 9: Grow it',
           collapsed: false,
           items: [
             'tutorial/agents-together',
@@ -103,12 +89,13 @@ const sidebars = {
     'why',
     {
       type: 'category',
-      label: 'Release 0.9',
-      collapsed: true,
+      label: 'Release notes',
+      collapsed: false,
       items: [
-        'whats-new-0.9.7',
-        'whats-new-0.9',
-        'migration-0.8-to-0.9'
+        'release/whats-new-0.9.7',
+        'release/migration-0.9-to-0.9.7',
+        'release/whats-new-0.9',
+        'release/migration-0.8-to-0.9'
       ]
     },
     {
@@ -129,27 +116,10 @@ const sidebars = {
         'concepts/agent-cards',
         'concepts/ag-ui-and-ui-tools',
         'concepts/collections',
-        'concepts/ai-gateway',
         'concepts/retrieval',
         'concepts/modalities',
+        'concepts/ai-gateway',
         'concepts/responsibility'
-      ]
-    },
-    {
-      type: 'category',
-      label: 'Fluent API',
-      collapsed: true,
-      items: [
-        'api/overview',
-        'api/chat',
-        'api/decisions',
-        'api/extract',
-        'api/tools',
-        'api/inputs-and-files',
-        'api/embeddings-and-reranking',
-        'api/audio-and-media',
-        'api/moderation',
-        'api/results-and-streams'
       ]
     },
     {
@@ -167,6 +137,36 @@ const sidebars = {
     },
     {
       type: 'category',
+      label: 'Reference',
+      collapsed: true,
+      items: [
+        {
+          type: 'category',
+          label: 'Fluent API',
+          collapsed: true,
+          link: { type: 'doc', id: 'api/overview' },
+          items: [
+            'api/chat',
+            'api/decisions',
+            'api/extract',
+            'api/tools',
+            'api/inputs-and-files',
+            'api/embeddings-and-reranking',
+            'api/audio-and-media',
+            'api/moderation',
+            'api/results-and-streams'
+          ]
+        },
+        'reference/http',
+        'reference/errors',
+        'reference/validation',
+        'reference/metrics',
+        'reference/testing-kit',
+        'reference/inspect'
+      ]
+    },
+    {
+      type: 'category',
       label: 'Configuration Reference',
       collapsed: true,
       items: [
@@ -175,6 +175,8 @@ const sidebars = {
         'configuration/prompts',
         'configuration/chatbots',
         'configuration/skills-and-agents',
+        'configuration/things',
+        'configuration/turns',
         'configuration/gateways',
         'configuration/tracers'
       ]

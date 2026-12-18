@@ -31,7 +31,14 @@ const config = {
         docs: {
           sidebarPath: require.resolve('./sidebars.js'),
           routeBasePath: 'docs',
-          editUrl: 'https://github.com/3flows/intelligence-docs/tree/main/'
+          editUrl: 'https://github.com/3flows/intelligence-docs/tree/main/',
+          // The released version is the default (/docs/…); the preview of the next one is /docs/next/….
+          lastVersion: '0.9.7',
+          versions: {
+            current: { label: 'next (preview)', path: 'next', banner: 'unreleased' },
+            '0.9.7': { label: '0.9.7', path: '' },
+            '0.9': { label: '0.9', path: '0.9' }
+          }
         },
         blog: false,
         theme: {
@@ -57,9 +64,9 @@ const config = {
       items: [
         { to: '/docs/tutorial', label: 'Tutorial', position: 'left' },
         { to: '/docs/why', label: 'Why', position: 'left' },
-        { to: '/docs/concepts/models-for-developers', label: 'Concepts', position: 'left' },
-        { to: '/docs/api/overview', label: 'Fluent API', position: 'left' },
         { type: 'docSidebar', sidebarId: 'intelligenceSidebar', position: 'left', label: 'Docs' },
+        { to: '/docs/api/overview', label: 'Fluent API', position: 'left' },
+        { type: 'docsVersionDropdown', position: 'right' },
         { href: 'https://3flows.github.io/platform-docs/', label: 'Platform', position: 'right' },
         { href: 'https://github.com/3flows/intelligence-samples', label: 'Samples', position: 'right' },
         { href: 'https://github.com/3flows/intelligence', label: 'GitHub', position: 'right' }
@@ -75,6 +82,7 @@ const config = {
             { label: 'Why 3flows Intelligence', to: '/docs/why' },
             { label: 'Concepts', to: '/docs/concepts/models-for-developers' },
             { label: 'Fluent API', to: '/docs/api/overview' },
+            { label: "What's new in 0.9.7", to: '/docs/release/whats-new-0.9.7' },
             { label: 'Configuration', to: '/docs/configuration/overview' }
           ]
         },

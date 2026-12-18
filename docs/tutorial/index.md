@@ -8,18 +8,19 @@ slug: /tutorial
 
 In this tutorial you build the support desk of Velo, a small bike shop. Customers write in. The desk drafts replies, routes and prioritizes tickets, chats with customers, looks up their orders and answers from the help center. Then you measure how good it is, improve it with evidence, put guardrails around it, and run it in production.
 
-The tutorial has eight parts. Each part answers one question and ends with something that works:
+The tutorial has nine parts. The app only grows; each part ends with something that works:
 
-| Part | Question | Result |
+| Part | Story | Result |
 |---|---|---|
-| **1. Your first intelligent service** | How do I use a model at all? | A service that drafts replies, runs on any model, and is tested offline |
-| **2. Turn language into data** | How does my code act on what the model understands? | Every ticket triaged into typed data |
-| **3. Converse and act** | How does it hold a conversation and do things? | A chat assistant that looks up orders |
-| **4. Give it knowledge** | How does it know what we know? | Grounded answers with sources |
-| **5. Quality and guardrails** | How do we know it's good, and keep it good? | Quality as a number, and a person for everything uncertain |
-| **6. Run it in production** | How do we operate it? | Cheap, resilient, observable |
-| **7. Chatbots, agents and workflows** | What if one call isn't enough? | A public help chat, an agent that prepares cases, and the intake as a process |
-| **8. Beyond one agent** | How do agents work with each other, with people, and with a frontend? | Two agents, an approval, a console for the team, and a batch job |
+| **1. Build it** | Your first intelligent service | A service that drafts replies, runs on any model, and is tested offline |
+| **2. Understand it** | Language becomes data the code acts on | Every ticket triaged into typed data |
+| **3. Talk and act** | It holds a conversation and does things | A chat assistant that looks up orders |
+| **4. Know things** | It knows what we know | Grounded answers with sources |
+| **5. Prove it** | Quality becomes a number | An evaluation set, evidence for every change, a judge for free text |
+| **6. Guard it** | Nothing uncertain or harmful goes out alone | Checks before and after the model, and a person for what's uncertain |
+| **7. Run it** | Production: cost, failure, observability | Cheap, resilient, observable, live |
+| **8. Give it a role** | From one call to an assistant with a job | A public help chat, an agent that prepares cases, and the intake as a process |
+| **9. Grow it** | More than one agent, people in the loop, a frontend, a batch | Two agents, an approval, a console for the team, and a batch job |
 
 Every chapter follows the same pattern:
 
@@ -34,7 +35,7 @@ This tutorial builds on the [3flows Platform](https://3flows.github.io/platform-
 
 ## The journey
 
-### Part 1: Your first intelligent service
+### Part 1: Build it
 
 A model call is part of a service, reached through the trigger context like every other platform primitive.
 
@@ -46,7 +47,7 @@ A model call is part of a service, reached through the trigger context like ever
 | [3. Prompts as configuration](./prompts-as-configuration.md) | Policy is hidden in code | `prompts`, versions, variables |
 | [4. Swap the model, test without one](./swap-and-test.md) | Is the model a choice in YAML, and how do we test? | Providers, the scripted provider |
 
-### Part 2: Turn language into data
+### Part 2: Understand it
 
 Decisions your code can act on. From here, the ticket keeps one shape, and each chapter changes one file: `triage.ts`.
 
@@ -57,7 +58,7 @@ Decisions your code can act on. From here, the ticket keeps one shape, and each 
 | [7. Extract](./extract.md) | Agents copy order numbers by hand | `extract().schema()` |
 | [8. The model decides meaning, the code decides action](./meaning-and-action.md) | Where do business rules go? | Rules in code, fed by decisions |
 
-### Part 3: Converse and act
+### Part 3: Talk and act
 
 | Chapter | Problem | Concept |
 |---|---|---|
@@ -65,7 +66,7 @@ Decisions your code can act on. From here, the ticket keeps one shape, and each 
 | [10. Stream](./stream.md) | Customers stare at a spinner | `stream()`, `InferenceStream` |
 | [11. Act](./act.md) | "Where's my order?" can't be answered | Tools, scoped to the customer |
 
-### Part 4: Give it knowledge
+### Part 4: Know things
 
 | Chapter | Problem | Concept |
 |---|---|---|
@@ -74,7 +75,7 @@ Decisions your code can act on. From here, the ticket keeps one shape, and each 
 | [14. Answer from knowledge](./answer-from-knowledge.md) | The model makes up return policies | Retrieval-augmented generation |
 | [15. Rerank](./rerank.md) | The best article is third | `reranker()` |
 
-### Part 5: Quality and guardrails
+### Part 5: Prove it
 
 Quality stops being a feeling. It becomes a number you can change.
 
@@ -83,11 +84,18 @@ Quality stops being a feeling. It becomes a number you can change.
 | [16. Measure before you improve](./measure.md) | How good is the triage, really? | An evaluation set, `yarn eval` |
 | [17. Improve with evidence](./improve-with-evidence.md) | What do we change, and did it help? | Targeted changes, compared runs |
 | [18. Judge the answers](./judge-the-answers.md) | Free-text answers can't be compared with an expected value | The model as judge |
+
+### Part 6: Guard it
+
+What must not reach the model, and what must not reach the customer, is checked; what the model is unsure of goes to a person.
+
+| Chapter | Problem | Concept |
+|---|---|---|
 | [19. Guard the input](./guard-the-input.md) | Some messages must not reach the model | `moderation()`, policy checks |
 | [20. Guard the output](./guard-the-output.md) | Some replies must not reach the customer | Review before sending |
 | [21. Humans in the loop](./humans-in-the-loop.md) | The model is unsure, or wrong | Confidence gates, corrections as evaluation cases |
 
-### Part 6: Run it in production
+### Part 7: Run it
 
 | Chapter | Problem | Concept |
 |---|---|---|
@@ -96,9 +104,9 @@ Quality stops being a feeling. It becomes a number you can change.
 | [24. See what it did](./see-what-it-did.md) | Why did it say that? What did it cost? | The `IntelligenceTrace` domain, metadata, traces |
 | [25. Going live](./going-live.md) | Memory providers don't survive a restart | Production YAML, strict validation, parity, retention |
 
-### Part 7: Chatbots, agents and workflows
+### Part 8: Give it a role
 
-Up to here, every feature is a call: we decide what the model gets, and it answers. Part 7 adds the three building blocks for what a single call can't do.
+Up to here, every feature is a call: we decide what the model gets, and it answers. Part 8 adds the three building blocks for what a single call can't do.
 
 | Chapter | Problem | Concept |
 |---|---|---|
@@ -106,7 +114,7 @@ Up to here, every feature is a call: we decide what the model gets, and it answe
 | [27. Skills and agents](./skills-and-agents.md) | Whoever takes over a ticket starts with the same research | `skills`, `agents`, runs |
 | [28. Workflows](./workflows.md) | The intake of a ticket is a process hidden in a handler | `workflow(...)`, steps, reports |
 
-### Part 8: Beyond one agent
+### Part 9: Grow it
 
 | Chapter | Problem | Concept |
 |---|---|---|
@@ -137,7 +145,7 @@ yarn step:01                       # a single step, with a real model
 ```
 
 :::note Versions
-The tutorial and its samples run on `@3flows/intelligence@0.9.7`, on `@3flows/platform@0.9.6` (written for 0.9.0; [what's new since](../whats-new-0.9.7.md)). Both are pinned in the samples' `package.json`. Coming from 0.8? See [What's new in 0.9](../whats-new-0.9.md) and the [migration guide](../migration-0.8-to-0.9.md).
+The tutorial and its samples run on `@3flows/intelligence@0.9.7`, on `@3flows/platform@0.9.6` (written for 0.9.0; [what's new since](../release/whats-new-0.9.7.md)). Both are pinned in the samples' `package.json`. Coming from 0.8? See [What's new in 0.9](../release/whats-new-0.9.md) and the [migration guide](../release/migration-0.8-to-0.9.md).
 :::
 
 Ready? To follow along in your own project, [set one up](./setup.md) first. Otherwise, start with [An intelligent service](./intelligent-service.md).

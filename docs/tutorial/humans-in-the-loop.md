@@ -84,7 +84,7 @@ handler('evaluationCases', t.object({}).optional(), t.object({ cases: t.array(t.
 })
 ```
 
-That closes the loop of Part 5: **measure → improve → guard → learn from people → measure again.** The set grows with exactly the tickets the desk found hard, which is what keeps [chapter 17](./improve-with-evidence.md) from tuning against a fixed set forever. Review new cases before adding them: an agent's quick re-route isn't always the team's policy.
+That closes the loop of Parts 5 and 6: **measure → improve → guard → learn from people → measure again.** The set grows with exactly the tickets the desk found hard, which is what keeps [chapter 17](./improve-with-evidence.md) from tuning against a fixed set forever. Review new cases before adding them: an agent's quick re-route isn't always the team's policy.
 
 ## Shapes of human involvement
 

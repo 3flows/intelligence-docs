@@ -99,7 +99,7 @@ Ten calls for one ticket and one message: five triage questions, the moderation,
 
 ### Why did it decide that?
 
-The ticket stores the decision and its `reason` since chapter 5. The run shows the rest: which AI and model answered, how long it took, and with which prompt version. The guardrails and judges from Part 5 get the same tag with `purpose: 'guardrails'`. The `explain` handler in the sample lists all calls of a ticket:
+The ticket stores the decision and its `reason` since chapter 5. The run shows the rest: which AI and model answered, how long it took, and with which prompt version. The judges from Part 5 and the guardrails from Part 6 get the same tag with `purpose: 'guardrails'`. The `explain` handler in the sample lists all calls of a ticket:
 
 ```json
 [

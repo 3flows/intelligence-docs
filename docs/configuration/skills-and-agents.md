@@ -109,3 +109,199 @@ entities:
 ```
 
 Workflows have no YAML section: they're defined in code and registered by a service. See [Workflows](../concepts/workflows.md).
+
+## All keys
+
+Every key of the section, read off the published build with its doc comment. Nested objects follow in tables of their own.
+
+<!-- generated:keys:start -->
+
+_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+
+#### `SkillConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `name` | yes | `string` |  |
+| `use` |  | `string` | The name of a skill a package brought along (`SkillLibrary.define`). This skill is then that one, and whatever it says itself (instructions, tools, policy …) is said instead. |
+| `version` |  | `string` | The version of the skill, as its package or its source says: what an agent offers, and records. |
+| `description` |  | `string` |  |
+| `instructions` |  | `string \| string[]` |  |
+| `tools` |  | `InferenceServiceToolDefinition[]` |  |
+| `examples` |  | `SkillExampleConfiguration[]` |  |
+| `policy` |  | `SkillPolicyConfiguration` |  |
+| `when` |  | `ChatbotSkillCondition` | When the skill is offered, as the skill itself says it (`{ permission: financials.bank }`): for a chatbot that offers what its sources give (`skillSources[].offer: all`), and for one that names the skill without a condition of its own. |
+| `metadata` |  | `Record<string, unknown>` |  |
+
+#### `SkillExampleConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `input` |  | `unknown` |  |
+| `approach` |  | `string` |  |
+| `output` |  | `unknown` |  |
+
+#### `SkillPolicyConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `maxSteps` |  | `number` |  |
+| `maxToolRounds` |  | `number` |  |
+| `timeoutMs` |  | `number` |  |
+| `allowTags` |  | `string[]` |  |
+| `denyTags` |  | `string[]` |  |
+| `allowDestructive` |  | `boolean` |  |
+| `requireConfirmation` |  | `boolean` |  |
+
+#### `AgentConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `name` | yes | `string` |  |
+| `displayName` |  | `string` |  |
+| `description` |  | `string` |  |
+| `capabilities` |  | `string[]` |  |
+| `tags` |  | `string[]` |  |
+| `model` |  | `string` |  |
+| `instructions` |  | `string \| string[]` |  |
+| `prompts` |  | `PromptReference[]` |  |
+| `skills` |  | `string[]` |  |
+| `tools` |  | `InferenceServiceToolDefinition[]` |  |
+| `responseSchema` |  | `AgentResponseSchemaConfiguration` |  |
+| `reasoning` |  | `AIReasoningConfiguration` |  |
+| `peers` |  | `AgentPeerConfiguration[]` |  |
+| `delegation` |  | `AgentDelegationConfiguration` |  |
+| `policy` |  | `SkillPolicyConfiguration` |  |
+| `memory` |  | `AgentMemoryConfiguration` |  |
+| `workspace` |  | `AgentWorkspaceConfiguration` |  |
+| `context` |  | `AgentContextConfiguration` |  |
+| `loop` |  | `AgentLoopConfiguration` |  |
+| `http` |  | `AgentHttpConfiguration` |  |
+| `agui` |  | `AgentAguiConfiguration` |  |
+| `mcp` |  | `AgentMcpConfiguration` |  |
+| `a2a` |  | `AgentA2AConfiguration` |  |
+| `metadata` |  | `Record<string, unknown>` |  |
+
+#### `PromptReference`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `name` | yes | `string` |  |
+| `variables` |  | `Record<string, unknown>` |  |
+| `version` |  | `string` |  |
+
+#### `AgentResponseSchemaConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `name` |  | `string` |  |
+| `schema` | yes | `Record<string, unknown>` |  |
+
+#### `AIReasoningConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `effort` |  | `AIReasoningEffort` |  |
+| `budgetTokens` |  | `number` |  |
+| `output` |  | `"hidden" \| "summary" \| "full"` |  |
+
+#### `AgentPeerConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `agent` | yes | `string` |  |
+| `as` |  | `string` |  |
+| `description` |  | `string` |  |
+| `tags` |  | `string[]` |  |
+| `timeoutMs` |  | `number` |  |
+
+#### `AgentDelegationConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `maxDepth` |  | `number` |  |
+| `maxChildRuns` |  | `number` |  |
+| `allowCycles` |  | `boolean` |  |
+
+#### `SkillPolicyConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `maxSteps` |  | `number` |  |
+| `maxToolRounds` |  | `number` |  |
+| `timeoutMs` |  | `number` |  |
+| `allowTags` |  | `string[]` |  |
+| `denyTags` |  | `string[]` |  |
+| `allowDestructive` |  | `boolean` |  |
+| `requireConfirmation` |  | `boolean` |  |
+
+#### `AgentMemoryConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `eventWindow` |  | `number` |  |
+| `summarizeAfter` |  | `number` |  |
+
+#### `AgentWorkspaceConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `docs` |  | `string` |  |
+| `collection` |  | `string` |  |
+| `blobs` |  | `string` |  |
+| `container` |  | `string` |  |
+| `namespace` |  | `string` |  |
+| `tools` |  | `boolean` |  |
+| `maxInlineBytes` |  | `number` |  |
+| `storeLargeToolResultsAsBlobs` |  | `boolean` |  |
+
+#### `AgentContextConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `strategy` |  | `"none" \| "summary" \| "retrieval" \| "recent" \| "workspace" \| "hybrid"` |  |
+| `budgetTokens` |  | `number` |  |
+| `recent` |  | `{ events?: number \| undefined; toolResults?: number \| undefined; }` |  |
+| `compaction` |  | `{ maxToolResultChars?: number \| undefined; summarizeToolResults?: boolean \| undefined…` |  |
+| `memory` |  | `{ includeWorkspaceItems?: boolean \| undefined; retrieveRelevantItems?: boolean \| unde…` |  |
+
+#### `AgentLoopConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `maxSteps` |  | `number` |  |
+| `maxToolRounds` |  | `number` |  |
+| `timeoutMs` |  | `number` |  |
+
+#### `AgentHttpConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `path` | yes | `string` |  |
+| `useHttp` |  | `string` |  |
+
+#### `AgentAguiConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `path` | yes | `string` |  |
+| `useHttp` |  | `string` |  |
+
+#### `AgentMcpConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `expose` |  | `boolean` |  |
+| `useMcp` |  | `string` |  |
+| `toolName` |  | `string` |  |
+| `description` |  | `string` |  |
+
+#### `AgentA2AConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `discoverable` |  | `boolean` |  |
+| `card` |  | `Partial<AgentCard>` |  |
+
+
+<!-- generated:keys:end -->

@@ -33,8 +33,8 @@ Intelligence 0.9 runs on Platform 0.9, and names the exact Platform version it n
 
 ```json title="package.json"
 "dependencies": {
-    "@3flows/intelligence": "0.9.7",
-    "@3flows/platform": "0.9.6"
+    "@3flows/intelligence": "0.9.0",
+    "@3flows/platform": "0.9.0"
 }
 ```
 

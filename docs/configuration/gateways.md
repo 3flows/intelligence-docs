@@ -154,3 +154,283 @@ policyBundles:
 policies:
   - { name: ai-gateway, type: cedar, bundle: gateway-policy }
 ```
+
+## The content of a configuration
+
+What `config:` holds inline and what a signed artifact (`intelligence-gateway-config`) carries, as its JSON Schema:
+
+<!-- generated:content:start -->
+
+_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "currency": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "aliases": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "candidates": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "upstream": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "weight": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "priority": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "region": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "upstream"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "candidates"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "number",
+            "minimum": 0
+          },
+          "output": {
+            "type": "number",
+            "minimum": 0
+          },
+          "reasoning": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "input",
+          "output"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "budgets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "per": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "tenant",
+                "cell",
+                "principal",
+                "actor",
+                "session",
+                "run",
+                "alias",
+                "upstream"
+              ]
+            }
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "day",
+              "month"
+            ]
+          },
+          "limit": {
+            "type": "number",
+            "minimum": 0
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "onExceeded": {
+            "type": "string",
+            "enum": [
+              "deny",
+              "downgrade"
+            ]
+          },
+          "downgradeTo": {
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "reconciled": {
+            "type": "object",
+            "properties": {
+              "period": {
+                "type": "string"
+              },
+              "otherMicros": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "at": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "period",
+              "otherMicros"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "name",
+          "limit"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "health": {
+      "type": "object",
+      "properties": {
+        "failureThreshold": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "cooldown": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "aliases"
+  ],
+  "additionalProperties": false
+}
+```
+
+<!-- generated:content:end -->
+
+## All keys
+
+<!-- generated:keys:start -->
+
+_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+
+#### `GatewayConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `name` | yes | `string` |  |
+| `role` |  | `"data-plane" \| "control-plane"` | A data plane (the default) answers requests; a control plane publishes what the cells' data planes run. |
+| `description` |  | `string` |  |
+| `http` |  | `GatewayHttpConfiguration` |  |
+| `policy` |  | `string` | The policy (`policies[].name`) asked before every request. Without one, aliases are permitted. |
+| `config` |  | `{ aliases: Record<string, { candidates: { upstream: string; weight?: number \| undefine…` | The configuration, inline. |
+| `artifact` |  | `string` | Or: the source of signed configuration artifacts (`artifacts[].name`). |
+| `recording` |  | `GatewayRecordingConfiguration` |  |
+| `openai` |  | `GatewayOpenAIConfiguration` | The OpenAI-compatible routes (`{root}/openai/v1/chat/completions`, `/embeddings`, `/models`), or their path. |
+| `controlPlane` |  | `GatewayControlPlaneLink` | Where this data plane reports to: heartbeats, usage, and when to refresh what the control plane published. |
+| `publishing` |  | `GatewayControlPlaneConfiguration` | For a control plane: how it signs, and where it keeps the cells, the data planes and their usage. |
+| `breakers` |  | `{ kv: string; }` | Where the circuit breakers are kept for every instance of this gateway (`kvs[].name`). Without it, per process. |
+| `ledger` |  | `{ kv?: string \| undefined; }` | Where budgets are counted: a KV (`kvs[].name`, `DEFAULT` without it). Hard across instances only on a shared one. |
+
+#### `GatewayHttpConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `useHttp` |  | `string` | The HTTP server (`https[].name`) the gateway is served on. Defaults to `DEFAULT`. |
+| `path` |  | `string` | The root of the gateway's routes: `/ai-gateway` serves `/ai-gateway/v1/chat`. |
+
+#### `GatewayRecordingConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `content` |  | `GatewayRecordingContent` | What is recorded of every request: nothing, its metadata, its messages and answer redacted, or as they are. |
+| `retention` |  | `string \| number` | How long a record is kept: `30d`, `12h`, `90m`, or milliseconds. Defaults to 30 days. |
+| `doc` |  | `string` | The docs provider (`docs[].name`) the records go to. Defaults to `DEFAULT`. |
+| `collection` |  | `string` | The collection of the records. Defaults to `gateway-requests`. |
+| `journal` |  | `string` | A Platform journal (`journals[].name`) every request is also written to, without content: append-only and tamper-evident. Where a permit asks `audit`, the request goes upstream only once its intent is written. |
+
+#### `GatewayControlPlaneLink`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `service` | yes | `string` | The Platform service the control plane runs in: `remotes[]` or discovery (or this runtime's). |
+| `path` |  | `string` | The control plane's root on that service (`gateways[].http.path` of the control plane). |
+| `cell` |  | `string` | The cell this data plane is. Defaults to `instance.labels.cell`, else the gateway's name. |
+| `heartbeat` |  | `string \| number` | How often it says it is there: `30s` (the default). |
+| `flush` |  | `string \| number` | How often the usage of its requests is sent: `15s` (the default). |
+| `policyBundle` |  | `string` | The policy bundle source (`policyBundles[].name`) refreshed when the control plane has published a newer one. |
+| `advertise` |  | `string` | The address the control plane may push publications to: this gateway's `{root}/v1/control/push` as the control plane reaches it. Without it, publications arrive with the next heartbeat or refresh. |
+
+#### `GatewayControlPlaneConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `signing` | yes | `{ key: string; }` | The private key (PEM) the cells' artifacts and policy bundles are signed with. Use a `$vault` reference. |
+| `validity` |  | `string \| number` | How long a published artifact holds (`7d`), and how long after it still decides with a warning (`1d`). |
+| `grace` |  | `string \| number` |  |
+| `doc` |  | `string` | The docs provider (`docs[].name`) its definitions, registry and usage are kept in. Defaults to `DEFAULT`. |
+| `stale` |  | `string \| number` | After how long without a heartbeat a data plane is said to be gone (`2m`). |
+| `reconcile` |  | `string \| number` | How often the cells with shared budgets are published again with what the other cells spent (`5m`). Without it, only when they are published. |
+| `push` |  | `boolean` | Whether a publication is pushed to the data planes that advertise where (`controlPlane.advertise`). |
+| `usageRetention` |  | `string \| number` | How long usage events are kept (`400d`, the default): older ones are removed. |
+| `forget` |  | `string \| number` | After how long without a heartbeat a data plane is taken out of the registry (`7d`, the default). |
+| `alerts` |  | `{ thresholds?: number[] \| undefined; mq?: string \| undefined; topic?: string \| undef…` | When it says that something needs a look: budgets that come near their limit, data planes that went away. |
+
+
+<!-- generated:keys:end -->

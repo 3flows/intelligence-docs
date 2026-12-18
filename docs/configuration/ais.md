@@ -102,3 +102,74 @@ Any other value `x` looks for a class registered as `@Register('x', 'ai')`. See 
 ## Selection
 
 Without `.model(name)`, a chain uses `DEFAULT` if it has the capability, otherwise the first AI in this list that has it.
+
+## All keys
+
+Every key of the section, read off the published build with its doc comment. Nested objects follow in tables of their own.
+
+<!-- generated:keys:start -->
+
+_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+
+#### `AIConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `name` | yes | `string` |  |
+| `provider` | yes | `string` |  |
+| `model` | yes | `string` |  |
+| `connection` |  | `AIConnectionConfiguration` |  |
+| `capabilities` |  | `AICapabilitiesConfiguration` |  |
+| `defaults` |  | `AIDefaultsConfiguration` |  |
+| `providerOptions` |  | `Record<string, unknown>` |  |
+| `labels` |  | `string[]` |  |
+| `description` |  | `string` |  |
+| `parameters` |  | `Record<string, unknown>` | Compatibility escape hatch for old/new provider-specific values. Prefer connection/defaults/providerOptions. |
+
+#### `AIConnectionConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `apiKey` |  | `string` |  |
+| `baseUrl` |  | `string` |  |
+| `endpoint` |  | `string` |  |
+| `deployment` |  | `string` |  |
+| `apiVersion` |  | `string` |  |
+| `scope` |  | `string` |  |
+| `region` |  | `string` |  |
+| `organization` |  | `string` |  |
+| `project` |  | `string` |  |
+
+#### `AIDefaultsConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `temperature` |  | `number` |  |
+| `topP` |  | `number` |  |
+| `seed` |  | `number` |  |
+| `maxTokens` |  | `number` |  |
+| `maxCompletionTokens` |  | `number` |  |
+| `maxInputTokens` |  | `number` |  |
+| `reasoning` |  | `AIReasoningConfiguration` |  |
+| `reasoningEffort` |  | `AIReasoningEffort` |  |
+| `timeoutMs` |  | `number` |  |
+| `retry` |  | `AIRetryConfiguration` |  |
+
+#### `AIReasoningConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `effort` |  | `AIReasoningEffort` |  |
+| `budgetTokens` |  | `number` |  |
+| `output` |  | `"hidden" \| "summary" \| "full"` |  |
+
+#### `AIRetryConfiguration`
+
+| Key | Required | Type | Meaning |
+|---|---|---|---|
+| `attempts` |  | `number` |  |
+| `backoffMs` |  | `number` |  |
+| `escalation` |  | `number[]` |  |
+
+
+<!-- generated:keys:end -->
