@@ -132,8 +132,8 @@ Up to here, every feature is a call: we decide what the model gets, and it answe
 |---|---|---|
 | [33. Agents that work together](./agents-together.md) | One agent does two jobs | `peers`, delegation, agent cards |
 | [34. Confirm before acting](./confirm-before-acting.md) | Some things a model must not decide alone | `requiresConfirmation`, waiting runs, `resume` |
-| [35. A console for the team](./a-console.md) | The team wants to see the assistant work, and see an order, not a paragraph | AG-UI, UI tools, MCP |
-| [36. Many at once](./many-at-once.md) | A policy changed, and hundreds of tickets must be triaged again | `collection(...)` |
+| [36. A console for the team](./a-console.md) | The team wants to see the assistant work, and see an order, not a paragraph | AG-UI, UI tools, MCP |
+| [37. Many at once](./many-at-once.md) | A policy changed, and hundreds of tickets must be triaged again | `collection(...)` |
 
 ## The samples
 

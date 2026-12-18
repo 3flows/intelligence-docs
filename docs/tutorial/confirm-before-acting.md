@@ -6,11 +6,23 @@ title: 34. Confirm before acting
 
 **Where we are:** the case researcher reads, asks and writes a brief. Everything it can do is read-only.
 
-**The problem:** the most common next step in a brief is *"send a return label"*. The colleague reads the brief, agrees, opens the shipping system and sends the label. The agent could do that last part. But a label is an email to a customer, and Velo pays for the parcel. That's not something a model decides on its own.
+**What we want:** the agent prepares the return label as the next step of the brief, and a colleague sends it with one *yes*.
+
+## The obvious way
+
+Give the agent a `send_return_label` tool. The brief says the label is the next step; the agent can just do it.
+
+## Where it breaks
+
+- **A label is an email to a customer, and Velo pays for the parcel.** That can't be taken back, and it's not
+  something a model decides on its own, however good the brief is.
+- **Leaving the tool out** keeps the colleague doing the last, mechanical part by hand: open the shipping system,
+  find the order, send.
+- **A flag in the prompt** (*"ask before sending"*) is a request to the model, not a rule the code enforces.
 
 [Chapter 21](./humans-in-the-loop.md) listed the ways to keep a person in the loop. The last one was *wait for approval*, for anything that can't be taken back. This is it.
 
-## The solution: a tool that needs a yes
+## The concept: a tool that needs a yes
 
 The action becomes a tool, marked with **`requiresConfirmation`**:
 
@@ -128,7 +140,7 @@ handler('decideCase', t.object({ ticketId: t.string(), approve: t.boolean() }), 
 
 One thing to know about `resume`: the agent works on its task **again**, this time with the confirmation. It reads, asks the advisor and calls the tool, which now runs. So a resumed run costs a second pass, and the steps before the confirmed tool must be safe to repeat. Here they only read.
 
-## Run it
+## Try it
 
 ```sh
 yarn step:34

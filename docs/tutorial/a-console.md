@@ -1,14 +1,25 @@
 ---
-title: 35. A console for the team
+title: 36. A console for the team
 ---
 
-# 35. A console for the team
+# 36. A console for the team
 
 **Where we are:** the team has briefs, and decides what the researcher may do. All of it through handlers: a request goes in, a JSON document comes out.
 
-**The problem:** Velo builds a console for the support team: a ticket on the left, an assistant on the right. A colleague asks *"where's the order of this ticket?"* and expects to see the assistant work, and to see an order, not a paragraph about an order. A handler that answers once with text does neither.
+**What we want:** a console for the support team: a ticket on the left, an assistant on the right that shows how it works, and shows an order as an order, not as a paragraph about one.
 
-## The solution: AG-UI, and UI tools
+## The obvious way
+
+A handler that takes the colleague's question, runs the agent, and returns its text, as every handler so far.
+
+## Where it breaks
+
+- **Nothing to watch.** The colleague waits for the whole run and sees nothing in between: which tool, which step.
+- **Text, not things.** An order is fields and a status; a paragraph about it has to be read, and can't be clicked.
+- **Every frontend its own protocol.** Streaming, tool calls, confirmations and UI each need a format between the
+  service and the browser, and every console would invent one.
+
+## The concept: AG-UI, and UI tools
 
 Two things are missing, and each has a building block.
 
@@ -60,8 +71,10 @@ Like the chatbot in [chapter 26](./a-chatbot.md), it gets a server of its own:
 ```yaml title="intelligence.yml"
   # The team's console talks to this one: the desk assistant, over AG-UI.
   - name: console
-    port: 3002
+    port: 3004
 ```
+
+3001 is the shop's chat, 3002 the signed-in chat of [chapter 27](./who-a-turn-is-for.md), 3003 the MCP server below.
 
 - **`agui`** serves the agent at `POST /desk-assistant`. The request is an AG-UI run: the messages so far, and the frontend's **state**. The response is a stream of server-sent events.
 - **`http`** adds plain run routes under its path (`POST /runs`, `POST /runs/stream`, `GET /runs/:runId`, `GET /runs/:runId/events`, `/resume`, `/steer`, `/stop`) and the agent's card at `GET /card`.
@@ -69,7 +82,7 @@ Like the chatbot in [chapter 26](./a-chatbot.md), it gets a server of its own:
 ### What a run looks like
 
 ```sh
-curl -N -X POST localhost:3002/desk-assistant -H 'Content-Type: application/json' -d '{
+curl -N -X POST localhost:3004/desk-assistant -H 'Content-Type: application/json' -d '{
   "threadId": "t1", "runId": "r1",
   "state": { "ticketId": "5f0c…" },
   "messages": [{ "id": "m1", "role": "user", "content": "Where is the order of this ticket?" }]
@@ -168,7 +181,7 @@ The colleague writes *"Send the customer a return label."* The assistant calls t
 An **interrupt** is a question the run stopped on. The console shows it: *Send a return label for this ticket? Yes / No.* The answer is the next request, which carries no message, only the answer:
 
 ```sh
-curl -N -X POST localhost:3002/desk-assistant -H 'Content-Type: application/json' -d '{
+curl -N -X POST localhost:3004/desk-assistant -H 'Content-Type: application/json' -d '{
   "threadId": "t1", "runId": "r2",
   "resume": [{ "interruptId": "agent-run:7c1e…#0", "status": "resolved" }]
 }'
@@ -200,13 +213,13 @@ The name and description the MCP client sees are the ones on `tool(...)`. `impor
 
 An agent can be offered over MCP too, with an `mcp` block: other assistants then get tools to run it (`run_desk_assistant`) and to follow the run.
 
-## Run it
+## Try it
 
 ```sh
-yarn step:35
+yarn step:36
 curl -X POST localhost:3000/orders/seedOrders
 # create a ticket, as before, then the curl from above
-curl localhost:3002/agents/desk-assistant/card
+curl localhost:3004/agents/desk-assistant/card
 ```
 
 ## Test it
@@ -289,6 +302,6 @@ test('the same agent has run routes and a card over HTTP', async () => { /* … 
 
 > The team's console talks to a desk assistant over AG-UI. The assistant reads cases and shows orders as cards. It can do one thing for a customer, send a return label, and only after the colleague in the console said yes. The help center search is also offered as an MCP server.
 
-A second server and a third are two more ways in. Who can reach port 3002, and who 3003? The assistant reads any ticket whose id is in the state: the console must only send ids the colleague may see, and for stricter rules the tools check it themselves. And `state` comes from a browser. It's data for the model, but the model acts on it: treat it like any other input from outside.
+A second server and a third are two more ways in. Who can reach port 3004, and who 3003? The assistant reads any ticket whose id is in the state: the console must only send ids the colleague may see, and for stricter rules the tools check it themselves. And `state` comes from a browser. It's data for the model, but the model acts on it: treat it like any other input from outside.
 
-[Sample: step 35](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/35-a-console) · Next: [Many at once](./many-at-once.md)
+[Sample: step 36](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/36-a-console) · Next: [Many at once](./many-at-once.md)

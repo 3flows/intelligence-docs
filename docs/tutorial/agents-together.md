@@ -6,9 +6,21 @@ title: 33. Agents that work together
 
 **Where we are:** the case researcher prepares a brief for tickets a person takes over. It reads the chat, looks up orders and searches the help center.
 
-**The problem:** the researcher does two jobs. It collects the facts of a case, and it interprets Velo's rules: is this a return, a warranty case, a shipping problem? The second job keeps growing. Every new rule lands in the researcher's instructions, and the next agent that needs to know the rules would get a copy of them.
+**What we want:** a brief whose facts come from the researcher and whose reading of Velo's rules comes from one place, which every agent that needs the rules can ask.
 
-## The solution: a second agent, as a peer
+## The obvious way
+
+Add the rules to the case researcher's instructions: returns, warranty, shipping, and what each means for the next step.
+
+## Where it breaks
+
+- **One agent, two jobs.** It collects the facts of a case *and* interprets the rules. Every new rule makes its
+  instructions longer, and its evaluation covers both at once.
+- **Copies.** The next agent that needs the rules gets a copy of them, and the copies drift.
+- **Everything, to everyone.** An agent that interprets rules doesn't need the customer's email; one that holds all
+  the tools and all the data gets it anyway.
+
+## The concept: a second agent, as a peer
 
 Knowing the rules becomes an agent of its own, the **policy advisor**. The researcher keeps the case; when it needs a rule, it asks.
 
@@ -124,7 +136,7 @@ handler('team', t.object({ capability: t.string().optional() }).optional(), t.ar
 Discovery finds the agents of this application. The cards have the A2A shape, so they can be published, but Intelligence doesn't call agents in other systems over the A2A protocol: a peer is always an agent of the same application.
 :::
 
-## Run it
+## Try it
 
 ```sh
 yarn step:33
@@ -176,7 +188,7 @@ test('the advisor works inside the researcher’s run, and its answer comes back
 });
 ```
 
-## Retention, again
+## In production: retention, again
 
 Asking a peer leaves records: a delegation, and the peer's run with its own model calls. `forgetRun` from [chapter 31](./skills-and-agents.md) follows them:
 

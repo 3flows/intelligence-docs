@@ -1,16 +1,25 @@
 ---
-title: 36. Many at once
+title: 37. Many at once
 ---
 
-# 36. Many at once
+# 37. Many at once
 
 **Where we are:** every new ticket goes through the intake, one at a time, as it arrives.
 
-**The problem:** in [chapter 17](./improve-with-evidence.md), the routing policy changed: placed orders now belong to billing. New tickets follow the new policy. The few hundred tickets already in the queues were routed by the old one, and some of them now sit with the wrong team. Somebody has to triage them all again.
+**What we want:** the few hundred tickets routed by the old policy, triaged again under the new one, in minutes, with a result for every ticket, including those that failed.
 
-A loop with `await` takes an hour. `Promise.all` over five hundred tickets starts 2,500 model calls at once, runs into the provider's rate limit, and one failure rejects everything.
+## The obvious way
 
-## The solution: `collection()`
+A loop: for every ticket, `await triage(ticket)`, store the result.
+
+## Where it breaks
+
+- **A loop with `await` takes an hour**: five model calls per ticket, one ticket after another.
+- **`Promise.all` over five hundred tickets** starts 2,500 model calls at once, runs into the provider's rate limit,
+  and one failure rejects everything.
+- **Neither says which tickets failed**, so the next try starts from the beginning.
+
+## The concept: `collection()`
 
 `inference().collection(items)` runs the same work over many items, with the three things a batch needs: a limit on how much runs at once, a retry per item, and a result for every item.
 
@@ -91,10 +100,10 @@ The third argument of every function is the item's context. `context.subject('ti
 
 A collection runs in the request that started it. For five hundred tickets that's fine. For fifty thousand, put the ticket ids on a queue, and let the intake workflow do each one.
 
-## Run it
+## Try it
 
 ```sh
-yarn step:36
+yarn step:37
 curl -X POST localhost:3000/retriage
 ```
 
@@ -149,4 +158,4 @@ test('one failing ticket does not stop the others, and it got its second attempt
 
 This is a bulk change to live data, started by one request. Who may call it? What does it cost: tickets times five calls? And it changes routing without a person in between: after a policy change, run the evaluation of [chapter 16](./measure.md) first, and look at the `moved` list before the teams do.
 
-[Sample: step 36](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/36-many-at-once) · Next: [What's next](./whats-next.md)
+[Sample: step 37](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/37-many-at-once) · Next: [What's next](./whats-next.md)
