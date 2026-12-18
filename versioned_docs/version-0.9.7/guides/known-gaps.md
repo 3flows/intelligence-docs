@@ -26,6 +26,8 @@ This page lists what doesn't work yet in `@3flows/intelligence@0.9.7`, and how t
 
 **Binary files.** Whether an image or a PDF can be sent depends on the provider and the operation. Where it can't, the call fails with `AI … does not support file input for this operation`. Text files (`.txt`, `.md`, `.json`, `.csv`, …) are read and sent as text. *Workaround:* convert first, for example extract the text of a PDF before calling `extract`.
 
+**Images as file inputs over the Responses API.** With `api: responses` (OpenAI, `openai-compatible`, Azure), an image passed as a file input (`.with(file)`, `type: 'file'` with `image/*`) is sent as `input_file`, which the API refuses; a PDF works. Fixed in 0.9.8. *Workaround:* send the image as content of a message, `{ role: 'user', content: [{ type: 'image', url: 'data:image/png;base64,…' }] }`, which goes as `input_image`.
+
 **Decisions don't read binary files.** `choice`, `check` and `score` send the name and type of non-text inputs, not their content.
 
 ## Capabilities without a bundled provider
