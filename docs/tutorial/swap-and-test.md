@@ -6,13 +6,34 @@ title: 4. Swap the model, test without one
 
 **Where we are:** an intelligent service drafts replies with a versioned prompt.
 
-**The problem:** two questions come up before anyone builds more. *Are we tied to OpenAI?* And *how do we test this?* A test against a real model is slow, costs money, needs a key in CI, and fails randomly because the answers change.
+**What we want:** to know we aren't tied to one vendor, and tests that run anywhere, every time, for free.
 
-Both have the same answer: **the model is configuration.**
+## The obvious way
 
-## Swap the model
+Test the handler as it runs: start the service, post a ticket, and check the reply. For another vendor, change the
+code where it calls the model.
 
-The service asks for a capability; the YAML names the model. Another provider is a YAML change:
+## Where it breaks
+
+Run step 03 without a key, the way CI would:
+
+```sh
+unset OPENAI_API_KEY
+yarn step:03
+curl -X POST localhost:3000/draftReply -H 'Content-Type: application/json' \
+  -d '{"email":"ada@example.com","subject":"Brakes squeak","body":"My new bike squeaks."}'
+# {"status":500,"detail":"HTTP 401 : POST https://api.openai.com/v1/chat/completions … You didn't provide an API key …"}
+```
+
+With a key it's worse in another way: every test run calls OpenAI, takes seconds per test, costs money, and an
+assertion on the reply fails at random, because the reply is different every time. A test of *our* code (the right
+prompt, the ticket as input, the reply returned, an error reported) fails because of *theirs*.
+
+## The concept: the model is configuration
+
+The service asks for a capability; the YAML names the model. That answers both questions.
+
+### Another model is a YAML change
 
 ```yaml title="intelligence.yml"
 ais:
@@ -38,13 +59,18 @@ ais:
 yarn step:04:local
 ```
 
-The service code didn't change. `capabilities` tells Intelligence what the local model can do, because it can't guess it from the name; see [Local models](../guides/local-models.md).
+The service code didn't change. `capabilities` tells Intelligence what the local model can do, because it can't guess
+it from the name; see [Local models](../guides/local-models.md).
 
-## Test without a model
+### A test is a scripted model
 
-A test should check what *we* wrote: that the handler sends the right prompt and the right data, and does the right thing with the answer. Whether the model's answers are *good* is a different question, answered by evaluations in [Part 5](./measure.md).
+A test checks what *we* wrote: that the handler sends the right prompt and the right data, and does the right thing
+with the answer. Whether the model's answers are *good* is a different question, answered by evaluations in
+[Part 5](./measure.md).
 
-So tests replace the model the same way we just replaced OpenAI: with a provider. A **scripted** one, which answers what the test tells it to, and records what it was asked. Providers are ordinary registered classes, so it's a small file, and every sample step has used it since step 1.
+So tests replace the model the way we just replaced OpenAI: with a provider. A **scripted** one, which answers what
+the test tells it to, and records what it was asked. Providers are ordinary registered classes, so it's a small file,
+and every sample step has used it since step 1.
 
 ```ts title="_shared/scripted-ai.ts (excerpt)"
 @Register('scripted', 'ai')
@@ -71,9 +97,12 @@ export class ScriptedAI extends AI {
 }
 ```
 
-A **script** is a function from request to answer: a string, a structured value, or a full response with tool calls. Every request is recorded, with `ai`, the name of the AI it went to. The full file is in the [testing guide](../guides/testing.md#the-scripted-provider).
+A **script** is a function from request to answer: a string, a structured value, or a full response with tool calls.
+Every request is recorded, with `ai`, the name of the AI it went to. The full file is in the
+[testing guide](../guides/testing.md#the-scripted-provider).
 
-Tests shouldn't have their own configuration that drifts from the real one. `runOffline` loads the step's real YAML and changes one thing: every AI's `provider` becomes `scripted`.
+Tests shouldn't have a configuration of their own that drifts from the real one. `runOffline` loads the step's real
+YAML and changes one thing: every AI's `provider` becomes `scripted`.
 
 ```ts title="_shared/offline.ts"
 export async function runOffline(path: string): Promise<void> {
@@ -87,13 +116,17 @@ export async function runOffline(path: string): Promise<void> {
 }
 ```
 
-Services, prompts, AI names and models stay exactly as in production. That's the platform's portability, used for testing: **same code, different YAML.**
+Services, prompts, AI names and models stay exactly as in production: **same code, different YAML.**
 
 :::tip The library's testing kit
-For your own projects, `@3flows/intelligence/testing` ships the same idea ready-made: `runOffline(path)`, a `ScriptedAI` with `respond(...)`, `queue(...)` and `requests()`, plus `expectPrompt(...)` and `collectStream(...)`. It scripts chat and structured answers. The samples carry their own scripted provider because later chapters also script embeddings, reranking and moderation. See the [testing guide](../guides/testing.md).
+For your own projects, `@3flows/intelligence/testing` ships the same idea ready-made: `runOffline(path)`, a
+`ScriptedAI` with `respond(...)`, `queue(...)` and `requests()`, plus `expectPrompt(...)` and `collectStream(...)`.
+It scripts chat, structured answers, transcriptions, and embeddings and reranking where an AI's `capabilities` say
+so. The samples carry their own scripted provider because later chapters also script moderation. See the
+[testing kit](../reference/testing-kit.md).
 :::
 
-## The test
+## Test it
 
 ```ts title="step.test.ts"
 for (const yaml of ['intelligence.yml', 'intelligence.local.yml']) {
@@ -121,9 +154,10 @@ for (const yaml of ['intelligence.yml', 'intelligence.local.yml']) {
 
 The same four tests run against both YAML files: the swap is tested, too.
 
-## Run it
+## Try it
 
 ```sh
+unset OPENAI_API_KEY
 yarn test
 ```
 
@@ -137,16 +171,19 @@ yarn test
   …
 ```
 
-No key, no network, the same result every time. From here on, every chapter ends with a **Test it** section built this way.
+No key, no network, the same result every time. From here on, every chapter ends with a **Test it** section built
+this way.
 
 ## What you learned
 
 - **The model is configuration.** Providers, local or hosted, are a YAML change.
-- **Tests check the call and the handling, not the model.** Assert on `ScriptedAI.requests`; script the answers.
+- **Tests check the call and the handling, not the model.** Assert on what the scripted model was asked; script the
+  answers.
 - A provider is a registered class. The tests swap providers the way production swaps databases.
 
 ## Reviewer's view
 
-The tests read as the feature's contract: *prompt `support.reply` for Velo, ticket as input, draft as reply, errors reported.* When the next change touches the call, one of these tests should change with it. If none does, ask why.
+The tests read as the feature's contract: *prompt `support.reply` for Velo, ticket as input, draft as reply, errors
+reported.* When the next change touches the call, one of these tests should change with it. If none does, ask why.
 
 [Sample: step 04](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/04-swap-and-test) · Next: [Choose](./choose.md)

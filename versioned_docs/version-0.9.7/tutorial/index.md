@@ -22,16 +22,24 @@ The tutorial has nine parts. The app only grows; each part ends with something t
 | **8. Give it a role** | From one call to an assistant with a job | A public help chat, an agent that prepares cases, and the intake as a process |
 | **9. Grow it** | More than one agent, people in the loop, a frontend, a batch | Two agents, an approval, a console for the team, and a batch job |
 
-Every chapter follows the same pattern:
-
-- **Where we are:** the app so far
-- **The problem:** what's missing or broken
-- **The solution:** the smallest change that fixes it
-- **Run it:** see it working with a real model
-- **Test it:** prove it without one
-- **Reviewer's view:** what a human needs to understand to approve the change
-
 This tutorial builds on the [3flows Platform](https://3flows.github.io/platform-docs/). Services, handlers, `docs`, `blobs`, `mq` and `vectors` are used as they are. If you're new to language models, read [Models for application developers](../concepts/models-for-developers.md) first; it takes ten minutes.
+
+## How every chapter works
+
+You won't be handed a concept and told to use it. Every chapter follows the path a developer would actually take:
+
+1. **The obvious way.** You need something new, and you build it the way you'd build it anywhere: a vendor SDK, a
+   template string, a constant, a test against the real model.
+2. **Where it breaks.** You do one more thing (run the tests without a key, send a ticket with ideas of its own,
+   change a rule) and watch it break. Where it can be seen, the chapter gives you the commands.
+3. **The concept.** One Intelligence concept that fixes exactly that problem, and the smallest change that introduces
+   it.
+4. **Try it** with a real model, and **test it** without one.
+5. **In production**, where it matters: what changes when it's live.
+6. **Reviewer's view.** What a human needs to understand to approve the change, in a few lines.
+
+_The chapters are being moved to this pattern part by part; Part 1 is done. The others still follow the earlier one:
+where we are, the problem, the solution, run it, test it, reviewer's view._
 
 ## The journey
 
