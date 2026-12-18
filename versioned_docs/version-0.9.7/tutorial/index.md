@@ -38,9 +38,6 @@ You won't be handed a concept and told to use it. Every chapter follows the path
 5. **In production**, where it matters: what changes when it's live.
 6. **Reviewer's view.** What a human needs to understand to approve the change, in a few lines.
 
-_The chapters are being moved to this pattern part by part; Parts 1 to 7 are done. The others still follow the earlier
-one: where we are, the problem, the solution, run it, test it, reviewer's view._
-
 ## The journey
 
 ### Part 1: Build it
@@ -132,6 +129,7 @@ Up to here, every feature is a call: we decide what the model gets, and it answe
 |---|---|---|
 | [33. Agents that work together](./agents-together.md) | One agent does two jobs | `peers`, delegation, agent cards |
 | [34. Confirm before acting](./confirm-before-acting.md) | Some things a model must not decide alone | `requiresConfirmation`, waiting runs, `resume` |
+| [35. Skills in their own process](./skills-in-their-own-process.md) | Another team wants to ship a skill on its own, and know who's asking | Skill groups, `skillSources`, the signed turn envelope |
 | [36. A console for the team](./a-console.md) | The team wants to see the assistant work, and see an order, not a paragraph | AG-UI, UI tools, MCP |
 | [37. Many at once](./many-at-once.md) | A policy changed, and hundreds of tickets must be triaged again | `collection(...)` |
 

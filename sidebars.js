@@ -79,6 +79,7 @@ const sidebars = {
           items: [
             'tutorial/agents-together',
             'tutorial/confirm-before-acting',
+            'tutorial/skills-in-their-own-process',
             'tutorial/a-console',
             'tutorial/many-at-once'
           ]

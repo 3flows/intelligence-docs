@@ -199,4 +199,4 @@ The first test is the important one: whatever the model does, no label leaves wi
 
 Read the marking, not the prompt: `requiresConfirmation` is on the tool, so no instruction and no model can skip it. Check what the colleague approves. They see the tool and its arguments; is that enough to decide? And check the repeat: between the request and the yes, the case may have changed. The resumed run reads it again, which is right; the tool should still check what it does, as any handler would.
 
-[Sample: step 34](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/34-confirm-before-acting) · Next: [A console for the team](./a-console.md)
+[Sample: step 34](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/34-confirm-before-acting) · Next: [Skills in their own process](./skills-in-their-own-process.md)
