@@ -6,9 +6,22 @@ title: 32. Workflows
 
 **Where we are:** a new ticket is triaged from the queue, routed by a rule, and, where a person has to take over, the case researcher can prepare a brief.
 
-**The problem:** *"what happens to a new ticket"* has become a process: load it, triage it, decide where it goes, and for some tickets prepare a brief. In the code, that process is a queue handler with a `try`/`catch`, and somebody has to remember to call `prepareCase`. When a ticket ends up as `triage-failed`, the log says that it failed, not where. And nobody can read the process without reading the handler.
+**What we want:** *what happens to a new ticket* as something we can read, run again, and see where it stopped.
 
-## The solution: a workflow
+## The obvious way
+
+That's what we have: a queue handler that loads the ticket, triages it in a `try`/`catch`, applies the routing rule, and, where a person has to take over, calls `prepareCase`.
+
+## Where it breaks
+
+- **The process is hidden in a handler.** Nobody can read *what happens to a new ticket* without reading the code
+  around it, and somebody has to remember to call `prepareCase`.
+- **A failure says that, not where.** A ticket that ends up `triage-failed` leaves a log line. Which step failed,
+  after how many attempts, and what ran before it?
+- **Running it again is all or nothing.** There's no way to retry the intake of one ticket without copying the
+  handler.
+
+## The concept: a workflow
 
 A **workflow** is a process written down as named steps. It's the opposite of an agent: in an agent, the model chooses the next step; in a workflow, **we** do, once, in code. The model still answers questions, inside a step.
 
@@ -161,7 +174,7 @@ handler('retryIntake', t.object({ ticketId: t.string() }), IntakeReport, async (
 
 They combine. Here, the workflow is the process, its `triage` step makes five calls, and its `brief` step runs an agent. The outer structure is the most predictable one. That's a good default: **be as deterministic as the problem allows, and let the model choose only where choosing is the job.**
 
-## Run it
+## Try it
 
 ```sh
 yarn step:32
@@ -216,6 +229,16 @@ test('a failing model fails the triage step after two attempts; the ticket keeps
     assert.equal((await getTicket(id)).status, 'open');
 });
 ```
+
+## In production
+
+- **A failed intake is not retried by the queue.** `report()` doesn't throw, so the queue handler of
+  [chapter 23](./dont-block.md) ends normally: the ticket is `triage-failed`, the log says at which step, and
+  `retryIntake` runs the workflow again for that ticket. Decide who looks at `triage-failed` tickets, and when.
+- **A retried step runs again from its start.** `retry` on a step that only reads and decides is safe; one that sends,
+  writes or charges needs to be safe to run twice first.
+- **Steps that call models cost what their calls cost.** The `brief` step runs an agent: it's the one to watch in
+  [chapter 24](./see-what-it-did.md)'s cost queries, and the reason it runs only where a person takes over.
 
 ## What you learned
 

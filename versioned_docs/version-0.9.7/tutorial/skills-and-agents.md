@@ -6,11 +6,28 @@ title: 31. Skills and agents
 
 **Where we are:** the desk answers what it can, and hands over what it can't: unsure routing, payment details, replies that failed the review. Those tickets wait in `generalQueue` for a person.
 
-**The problem:** the person who takes over starts from zero. They read the chat, look up the order, search the help center for the policy, and only then start to answer. It's the same research every time, and it's the part a model can do. But it isn't one call: what to look up next depends on what the last lookup returned.
+**What we want:** whoever takes over a ticket from the `generalQueue` finds a brief: what the customer wants, their order, the policy that applies, and what's still open.
 
-## The solution: an agent, with a skill
+## The obvious way
+
+One more call in the handler, as in Part 3: give the model the chat, the orders and the help center articles, and ask for a brief.
+
+## Where it breaks
+
+- **We don't know what it needs.** A ticket about a defect needs the order and the warranty article; one about a
+  return needs the order's delivery date first, and then the return policy. Sending everything costs tokens and buries
+  what matters; sending a fixed set misses what this ticket needs.
+- **What to look up next depends on the last lookup.** That's a loop: call, read the result, decide, call again. In a
+  handler, it's code we'd write for every kind of research, with its own limits, records and tests.
+- **The person who takes over starts from zero** in the meantime: the same research, every time.
+
+## The concept: an agent, with a skill
 
 Everything so far was a **call**: we decided what the model gets, it answered once (with a tool round or two in between). An **agent** is a model that works on a **task**: it decides which tool to use next, looks at the result, and goes on until it's done, inside limits we set.
+
+:::note
+A chatbot's *tasks* ([chapter 29](./tasks.md)) are background work for the person of a conversation. An agent's *task* is the instruction a run gets. Both work in several steps; a chatbot's task even runs as turns of the chatbot. The difference: an agent is called by code, for a job of the desk, not by a person in a conversation.
+:::
 
 That needs three things: tools, instructions for using them, and limits. All three are configuration.
 
@@ -44,7 +61,7 @@ tool('chatOfTicket', t.object({ ticketId: t.string() }), t.array(Message), async
 
 ### A skill: how to do one kind of work
 
-A **skill** bundles what's needed for one kind of work: instructions, and the tools to follow them. It's words and references, no code:
+A **skill** bundles what's needed for one kind of work: instructions, and the tools to follow them. It's words and references, no code. The chatbots of chapters [27](./who-a-turn-is-for.md) to [30](./rehearse-before-release.md) already use skills, offered by condition; an agent uses them the same way:
 
 ```yaml title="intelligence.yml"
 # A skill: what an agent needs to know and may use for one kind of work. Words and tool references, no code.
@@ -161,7 +178,7 @@ The `email` never reached the model, the agent could only read, and it stopped a
 
 Most features are calls, and should stay calls: they're cheaper, faster and easier to test. An agent pays off when the path isn't known in advance.
 
-## Run it
+## Try it
 
 ```sh
 yarn step:31
@@ -215,7 +232,7 @@ test('the tools are scoped by the ticket: another customer’s order stays hidde
 
 The first test is the agent's permission list. The second is the one that matters most: asked for Grace's order on Ada's ticket, the tool answers `null`.
 
-## Retention, once more
+## In production: retention, once more
 
 A run holds the task, the input and the events, and the agent's model calls are traced like any others, tagged with the run. So `closeTicket` from [chapter 25](./going-live.md) has more to delete:
 
