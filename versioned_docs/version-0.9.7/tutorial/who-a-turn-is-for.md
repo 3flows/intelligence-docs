@@ -250,4 +250,4 @@ Check the tool, not the prompt: does anything a model or a visitor can write dec
 email comes from `currentChatbotTurn().principal`, and the skill's condition asks for a token. Then check the server:
 an audience that only this application's tokens have, and the secret or keys from a vault, not from YAML.
 
-[Sample: step 27](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/27-who-a-turn-is-for) · Next: [Skills and agents](./skills-and-agents.md)
+[Sample: step 27](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/27-who-a-turn-is-for) · Next: [In Slack and by voice](./in-slack-and-by-voice.md)

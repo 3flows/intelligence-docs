@@ -1,8 +1,8 @@
 ---
-title: 28. Skills and agents
+title: 29. Skills and agents
 ---
 
-# 28. Skills and agents
+# 29. Skills and agents
 
 **Where we are:** the desk answers what it can, and hands over what it can't: unsure routing, payment details, replies that failed the review. Those tickets wait in `generalQueue` for a person.
 
@@ -164,7 +164,7 @@ Most features are calls, and should stay calls: they're cheaper, faster and easi
 ## Run it
 
 ```sh
-yarn step:28
+yarn step:29
 # create a ticket and chat on it, as before, then:
 curl -X POST localhost:3000/prepareCase -H 'Content-Type: application/json' -d '{"ticketId":"5f0c…"}'
 ```
@@ -248,4 +248,4 @@ async function forgetRun(runId: string): Promise<void> {
 
 Read three things. The **tool list** (the test asserts it): is there anything on it that writes, sends or pays? The **scoping**: can any tool return data of another customer, whatever the model passes? And the **limits**: what does a run cost at most? The brief itself is a suggestion for a colleague. Nothing the agent writes reaches a customer.
 
-[Sample: step 28](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/28-skills-and-agents) · Next: [Workflows](./workflows.md)
+[Sample: step 29](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/29-skills-and-agents) · Next: [Workflows](./workflows.md)

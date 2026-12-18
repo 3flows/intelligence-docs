@@ -91,6 +91,7 @@
           "items": [
             "tutorial/a-chatbot",
             "tutorial/who-a-turn-is-for",
+            "tutorial/in-slack-and-by-voice",
             "tutorial/skills-and-agents",
             "tutorial/workflows"
           ]
