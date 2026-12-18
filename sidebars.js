@@ -99,6 +99,7 @@ const sidebars = {
       label: 'Release notes',
       collapsed: false,
       items: [
+        'release/whats-new-0.9.8',
         'release/whats-new-0.9.7',
         'release/migration-0.9-to-0.9.7',
         'release/whats-new-0.9',

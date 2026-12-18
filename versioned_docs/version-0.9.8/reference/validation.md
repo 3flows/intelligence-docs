@@ -13,7 +13,7 @@ with their `path` in the configuration.
 
 <!-- generated:codes:start -->
 
-_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+_Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`._
 
 | Code | Level | Message (… is filled in) |
 |---|---|---|

@@ -13,11 +13,11 @@ npm run start
 
 | URL | What | Source |
 |---|---|---|
-| `/docs/…` | The released version, `0.9.7` | `versioned_docs/version-0.9.7` |
+| `/docs/…` | The released version, `0.9.8` | `versioned_docs/version-0.9.8` |
 | `/docs/next/…` | The next one, from the `next` builds | `docs/` |
 | `/docs/0.9/…` | 0.9.0, as it was released | `versioned_docs/version-0.9` |
 
-Write in `docs/` (it is `next`). A fix that also holds for the release goes into `versioned_docs/version-0.9.7` too.
+Write in `docs/` (it is `next`). A fix that also holds for the release goes into `versioned_docs/version-0.9.8` too.
 At a release: `npx docusaurus docs:version <version>`, set `lastVersion` and the `versions` labels in
 `docusaurus.config.js`, and keep the previous release as an archive (or drop it from `versions.json`).
 

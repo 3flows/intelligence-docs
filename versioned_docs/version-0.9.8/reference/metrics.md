@@ -10,7 +10,7 @@ as `model`; the gateway's metrics count per gateway, alias and upstream.
 
 <!-- generated:metrics:start -->
 
-_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+_Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`._
 
 | Metric | Kind | Labels | What it counts |
 |---|---|---|---|

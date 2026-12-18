@@ -124,14 +124,8 @@ test('the judge’s requests go upstream only once their intent is in the journa
     assert.ok((await journal()).map((read) => read.entry.type).includes('gateway.request.audited'));
 });
 
-test('the record keeps the request redacted, and goes after 30 days', async () => { /* … */ });
+test('the record keeps the request as the model got it, redacted, and goes after 30 days', async () => { /* … */ });
 ```
-
-:::note
-In 0.9.7 a record with `content: redacted` keeps a request's instructions, messages and tools, but not its inputs:
-the question Fluent sends is redacted on its way upstream, and missing from the record. From 0.9.8 the record keeps
-the inputs too, redacted.
-:::
 
 ## In production
 

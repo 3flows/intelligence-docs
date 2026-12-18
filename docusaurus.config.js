@@ -33,10 +33,10 @@ const config = {
           routeBasePath: 'docs',
           editUrl: 'https://github.com/3flows/intelligence-docs/tree/main/',
           // The released version is the default (/docs/…); the preview of the next one is /docs/next/….
-          lastVersion: '0.9.7',
+          lastVersion: '0.9.8',
           versions: {
             current: { label: 'next (preview)', path: 'next', banner: 'unreleased' },
-            '0.9.7': { label: '0.9.7', path: '' },
+            '0.9.8': { label: '0.9.8', path: '' },
             '0.9': { label: '0.9', path: '0.9' }
           }
         },
@@ -82,7 +82,7 @@ const config = {
             { label: 'Why 3flows Intelligence', to: '/docs/why' },
             { label: 'Concepts', to: '/docs/concepts/models-for-developers' },
             { label: 'Fluent API', to: '/docs/api/overview' },
-            { label: "What's new in 0.9.7", to: '/docs/release/whats-new-0.9.7' },
+            { label: "What's new in 0.9.8", to: '/docs/release/whats-new-0.9.8' },
             { label: 'Configuration', to: '/docs/configuration/overview' }
           ]
         },

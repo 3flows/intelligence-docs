@@ -37,7 +37,7 @@ answer with the same status, as `{ error: { message, type, code } }`.
 
 <!-- generated:gateway:start -->
 
-_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+_Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`._
 
 | Code | Status |
 |---|---|

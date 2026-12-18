@@ -144,8 +144,8 @@ that counts: should the tool ever be offered by mistake, it still answers only f
 
 ### Sessions belong to who started them
 
-On a server with identities, a session belongs to the person who started it. Anyone else gets no answer from it, and
-no model is asked. Sessions started on the public server belong to nobody, and nobody can open them on the signed-in
+On a server with identities, a session belongs to the person who started it. For anyone else it doesn't exist: a
+`404` (`CHATBOT_SESSION_NOT_FOUND`), as for a session that never did, and no model is asked. Sessions started on the public server belong to nobody, and nobody can open them on the signed-in
 one.
 
 ## Try it
@@ -208,17 +208,11 @@ test('the tool looks up orders of the person of the turn, whatever number the mo
 });
 
 test('the signed-in chat needs the shop login', async () => { /* 401 without a token, and with a forged one */ });
-test('a session belongs to who started it', async () => { /* Grace can't write into Ada's session */ });
+test('a session belongs to who started it', async () => { /* Grace writing into Ada's session: a 404 */ });
 ```
 
 The scripted model plays the attacker: it asks for an order that isn't Ada's, as a prompt injection would make a real
 model do. The test proves the answer doesn't depend on the model behaving.
-
-:::note
-In 0.9.7, a request for someone else's session answers `500`; from 0.9.8 it answers `404`
-(`CHATBOT_SESSION_NOT_FOUND`), as for a session that doesn't exist. Either way nothing is read or written, and the
-sample's test checks only that it's refused.
-:::
 
 ## In production
 

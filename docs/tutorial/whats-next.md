@@ -33,5 +33,5 @@ These chapters are in preparation:
 - [Owning an AI feature](../concepts/responsibility.md)
 - [Fluent API reference](../api/overview.md)
 - [Configuration reference](../configuration/overview.md)
-- [What's new in 0.9.7](../release/whats-new-0.9.7.md) and [Migrating from 0.9](../release/migration-0.9-to-0.9.7.md)
+- What's new in [0.9.8](../release/whats-new-0.9.8.md) and [0.9.7](../release/whats-new-0.9.7.md), and [Migrating from 0.9](../release/migration-0.9-to-0.9.7.md)
 - [Known gaps](../guides/known-gaps.md)

@@ -71,7 +71,7 @@ Every key of the section, read off the published build with its doc comment. Nes
 
 <!-- generated:keys:start -->
 
-_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+_Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`._
 
 #### `ChatbotConfiguration`
 

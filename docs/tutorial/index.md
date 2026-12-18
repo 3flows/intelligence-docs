@@ -166,7 +166,7 @@ yarn step:01                       # a single step, with a real model
 ```
 
 :::note Versions
-The tutorial and its samples run on `@3flows/intelligence@0.9.7`, on `@3flows/platform@0.9.6` (written for 0.9.0; [what's new since](../release/whats-new-0.9.7.md)). Both are pinned in the samples' `package.json`. Coming from 0.8? See [What's new in 0.9](../release/whats-new-0.9.md) and the [migration guide](../release/migration-0.8-to-0.9.md).
+The tutorial and its samples run on `@3flows/intelligence@0.9.8`, on `@3flows/platform@0.9.6` (written for 0.9.0; what's new since: [0.9.7](../release/whats-new-0.9.7.md), [0.9.8](../release/whats-new-0.9.8.md)). Both are pinned in the samples' `package.json`. Coming from 0.8? See [What's new in 0.9](../release/whats-new-0.9.md) and the [migration guide](../release/migration-0.8-to-0.9.md).
 :::
 
 Ready? To follow along in your own project, [set one up](./setup.md) first. Otherwise, start with [An intelligent service](./intelligent-service.md).

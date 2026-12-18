@@ -162,7 +162,7 @@ What `config:` holds inline and what a signed artifact (`intelligence-gateway-co
 
 <!-- generated:content:start -->
 
-_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+_Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`._
 
 ```json
 {
@@ -369,7 +369,7 @@ _Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`
 
 <!-- generated:keys:start -->
 
-_Generated from `@3flows/intelligence@0.9.7` by `scripts/generate-reference.mjs`._
+_Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`._
 
 #### `GatewayConfiguration`
 

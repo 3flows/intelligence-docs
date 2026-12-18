@@ -4,7 +4,7 @@ title: Known gaps
 
 # Known gaps
 
-This page lists what doesn't work yet in `@3flows/intelligence@0.9.7`, and how to work around it. Mention a workaround in the reviewer's view when you use one.
+This page lists what doesn't work yet in `@3flows/intelligence@0.9.8`, and how to work around it. Mention a workaround in the reviewer's view when you use one.
 
 ## Chatbots and agents
 
@@ -26,8 +26,6 @@ This page lists what doesn't work yet in `@3flows/intelligence@0.9.7`, and how t
 
 **Binary files.** Whether an image or a PDF can be sent depends on the provider and the operation. Where it can't, the call fails with `AI … does not support file input for this operation`. Text files (`.txt`, `.md`, `.json`, `.csv`, …) are read and sent as text. *Workaround:* convert first, for example extract the text of a PDF before calling `extract`.
 
-**Images as file inputs over the Responses API.** With `api: responses` (OpenAI, `openai-compatible`, Azure), an image passed as a file input (`.with(file)`, `type: 'file'` with `image/*`) is sent as `input_file`, which the API refuses; a PDF works. Fixed in 0.9.8. *Workaround:* send the image as content of a message, `{ role: 'user', content: [{ type: 'image', url: 'data:image/png;base64,…' }] }`, which goes as `input_image`.
-
 **Decisions don't read binary files.** `choice`, `check` and `score` send the name and type of non-text inputs, not their content.
 
 ## Capabilities without a bundled provider
@@ -44,9 +42,11 @@ There's no evaluation API in the library. The samples have a small harness (`_sh
 
 ## Versions
 
-**Intelligence names the exact Platform version it needs.** `@3flows/intelligence@0.9.7` depends on `@3flows/platform@0.9.6` (`0.9.0` on `0.9.0`). An application that asks for another Platform version gets two Platforms in `node_modules`, and services registered in one aren't found by the other. Pin both.
+**Intelligence names the exact Platform version it needs.** `@3flows/intelligence@0.9.8` depends on `@3flows/platform@0.9.6`, as 0.9.7 does (`0.9.0` on `0.9.0`). An application that asks for another Platform version gets two Platforms in `node_modules`, and services registered in one aren't found by the other. Pin both.
 
 ## AI gateway
+
+**A remote with only `http`** (the gateway client's `remotes[]` entry) is refused by Platform 0.9.6 at start: *Remote service gateways requires url or discovery*. *Workaround:* add a `url` besides `http` (`url: https://gw.cell.internal/.jsonrpc`); it is never called.
 
 - **No admin UI** for the control plane yet: its routes are the interface.
 - **Shared budgets are soft across cells.** A cell learns what the others spent when it is published again
