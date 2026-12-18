@@ -6,9 +6,19 @@ title: 20. Guard the output
 
 **Where we are:** messages are screened before they reach the assistant.
 
-**The problem:** the assistant itself can still say the wrong thing. The prompt says *never promise refunds or delivery dates*, and almost always it doesn't. Almost. And the answer evaluation found replies that weren't fully backed by the help center. Instructions reduce these; they can't rule them out.
+**What we want:** no reply reaches a customer that breaks a rule, even when the model slips.
 
-## The solution: review every reply before it's sent
+## The obvious way
+
+Trust the prompt: it says *never promise refunds or delivery dates*.
+
+## Where it breaks
+
+Almost always, the model doesn't. Almost. And the answer evaluation of the last chapter found replies that
+weren't fully backed by the help center. Instructions reduce these; they can't rule them out, and the customer sees the
+one that slipped through.
+
+## The concept: review every reply before it's sent
 
 The judges from [chapter 18](./judge-the-answers.md) measured answers after the fact. The same kind of judge can **gate** each reply:
 
@@ -76,7 +86,7 @@ A streamed reply is on the customer's screen before anyone could review it. So `
 
 Stream where a wrong sentence is cheap: drafts for agents, answers without policy. Use `chat` with the review where it isn't.
 
-## Cost and latency
+## In production: cost and latency
 
 The review adds two calls per turn, in parallel: the reply takes a second longer and costs a bit more. [Chapter 22](./the-right-model-for-each-job.md) moves the checks to a small, fast model.
 

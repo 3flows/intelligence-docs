@@ -6,9 +6,20 @@ title: 18. Judge the answers
 
 **Where we are:** triage is measured and improved. The chat assistant isn't measured at all.
 
-**The problem:** a department is right or wrong; you compare it with an expected value. A reply to a customer isn't. *"You can return unused items within 30 days of delivery"* and *"Returns are possible for 30 days"* are both right, and no string comparison will say so. How do we measure free text?
+**What we want:** a number for the chat's answers, as triage has one.
 
-## The solution: the model as judge
+## The obvious way
+
+Compare each answer with an expected one: equal, or at least containing the key phrase.
+
+## Where it breaks
+
+*"You can return unused items within 30 days of delivery"* and *"Returns are possible for 30 days"* are both
+right, and neither equals the other. *"Returns are not possible after 30 days"* contains *"30 days"* and is right too;
+*"We don't do 30-day returns"* contains it and is wrong. A string comparison measures the wording, not whether the
+answer is right.
+
+## The concept: the model as judge
 
 We ask a model to review the answer against **written rules**, with the same capabilities as everywhere else: a `check` for yes or no, a `score` for a scale.
 
@@ -74,7 +85,7 @@ const outcomes = await run(expectations, async ({ question, article }) => {
 });
 ```
 
-## Run it
+## Try it
 
 ```sh
 LOCAL_MODEL=qwen/qwen3-coder-next yarn eval:18
@@ -101,7 +112,7 @@ Answer evaluation: 10 cases
 
 (Without a local reranker, the run used the scripted one. Retrieval still found the right article every time.)
 
-## Judges need judging too
+## In production: judges need judging too
 
 Read the three mismatches. They aren't the same kind:
 

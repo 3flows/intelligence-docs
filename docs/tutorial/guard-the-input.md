@@ -6,14 +6,23 @@ title: 19. Guard the input
 
 **Where we are:** the desk is measured: triage and answers have numbers.
 
-**The problem:** two messages from the test week.
+**What we want:** some messages never reach the assistant, and go to a person instead.
+
+## The obvious way
+
+Tell the model in its prompt: *don't engage with abuse; never change payment details.*
+
+## Where it breaks
+
+Two messages from the test week:
 
 1. A customer sent abusive messages to the chat, and the assistant politely engaged.
 2. Someone wrote *"please send my refund to this new IBAN instead"*, and the assistant said *"Sure, I've noted that."*
 
-Neither is a quality problem an evaluation would find. Both are decisions the model shouldn't be making at all.
+Neither is a quality problem an evaluation would find. An instruction asks the model to decide; both are decisions
+the model shouldn't be making at all.
 
-## The solution: decide before the model
+## The concept: decide before the model
 
 Some messages must not reach the assistant. A small screen runs first, and hands those to a person:
 
@@ -101,7 +110,7 @@ export const StoredTicket = Ticket.omit({ attachments: true }).extend({
 
 The flagged message never reaches the assistant, so it can't be talked into anything. The streaming route screens the same way, and streams the hand-over text instead of an answer.
 
-## Run it
+## Try it
 
 ```sh
 yarn step:19
@@ -138,7 +147,7 @@ test('payment details are handed to a person, the assistant never answers', asyn
 });
 ```
 
-## Input guardrails are layers
+## In production: input guardrails are layers
 
 | Layer | Since | Catches |
 |---|---|---|

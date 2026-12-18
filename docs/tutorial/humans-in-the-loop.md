@@ -6,9 +6,19 @@ title: 21. Humans in the loop
 
 **Where we are:** the desk measures its quality, and hands some messages and replies to a person.
 
-**The problem:** a ticket about *"a loose thing near the back"* was routed to billing, with low confidence, and sat there for two days. The model was unsure and acted anyway. And when an agent re-routes a ticket like that, the knowledge disappears: the evaluation never learns about it.
+**What we want:** what the model is unsure of goes to a person, and what people correct makes the desk better.
 
-## The solution: act when sure, learn from corrections
+## The obvious way
+
+Act on every decision the model makes: route every ticket where the model says.
+
+## Where it breaks
+
+A ticket about *"a loose thing near the back"* was routed to billing, with low confidence, and sat there for
+two days. The model was unsure and acted anyway. When an agent re-routed it, the knowledge disappeared: the evaluation
+never learns that tickets like it are hard.
+
+## The concept: act when sure, learn from corrections
 
 ### Act only when sure
 
@@ -98,7 +108,7 @@ From lightest to strongest:
 | **Stop and hand over** | the guardrails of chapters 19 and 20 |
 | **Wait for approval** | for anything irreversible, like refunds: a platform [flow](https://3flows.github.io/platform-docs/docs/tutorial/flows) that waits for a person |
 
-## Run it
+## Try it
 
 ```sh
 yarn step:21

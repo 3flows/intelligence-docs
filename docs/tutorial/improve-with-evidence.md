@@ -6,9 +6,18 @@ title: 17. Improve with evidence
 
 **Where we are:** an evaluation says triage is right 83% (department), 83% (urgent) and 80% (order number) of the time, and the mismatches point at four causes.
 
-**The problem:** it's tempting to rewrite the whole prompt. Don't. A big rewrite fixes some cases, breaks others, and nobody knows which change did what.
+**What we want:** better numbers, from changes we understand.
 
-## The solution: one targeted change per cause, then measure
+## The obvious way
+
+Rewrite the whole prompt: clearer, longer, with every rule anyone thought of.
+
+## Where it breaks
+
+A big rewrite fixes some cases, breaks others, and nobody knows which change did what. The next run is better
+on department and worse on order numbers, and there's nothing to undo but everything.
+
+## The concept: one targeted change per cause, then measure
 
 Each change answers one pattern from [chapter 16](./measure.md), and each is small enough to review on its own.
 
@@ -77,7 +86,7 @@ return {
 };
 ```
 
-## Run it, and compare
+## Try it, and compare
 
 `yarn eval:17` runs the same 30 cases and compares with step 16's report:
 
@@ -105,7 +114,7 @@ Triage evaluation: 30 cases
 
 Three causes fixed. And look at t10: it was **right before, and is wrong now**. The new *"prices of spare parts go to sales"* pulled a fitment question over. That's why the full set runs after every change: improvements move other cases too. Whether t10 is worth another rule is a team decision; the report makes it a visible one.
 
-## Don't tune forever
+## In production: don't tune forever
 
 Every change in this chapter was made *looking at* these 30 cases. Keep tuning against them, and the prompts will fit these tickets and nothing else. Three habits keep an evaluation honest:
 

@@ -6,7 +6,20 @@ title: 16. Measure before you improve
 
 **Where we are:** a complete desk. Tickets are triaged, customers chat with an assistant that looks up orders and answers from the help center. Every step is tested.
 
-**The problem:** the tests prove that our code sends the right things and handles the answers. They say nothing about whether the answers are *right*. How often does the desk route a ticket to the wrong team? Nobody knows. And without knowing, every prompt change is a guess.
+**What we want:** to know how often the desk is right, before we change anything that could make it better or worse.
+
+## The obvious way
+
+Try it by hand: after a prompt change, send three or four tickets, read the results, and decide that it looks good.
+
+## Where it breaks
+
+- The tests are green, and they will stay green: they script the model. They prove that our code sends the right
+  things, not that the answers are right.
+- Three tickets that look good say nothing about the thirty that don't look like them. A change that fixes one kind
+  of ticket breaks another kind nobody tried.
+- *How often does the desk route a ticket to the wrong team?* Nobody knows. Without knowing, every prompt change is
+  a guess, and so is every model change.
 
 ## Tests and evaluations
 
@@ -19,7 +32,7 @@ title: 16. Measure before you improve
 
 An evaluation is simple: **real cases, the answer a human gave, and a count of how often the model agrees.**
 
-## The solution: an evaluation set
+## The concept: an evaluation set
 
 Thirty tickets that look like the ones Velo receives, each with what the team decided:
 
@@ -77,7 +90,7 @@ const models = await runReal(`${step}/intelligence.yml`);
 await main(`${step}/evals/tickets.json`, triage, models, `${step}/evals/report.json`);
 ```
 
-## Run it
+## Try it
 
 ```sh
 OPENAI_API_KEY=<key> yarn eval:16
@@ -118,7 +131,7 @@ Triage evaluation: 30 cases
 
 Your numbers will differ with another model, and a little between runs.
 
-## Read the mismatches, not the percentages
+## In production: read the mismatches, not the percentages
 
 The numbers say *how much*; the reasons say *why*. Grouped, the mismatches tell a clear story:
 
