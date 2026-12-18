@@ -113,8 +113,8 @@ conversation. That's on purpose. It works from what it was given, and its record
 yarn build && node --test dist/steps/29-tasks/step.test.js
 ```
 
-With your own Slack app (`yarn step:28:slack` of [chapter 28](./in-slack-and-by-voice.md), on this step's YAML), and
-a few tickets created with `createTicket`: write the app *"Which delivery tickets still wait for a shipment?"* in a
+With your own Slack app, as in [chapter 28](./in-slack-and-by-voice.md) (`yarn step:29:slack`), and a few tickets
+created with `createTicket`: write the app *"Which delivery tickets still wait for a shipment?"* in a
 direct message. A card appears and changes as the task goes; then the answer arrives, naming you.
 
 ## Test it
