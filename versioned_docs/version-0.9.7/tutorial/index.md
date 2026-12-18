@@ -6,9 +6,9 @@ slug: /tutorial
 
 # Build an AI support desk
 
-In this tutorial you build the support desk of Velo, a small bike shop. Customers write in. The desk drafts replies, routes and prioritizes tickets, chats with customers, looks up their orders and answers from the help center. Then you measure how good it is, improve it with evidence, put guardrails around it, and run it in production.
+In this tutorial you build the support desk of Velo, a small bike shop. Customers write in. The desk drafts replies, routes and prioritizes tickets, chats with customers, looks up their orders and answers from the help center. Then you measure how good it is, improve it with evidence, put guardrails around it, run it in production, and govern its models.
 
-The tutorial has nine parts. The app only grows; each part ends with something that works:
+The tutorial has ten parts. The app only grows; each part ends with something that works:
 
 | Part | Story | Result |
 |---|---|---|
@@ -19,8 +19,9 @@ The tutorial has nine parts. The app only grows; each part ends with something t
 | **5. Prove it** | Quality becomes a number | An evaluation set, evidence for every change, a judge for free text |
 | **6. Guard it** | Nothing uncertain or harmful goes out alone | Checks before and after the model, and a person for what's uncertain |
 | **7. Run it** | Production: cost, failure, observability | Cheap, resilient, observable, live |
-| **8. Give it a role** | From one call to an assistant with a job | A public help chat, an agent that prepares cases, and the intake as a process |
-| **9. Grow it** | More than one agent, people in the loop, a frontend, a batch | Two agents, an approval, a console for the team, and a batch job |
+| **8. Give it a role** | From one call to an assistant with a job | A public help chat, signed-in and in Slack, tasks, rehearsals, an agent that prepares cases, and the intake as a process |
+| **9. Grow it** | More than one agent, people in the loop, other teams' skills, a frontend, a batch | Two agents, an approval, a skill group, a console for the team, and a batch job |
+| **10. Govern it** | One gateway for every model | Keys, models, rules, budgets and records in one place |
 
 This tutorial builds on the [3flows Platform](https://3flows.github.io/platform-docs/). Services, handlers, `docs`, `blobs`, `mq` and `vectors` are used as they are. If you're new to language models, read [Models for application developers](../concepts/models-for-developers.md) first; it takes ten minutes.
 
@@ -132,6 +133,16 @@ Up to here, every feature is a call: we decide what the model gets, and it answe
 | [35. Skills in their own process](./skills-in-their-own-process.md) | Another team wants to ship a skill on its own, and know who's asking | Skill groups, `skillSources`, the signed turn envelope |
 | [36. A console for the team](./a-console.md) | The team wants to see the assistant work, and see an order, not a paragraph | AG-UI, UI tools, MCP |
 | [37. Many at once](./many-at-once.md) | A policy changed, and hundreds of tickets must be triaged again | `collection(...)` |
+
+### Part 10: Govern it
+
+Velo's applications share one AI gateway: the provider keys, the models, the rules and the records in one place.
+
+| Chapter | Problem | Concept |
+|---|---|---|
+| [38. One gateway](./one-gateway.md) | Keys and models in every application, fallback in code, cost nowhere | An AI gateway, aliases, gateway clients, fallback, prices |
+| [39. Budgets and policy](./budgets-and-policy.md) | Settings are wishes, spending shows a month late | A Cedar policy, constraints, budgets that downgrade or refuse |
+| [40. A record of every call](./a-record-of-every-call.md) | Personal data reaches models, logs prove nothing and keep everything | Obligations (`redact`, `audit`), records with retention, the journal |
 
 ## The samples
 

@@ -84,6 +84,12 @@ const sidebars = {
             'tutorial/many-at-once'
           ]
         },
+        {
+          type: 'category',
+          label: 'Part 10: Govern it',
+          collapsed: false,
+          items: ['tutorial/one-gateway', 'tutorial/budgets-and-policy', 'tutorial/a-record-of-every-call']
+        },
         'tutorial/whats-next'
       ]
     },

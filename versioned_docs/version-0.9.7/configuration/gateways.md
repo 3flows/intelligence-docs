@@ -27,6 +27,7 @@ ais:
 remotes:
   - name: gateways
     http: https://gw.cell.internal
+    url: https://gw.cell.internal/.jsonrpc # Platform 0.9.6 asks for one on every remote; never called
     identity: { audience: ai-gateway }
 ```
 
