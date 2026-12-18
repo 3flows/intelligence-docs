@@ -1,8 +1,8 @@
 ---
-title: 32. Confirm before acting
+title: 33. Confirm before acting
 ---
 
-# 32. Confirm before acting
+# 33. Confirm before acting
 
 **Where we are:** the case researcher reads, asks and writes a brief. Everything it can do is read-only.
 
@@ -131,7 +131,7 @@ One thing to know about `resume`: the agent works on its task **again**, this ti
 ## Run it
 
 ```sh
-yarn step:32
+yarn step:33
 curl -X POST localhost:3000/prepareCase -H 'Content-Type: application/json' -d '{"ticketId":"5f0c…"}'
 ```
 
@@ -187,4 +187,4 @@ The first test is the important one: whatever the model does, no label leaves wi
 
 Read the marking, not the prompt: `requiresConfirmation` is on the tool, so no instruction and no model can skip it. Check what the colleague approves. They see the tool and its arguments; is that enough to decide? And check the repeat: between the request and the yes, the case may have changed. The resumed run reads it again, which is right; the tool should still check what it does, as any handler would.
 
-[Sample: step 32](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/32-confirm-before-acting) · Next: [A console for the team](./a-console.md)
+[Sample: step 33](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/33-confirm-before-acting) · Next: [A console for the team](./a-console.md)

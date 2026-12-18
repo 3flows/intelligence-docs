@@ -311,4 +311,4 @@ Three things to check. **The resolver**: whose identities does it accept, and wo
 or customers joined the workspace? **The conditions**: personal data only in `private` places, and only for a role.
 **The tokens and scopes**: from a vault, and no more scopes than the table above.
 
-[Sample: step 28](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/28-in-slack-and-by-voice) · Next: [Skills and agents](./skills-and-agents.md)
+[Sample: step 28](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/28-in-slack-and-by-voice) · Next: [Tasks](./tasks.md)

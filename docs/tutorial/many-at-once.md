@@ -1,8 +1,8 @@
 ---
-title: 34. Many at once
+title: 35. Many at once
 ---
 
-# 34. Many at once
+# 35. Many at once
 
 **Where we are:** every new ticket goes through the intake, one at a time, as it arrives.
 
@@ -94,7 +94,7 @@ A collection runs in the request that started it. For five hundred tickets that'
 ## Run it
 
 ```sh
-yarn step:34
+yarn step:35
 curl -X POST localhost:3000/retriage
 ```
 
@@ -149,4 +149,4 @@ test('one failing ticket does not stop the others, and it got its second attempt
 
 This is a bulk change to live data, started by one request. Who may call it? What does it cost: tickets times five calls? And it changes routing without a person in between: after a policy change, run the evaluation of [chapter 16](./measure.md) first, and look at the `moved` list before the teams do.
 
-[Sample: step 34](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/34-many-at-once) · Next: [What's next](./whats-next.md)
+[Sample: step 35](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/35-many-at-once) · Next: [What's next](./whats-next.md)

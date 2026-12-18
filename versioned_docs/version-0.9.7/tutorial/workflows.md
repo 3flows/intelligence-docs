@@ -1,8 +1,8 @@
 ---
-title: 30. Workflows
+title: 31. Workflows
 ---
 
-# 30. Workflows
+# 31. Workflows
 
 **Where we are:** a new ticket is triaged from the queue, routed by a rule, and, where a person has to take over, the case researcher can prepare a brief.
 
@@ -164,7 +164,7 @@ They combine. Here, the workflow is the process, its `triage` step makes five ca
 ## Run it
 
 ```sh
-yarn step:30
+yarn step:31
 # create a ticket, as before, then run its intake again:
 curl -X POST localhost:3000/retryIntake -H 'Content-Type: application/json' -d '{"ticketId":"5f0c…"}'
 ```
@@ -230,4 +230,4 @@ test('a failing model fails the triage step after two attempts; the ticket keeps
 
 `intake.ts` is the file to read: it's the process, in the order it happens. Check the branch condition, the retry, and what a failed step leaves behind. A retried step runs again from its start: here, `triage` only reads and decides, so running it twice is safe. A step that sends an email or charges a card needs more thought before it gets a `retry`.
 
-[Sample: step 30](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/30-workflows) · Next: [Agents that work together](./agents-together.md)
+[Sample: step 31](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/31-workflows) · Next: [Agents that work together](./agents-together.md)
