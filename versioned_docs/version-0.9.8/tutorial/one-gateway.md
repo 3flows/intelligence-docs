@@ -244,4 +244,4 @@ gateway, whose upstreams are scripted in turn.
 Read the aliases: which upstreams may answer `smart`, in which order? Check that the fallback is a model you'd accept
 for every job of the alias. And check what still holds a key: here moderation and voice.
 
-[Sample: step 38](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/38-one-gateway) · Next: [Budgets and policy](./budgets-and-policy.md)
+[Sample: step 38](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/38-one-gateway) · Next: [Budgets and policy](./budgets-and-policy.md)

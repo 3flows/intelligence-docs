@@ -265,4 +265,4 @@ async function forgetRun(runId: string): Promise<void> {
 
 Read three things. The **tool list** (the test asserts it): is there anything on it that writes, sends or pays? The **scoping**: can any tool return data of another customer, whatever the model passes? And the **limits**: what does a run cost at most? The brief itself is a suggestion for a colleague. Nothing the agent writes reaches a customer.
 
-[Sample: step 31](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/31-skills-and-agents) · Next: [Workflows](./workflows.md)
+[Sample: step 31](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/31-skills-and-agents) · Next: [Workflows](./workflows.md)

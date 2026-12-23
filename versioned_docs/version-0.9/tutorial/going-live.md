@@ -196,4 +196,4 @@ test('closing a ticket deletes its chat and the records of its model calls', asy
 
 Go through the checklist. The two items no configuration solves: which vendors may receive customer data, and who owns the general queue.
 
-[Sample: step 25](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/25-going-live) · Next: [A chatbot](./a-chatbot.md)
+[Sample: step 25](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/25-going-live) · Next: [A chatbot](./a-chatbot.md)

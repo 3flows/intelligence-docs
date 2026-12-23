@@ -39,25 +39,30 @@ const helpCenter = (context: TriggerContext, query: string) => context.service('
 
 export const ChatAnswer = t.object({ answer: t.string(), sources: t.array(t.string()) });
 
-handler('chat', ChatMessage, ChatAnswer, async ({ ticketId, message }, trigger) => {
-    const ticket = await trigger.context.doc().collection('tickets').by(ticketId).get<StoredTicket>();
-    if (!ticket) return trigger.notFound(`Ticket ${ticketId} not found`);
+handler('chat')
+    .input(ChatMessage)
+    .output(ChatAnswer)
+    .changes()
+    .errors({ NOT_FOUND: 404 })
+    .do(async ({ ticketId, message }, { context, fail }) => {
+        const ticket = await context.doc().collection('tickets').by(ticketId).get<StoredTicket>();
+        if (!ticket) return fail('NOT_FOUND', `Ticket ${ticketId} not found`);
 
-    // Retrieve first, then answer from what was retrieved.
-    // highlight-next-line
-    const articles = await helpCenter(trigger.context, message);
-
-    const history = await chatOf(trigger.context, ticketId);
-    const answer = await assistant(trigger.context, ticket, history)
-        .tools(ordersOf(ticket, trigger.context))
+        // Retrieve first, then answer from what was retrieved.
         // highlight-next-line
-        .with({ articles })
-        .question(message)
-        .answer();
+        const articles = await helpCenter(context, message);
 
-    await remember(trigger.context, ticketId, message, answer.text ?? '');
-    await trigger.ok({ answer: answer.text ?? '', sources: articles.map((article) => article.id) });
-})
+        const history = await chatOf(context, ticketId);
+        const answer = await assistant(context, ticket, history)
+            .tools(ordersOf(ticket, context))
+            // highlight-next-line
+            .with({ articles })
+            .question(message)
+            .answer();
+
+        await remember(context, ticketId, message, answer.text ?? '');
+        return { answer: answer.text ?? '', sources: articles.map((article) => article.id) };
+    })
 ```
 
 The assistant calls the help center like any other service. The passages go in with `with(...)`: they're context for this turn, not history. The streaming route does the same: `assistant(context, ticket, history).with({ articles }).question(message).stream()`.

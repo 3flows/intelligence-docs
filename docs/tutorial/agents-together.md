@@ -119,17 +119,21 @@ Agents marked `a2a.discoverable` can be listed, and searched by capability, skil
 const Colleague = t.object({ agent: t.string(), name: t.string(), description: t.string(), skills: t.array(t.string()) });
 
 // Which agents are there, and what can they do? Cards of the agents that are marked discoverable.
-handler('team', t.object({ capability: t.string().optional() }).optional(), t.array(Colleague), async (query, trigger) => {
-    const agents = trigger.context.agents();
-    // highlight-next-line
-    const found = query?.capability ? agents.discover().capability(query.capability).list() : agents.cards().list();
-    await trigger.ok(found.map(({ agent, card }) => ({
-        agent,
-        name: card.name,
-        description: card.description ?? '',
-        skills: (card.skills ?? []).map((skill) => skill.id)
-    })));
-}),
+handler('team')
+    .input(t.object({ capability: t.string().optional() }).optional())
+    .output(t.array(Colleague))
+    .changes()
+    .do(async (query, { context }) => {
+        const agents = context.agents();
+        // highlight-next-line
+        const found = query?.capability ? agents.discover().capability(query.capability).list() : agents.cards().list();
+        return found.map(({ agent, card }) => ({
+            agent,
+            name: card.name,
+            description: card.description ?? '',
+            skills: (card.skills ?? []).map((skill) => skill.id)
+        }));
+    }),
 ```
 
 :::note Local discovery

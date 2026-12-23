@@ -242,4 +242,4 @@ Read the cases before the result: do they cover what must never happen (orders i
 only what should? Check that each `as` is who would really ask. And look at `rehearsal.json`: a case passed by code
 but judged `partly` is worth reading.
 
-[Sample: step 30](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/30-rehearse-before-release) · Next: [Skills and agents](./skills-and-agents.md)
+[Sample: step 30](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/30-rehearse-before-release) · Next: [Skills and agents](./skills-and-agents.md)

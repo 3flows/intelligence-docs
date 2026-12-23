@@ -19,7 +19,7 @@ Intelligence has four capabilities for that. Each returns a typed value, and mos
 | several fields at once | `extract(name).schema(zod)` | an object of your schema's type |
 
 ```ts
-const ai = trigger.context.inference();
+const ai = context.inference();
 
 const department = await ai.choice('department').oneOf(['billing', 'technical', 'sales']).instructions('Which team?').state(body).decide();
 const topics     = await ai.choice('topics').manyOf(['refund', 'delivery', 'defect', 'invoice']).instructions('Which topics?').state(body).decide();

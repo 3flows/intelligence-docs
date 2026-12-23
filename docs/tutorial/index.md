@@ -43,12 +43,12 @@ You won't be handed a concept and told to use it. Every chapter follows the path
 
 ### Part 1: Build it
 
-A model call is part of a service, reached through the trigger context like every other platform primitive.
+A model call is part of a service, reached through the call's context like every other platform primitive.
 
 | Chapter | Problem | Concept |
 |---|---|---|
 | [Set up a project](./setup.md) | Where do I start? | `package.json`, `.yarnrc.yml`, `intelligence.yml` |
-| [1. An intelligent service](./intelligent-service.md) | How little does it take? | `IntelligenceService`, `trigger.context.inference()`, `ais` |
+| [1. An intelligent service](./intelligent-service.md) | How little does it take? | `IntelligenceService`, `context.inference()`, `ais` |
 | [2. Anatomy of a call](./anatomy-of-a-call.md) | The answers are generic | Instructions, input, question; immutable chains |
 | [3. Prompts as configuration](./prompts-as-configuration.md) | Policy is hidden in code | `prompts`, versions, variables |
 | [4. Swap the model, test without one](./swap-and-test.md) | Is the model a choice in YAML, and how do we test? | Providers, the scripted provider |

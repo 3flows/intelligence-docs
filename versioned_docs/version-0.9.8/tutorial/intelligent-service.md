@@ -168,4 +168,4 @@ everyone can reach. [Going live](./going-live.md) adds both.
 Two things to see: questions leave our system to OpenAI, and anyone who can reach the API can spend tokens. For a
 demo that's fine. There's no SDK, no key and no vendor in the code: those are in YAML, where they're reviewed.
 
-[Sample: step 01](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/01-intelligent-service) · Next: [Anatomy of a call](./anatomy-of-a-call.md)
+[Sample: step 01](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/01-intelligent-service) · Next: [Anatomy of a call](./anatomy-of-a-call.md)

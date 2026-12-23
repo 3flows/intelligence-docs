@@ -41,7 +41,7 @@ ais:
 Modalities combine by passing results along. A voicemail becomes a ticket in three lines:
 
 ```ts
-const ai = trigger.context.inference();
+const ai = context.inference();
 
 const { text } = await ai.transcriber().withBlob('voicemails', `${id}.mp3`).language('en').transcribe();
 const department = await ai.choice('department').oneOf(['billing', 'technical', 'sales']).instructions('Which team?').state(text).decide();

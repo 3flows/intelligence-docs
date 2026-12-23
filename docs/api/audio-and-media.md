@@ -45,7 +45,7 @@ const { audio, mimeType } = await Intelligence.inference()
     .text('Thanks for calling. Your order has shipped.')
     .speak();
 
-await trigger.context.blob().container('greetings').file('shipped.mp3').upload(Readable.from([audio]));
+await context.blob().container('greetings').file('shipped.mp3').upload(Readable.from([audio]));
 ```
 
 | Method | Description |

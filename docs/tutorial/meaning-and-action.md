@@ -63,10 +63,14 @@ And the queue is ordinary platform code:
 
 ```ts title="services.ts"
 // Business rule at work: a department's tickets, high priority first.
-handler('queue', t.object({ department: Department }), t.array(StoredTicket), async ({ department }, trigger) => {
-    const tickets = await trigger.context.doc().collection('tickets').find({ 'triage.department': department }).all<StoredTicket>();
-    await trigger.ok(tickets.sort((a, b) => Number(b.triage.priority === 'high') - Number(a.triage.priority === 'high')));
-})
+handler('queue')
+    .input(t.object({ department: Department }))
+    .output(t.array(StoredTicket))
+    .changes()
+    .do(async ({ department }, { context }) => {
+        const tickets = await context.doc().collection('tickets').find({ 'triage.department': department }).all<StoredTicket>();
+        return tickets.sort((a, b) => Number(b.triage.priority === 'high') - Number(a.triage.priority === 'high'));
+    })
 ```
 
 ## Why this split matters

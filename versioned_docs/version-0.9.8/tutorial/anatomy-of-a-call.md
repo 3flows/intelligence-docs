@@ -150,4 +150,4 @@ The instructions are the product decision: *never promise refunds or delivery da
 check an answer against, and in Part 5 a judge will. The data that leaves our system is exactly the ticket, and none
 of it is in the instructions.
 
-[Sample: step 02](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/02-anatomy-of-a-call) · Next: [Prompts as configuration](./prompts-as-configuration.md)
+[Sample: step 02](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/02-anatomy-of-a-call) · Next: [Prompts as configuration](./prompts-as-configuration.md)

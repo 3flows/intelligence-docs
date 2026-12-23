@@ -211,4 +211,4 @@ Read the Cedar file: every permit is something applications may do, and nothing 
 what a bad day would cost, and that the downgrade's alias is good enough for its jobs. In production, check the KV of
 the ledger.
 
-[Sample: step 39](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/39-budgets-and-policy) · Next: [A record of every call](./a-record-of-every-call.md)
+[Sample: step 39](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/39-budgets-and-policy) · Next: [A record of every call](./a-record-of-every-call.md)

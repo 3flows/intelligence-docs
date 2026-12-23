@@ -253,4 +253,4 @@ test('a failing model fails the triage step after two attempts; the ticket keeps
 
 `intake.ts` is the file to read: it's the process, in the order it happens. Check the branch condition, the retry, and what a failed step leaves behind. A retried step runs again from its start: here, `triage` only reads and decides, so running it twice is safe. A step that sends an email or charges a card needs more thought before it gets a `retry`.
 
-[Sample: step 32](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/32-workflows) · Next: [Agents that work together](./agents-together.md)
+[Sample: step 32](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/32-workflows) · Next: [Agents that work together](./agents-together.md)

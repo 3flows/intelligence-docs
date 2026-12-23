@@ -206,4 +206,4 @@ for (const childRunId of asked) await forgetRun(childRunId);
 
 Two agents mean two permission lists, and the tests assert both. Check what crosses between them: the researcher writes the question itself, so it could put customer details into it. The instructions say what to ask; nothing enforces it. If the advisor must never receive personal data, that needs a check of its own, like the guardrails of [chapter 19](./guard-the-input.md). And check the cost: one run of the researcher may now start up to three runs of the advisor.
 
-[Sample: step 29](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/29-agents-together) · Next: [Confirm before acting](./confirm-before-acting.md)
+[Sample: step 29](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/29-agents-together) · Next: [Confirm before acting](./confirm-before-acting.md)

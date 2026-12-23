@@ -22,8 +22,12 @@ unset OPENAI_API_KEY
 yarn step:03
 curl -X POST localhost:3000/draftReply -H 'Content-Type: application/json' \
   -d '{"email":"ada@example.com","subject":"Brakes squeak","body":"My new bike squeaks."}'
-# {"status":500,"detail":"HTTP 401 : POST https://api.openai.com/v1/chat/completions … You didn't provide an API key …"}
+# {"title":"Internal Server Error","status":500,"detail":"An internal error occurred (trace 854bfecd…)","code":"INTERNAL_ERROR","traceId":"854bfecd…", …}
 ```
+
+The caller learns that it failed, and the trace to find it by; the reason is in the log, under that trace:
+`INTERNAL_ERROR (trace 854bfecd…) • HttpClientError: HTTP 401 : POST https://api.openai.com/v1/chat/completions`,
+"You didn't provide an API key". A provider's message never reaches a caller.
 
 With a key it's worse in another way: every test run calls OpenAI, takes seconds per test, costs money, and an
 assertion on the reply fails at random, because the reply is different every time. A test of *our* code (the right

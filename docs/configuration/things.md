@@ -27,7 +27,7 @@ things:
 
 <!-- generated:keys:start -->
 
-_Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`._
+_Generated from `@3flows/intelligence@0.10.0` by `scripts/generate-reference.mjs`._
 
 #### `ThingsConfiguration`
 

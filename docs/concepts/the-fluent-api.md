@@ -7,7 +7,7 @@ title: The fluent API
 Every capability in Intelligence reads the same way: **start with what you want, add what it needs, finish with a verb.**
 
 ```ts
-trigger.context.inference()
+context.inference()
     .choice('department')                               // 1. the capability
     .oneOf(['billing', 'technical', 'sales'])           // 2. capability-specific shape
     .model('fast')                                      // 3. optional: which AI
@@ -18,9 +18,9 @@ trigger.context.inference()
 
 Once you can read one chain, you can read all of them.
 
-## Entry points in the trigger context
+## Entry points in the call's context
 
-An **intelligent service** (a service that extends `IntelligenceService`) finds the Intelligence entry points in its trigger context, next to the platform's `doc()`, `mq()`, `blob()` and `service()`:
+An **intelligent service** (a service that extends `IntelligenceService`) finds the Intelligence entry points in its call's context, next to the platform's `doc()`, `mq()`, `blob()` and `service()`:
 
 | Entry point | For |
 |---|---|
@@ -31,7 +31,7 @@ An **intelligent service** (a service that extends `IntelligenceService`) finds 
 | `skill(name)`, `ai(name)` | The configured skills and AIs, for inspection |
 
 ```ts
-const { inference, agent, workflow, doc } = trigger.context;
+const { inference, agent, workflow, doc } = context;
 ```
 
 One context, one vocabulary: the model is reached like the database. Outside a service (in scripts, evaluations and tests), `Intelligence.inference()` and `Intelligence.chatbots()` are static.
@@ -102,20 +102,26 @@ Use the fluent API from handlers and routes like any other platform primitive:
 ```ts
 @Register()
 export class TicketsService extends IntelligenceService {
-    handlers = () => [
-        handler('triage', Ticket, Triage, async (ticket, trigger) => {
-            const { inference, doc } = trigger.context;
-            const department = await inference()
-                .choice('department')
-                .oneOf(['billing', 'technical', 'sales'])
-                .instructions('Which team should handle this ticket?')
-                .state(ticket.body)
-                .decide();
+    handlers() {
+        return [
+            handler('triage')
+                .input(Ticket)
+                .output(Triage)
+                .changes()
+                .do(async (ticket, { context }) => {
+                    const { inference, doc } = context;
+                    const department = await inference()
+                        .choice('department')
+                        .oneOf(['billing', 'technical', 'sales'])
+                        .instructions('Which team should handle this ticket?')
+                        .state(ticket.body)
+                        .decide();
 
-            await doc().collection('tickets').by(ticket.id).set({ ...ticket, department: department.value });
-            await trigger.ok({ department: department.value });
-        })
-    ];
+                    await doc().collection('tickets').by(ticket.id).set({ ...ticket, department: department.value });
+                    return { department: department.value };
+                })
+        ];
+    }
 }
 ```
 

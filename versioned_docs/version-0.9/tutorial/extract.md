@@ -115,4 +115,4 @@ test('five named questions, asked about the same text', async () => {
 
 `triage.ts` now holds five questions: options, definitions, a scale, and fields. It's the file to read, top to bottom, to know what the model decides about a ticket.
 
-[Sample: step 07](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/07-extract) · Next: [The model decides meaning, the code decides action](./meaning-and-action.md)
+[Sample: step 07](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/07-extract) · Next: [The model decides meaning, the code decides action](./meaning-and-action.md)

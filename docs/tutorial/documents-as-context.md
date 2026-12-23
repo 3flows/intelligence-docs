@@ -47,23 +47,27 @@ export const StoredTicket = Ticket.omit({ attachments: true }).extend({
 ```
 
 ```ts title="services.ts"
-// Platform handlers validate input but don't apply Zod defaults: default in code.
-handler('createTicket', Ticket, StoredTicket, async ({ attachments = [], ...ticket }, trigger) => {
-    const { blob, doc } = trigger.context;
-    const id = randomUUID();
+// attachments is optional: a ticket without files has none.
+handler('createTicket')
+    .input(Ticket)
+    .output(StoredTicket)
+    .changes()
+    .do(async ({ attachments = [], ...ticket }, { context }) => {
+        const { blob, doc } = context;
+        const id = randomUUID();
 
-    // highlight-start
-    // Files go into blobs first, so triage can read them.
-    for (const { name, content } of attachments) {
-        await blob().container('attachments').file(`${id}/${name}`).upload(Readable.from([Buffer.from(content)]));
-    }
-    // highlight-end
+        // highlight-start
+        // Files go into blobs first, so triage can read them.
+        for (const { name, content } of attachments) {
+            await blob().container('attachments').file(`${id}/${name}`).upload(Readable.from([Buffer.from(content)]));
+        }
+        // highlight-end
 
-    const received = { id, ...ticket, attachments: attachments.map((a) => a.name) };
-    const stored: StoredTicket = { ...received, triage: await triage(trigger.context, received) };
-    await doc().collection('tickets').by(id).set(stored);
-    await trigger.ok(stored);
-})
+        const received = { id, ...ticket, attachments: attachments.map((a) => a.name) };
+        const stored: StoredTicket = { ...received, triage: await triage(context, received) };
+        await doc().collection('tickets').by(id).set(stored);
+        return stored;
+    })
 ```
 
 Triage and the assistant read them:

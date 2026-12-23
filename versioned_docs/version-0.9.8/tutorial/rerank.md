@@ -120,4 +120,4 @@ A reranker adds a call, some latency and some cost per turn. Add it when you can
 
 A third provider now receives customer questions: Jina. That's a data-processing question for the reviewer, visible in one YAML entry.
 
-[Sample: step 15](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/15-rerank) · Next: [Measure before you improve](./measure.md)
+[Sample: step 15](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/15-rerank) · Next: [Measure before you improve](./measure.md)

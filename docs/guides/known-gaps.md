@@ -66,5 +66,3 @@ There's no evaluation API in the library. The samples have a small harness (`_sh
 ## Platform
 
 **Entity queries return ten records by default.** `find(...).all()` on a domain entity returns the first ten. In your own queries on the Intelligence domains, use `.limit(0)` to read all records.
-
-**Handlers don't apply Zod defaults.** Platform handlers validate their input against the schema, but pass the input on as it was sent, so `.default(...)` values never arrive. *Workaround:* mark the field `.optional()` and default it in code: `async ({ attachments = [], ...ticket }, trigger) => …`.

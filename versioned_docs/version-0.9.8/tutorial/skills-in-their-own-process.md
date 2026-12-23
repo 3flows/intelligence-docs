@@ -261,4 +261,4 @@ Check the agent's conditions for the group's skills: the group describes, the ag
 refuses calls without an envelope (`turns.required`), and that only the agent reaches its server and only the groups
 reach the agent API. And check where the private key lives.
 
-[Sample: step 35](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/35-skills-in-their-own-process) · Next: [A console for the team](./a-console.md)
+[Sample: step 35](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/35-skills-in-their-own-process) · Next: [A console for the team](./a-console.md)

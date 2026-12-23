@@ -84,14 +84,22 @@ Chatbots and agents stream the same way, with events of their own.
 
 ### Streaming over HTTP
 
-A platform handler answers once. To show text as it arrives, answer from an HTTP **route** with the stream:
+To show text as it arrives, a handler answers with the stream (`.stream(type)`, Platform 0.10): what it returns as a
+`Readable` is sent as it comes.
 
 ```ts
-const stream = await context.inference().chat().question(message).stream();
-stream.onSettled((result) => { /* store the turn, once it's complete */ });
-
-trigger.setReadble(stream.toReadable({ format: 'text' }), { mimeType: 'text/plain; charset=utf-8' });
-await trigger.ok();
+handler('chatStream')
+    .input(ChatMessage)
+    .changes()
+    .stream('text/plain; charset=utf-8')
+    .do(async ({ message }, { context }) => {
+        const stream = await context.inference().chat().question(message).stream();
+        stream.onSettled((result) => { /* store the turn, once it's complete */ });
+        return stream.toReadable({ format: 'text' });
+    })
 ```
+
+An HTTP route of your own can do the same: `trigger.setReadable(stream.toReadable({ format: 'text' }), { mimeType })`,
+then `trigger.ok()`.
 
 See [Stream](../tutorial/stream.md) in the tutorial.

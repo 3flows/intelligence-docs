@@ -16,11 +16,19 @@ A handler becomes a tool with `tool(...)`: it's `handler(...)` with a descriptio
 import { IntelligenceService, tool } from '@3flows/intelligence';
 
 class OrdersService extends IntelligenceService {
-  handlers = () => [
-    tool('lookupOrder', Input, Output, async (params, trigger) => {
-      await trigger.ok(await lookup(params.number));
-    }, { description: 'Find an order by number.', readOnly: true, tags: ['orders'] })
-  ];
+  handlers() {
+      return [
+        tool('lookupOrder')
+            .describe('Find an order by number.')
+            .input(Input)
+            .output(Output)
+            .reads()
+            .tool({ tags: ['orders'] })
+            .do(async (params) => {
+              return await lookup(params.number);
+            })
+      ];
+  }
 }
 ```
 

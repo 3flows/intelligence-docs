@@ -207,4 +207,4 @@ test('an answer outside the options is rejected, not stored', async () => {
 
 Review the descriptions: they *are* the routing rules. Ask what happens to a ticket that fits none; right now it gets the closest match. And keep the descriptions in mind: in [chapter 16](./measure.md), we'll measure how well they work.
 
-[Sample: step 05](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/05-choose) · Next: [Judge](./judge.md)
+[Sample: step 05](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/05-choose) · Next: [Judge](./judge.md)

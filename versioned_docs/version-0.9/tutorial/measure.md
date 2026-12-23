@@ -166,4 +166,4 @@ test('a failed case counts as wrong', () => { /* … */ });
 
 The set is the new contract. Review it like a specification: are the expected values really the team's practice? Does it contain the cases people argue about? From now on, **a change to `triage.ts` or its prompts comes with an evaluation run**, and the reviewer compares the numbers.
 
-[Sample: step 16](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/16-measure) · Next: [Improve with evidence](./improve-with-evidence.md)
+[Sample: step 16](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/16-measure) · Next: [Improve with evidence](./improve-with-evidence.md)

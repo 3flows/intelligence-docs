@@ -11,7 +11,7 @@ Intelligence gives each kind of content its own place.
 ## Four places, four purposes
 
 ```ts
-await trigger.context.inference()
+await context.inference()
     .chat()
     .prompt('support.reply', { shop: 'Velo Bikes' })   // policy, from the catalog
     .instructions('Answer in the customer’s language.') // policy, inline

@@ -28,27 +28,31 @@ Vector search compares two vectors, computed separately. A **reranker** is a mod
 2. rerank them, and keep the **top 4**.
 
 ```ts title="help-center.ts"
-handler('searchArticles', SearchQuery, t.array(Passage), async ({ query, limit = 5 }, trigger) => {
-    // Retrieve many, fast and approximate ...
-    const candidates = await trigger.context.vector().index('help-center')
-        .query(query)
-        .embedding(embedder(trigger.context))
-        // highlight-next-line
-        .limit(limit * 3)
-        .find();
-    if (!candidates.length) return trigger.ok([]);   // nothing to rank: the reranker rejects an empty list
+handler('searchArticles')
+    .input(SearchQuery)
+    .output(t.array(Passage))
+    .reads()
+    .do(async ({ query, limit = 5 }, { context }) => {
+        // Retrieve many, fast and approximate ...
+        const candidates = await context.vector().index('help-center')
+            .query(query)
+            .embedding(embedder(context))
+            // highlight-next-line
+            .limit(limit * 3)
+            .find();
+        if (!candidates.length) return [];   // nothing to rank: the reranker rejects an empty list
 
-    // highlight-start
-    const ranked = await trigger.context.inference()
-        .reranker()
-        .query(query)
-        .with(candidates, { text: (candidate) => candidate.text, id: (candidate) => candidate.id })
-        .topK(limit)
-        .rerank();
-    // highlight-end
+        // highlight-start
+        const ranked = await context.inference()
+            .reranker()
+            .query(query)
+            .with(candidates, { text: (candidate) => candidate.text, id: (candidate) => candidate.id })
+            .topK(limit)
+            .rerank();
+        // highlight-end
 
-    await trigger.ok(ranked.results.map(({ index }) => toPassage(candidates[index])));
-})
+        return ranked.results.map(({ index }) => toPassage(candidates[index]));
+    })
 ```
 
 The empty-list check isn't cosmetic: before the first import, or for a new tenant, the index is empty, and the reranker would fail the whole chat turn. The tests found that one. `SearchQuery` is the input schema from before, `{ query, limit }`, and `toPassage` is the mapping from a vector hit to a `Passage` that `searchArticles` already had, moved into a function.

@@ -136,4 +136,4 @@ test('the score is sent with its range and anchors', async () => {
 
 Ask what a wrong answer costs. A false *urgent*: an agent answers a normal ticket sooner. A false *not urgent*: a customer misses a race. Here, a generous definition is right. For other checks, like *"is this a legal complaint?"*, the balance may be the other way round.
 
-[Sample: step 06](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/06-judge) · Next: [Extract](./extract.md)
+[Sample: step 06](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/06-judge) · Next: [Extract](./extract.md)

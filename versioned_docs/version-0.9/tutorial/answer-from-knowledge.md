@@ -121,4 +121,4 @@ Retrieval runs on every turn, even for *"thanks!"*. That's four passages of toke
 
 Check two things: the prompt's rule for *"the articles don't answer it"* (here: hand over to a colleague, never guess), and the test that asserts the passages actually reach the model. A RAG feature whose retrieval silently returns nothing looks exactly like one that works, until it makes something up. Whether the answers are actually *grounded* is measured in [chapter 18](./judge-the-answers.md).
 
-[Sample: step 14](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/14-rag) · Next: [Rerank](./rerank.md)
+[Sample: step 14](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/14-rag) · Next: [Rerank](./rerank.md)

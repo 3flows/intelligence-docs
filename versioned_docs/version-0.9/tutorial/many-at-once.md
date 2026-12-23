@@ -149,4 +149,4 @@ test('one failing ticket does not stop the others, and it got its second attempt
 
 This is a bulk change to live data, started by one request. Who may call it? What does it cost: tickets times five calls? And it changes routing without a person in between: after a policy change, run the evaluation of [chapter 16](./measure.md) first, and look at the `moved` list before the teams do.
 
-[Sample: step 32](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/32-many-at-once) · Next: [What's next](./whats-next.md)
+[Sample: step 32](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/32-many-at-once) · Next: [What's next](./whats-next.md)

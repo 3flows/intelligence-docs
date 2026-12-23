@@ -77,15 +77,21 @@ const forTheTeam = () => {
     return Boolean(turn?.principal?.roles.includes('support') && turn.place === 'private');
 };
 
-tool('listTickets', t.object({ topic: Topic.optional().describe('Only tickets about this topic') }), t.array(TicketLine), async ({ topic }, trigger) => {
-    // highlight-next-line
-    if (!forTheTeam()) return trigger.ok([]);
-    const tickets = await trigger.context.doc().collection('tickets').find({}).limit(0).all<StoredTicket>();
-    await trigger.ok(tickets
-        .filter((ticket) => !topic || ticket.triage?.topics.includes(topic))
-        .map((ticket) => ({ id: ticket.id, email: ticket.email, subject: ticket.subject, status: ticket.status,
-            orderNumber: ticket.triage?.orderNumber ?? null, summary: ticket.triage?.summary ?? null })));
-}, { name: 'list_tickets', description: 'List the support tickets, optionally only those about a topic: …', readOnly: true, tags: ['team'] })
+tool('listTickets')
+    .describe('List the support tickets, optionally only those about a topic: …')
+    .input(t.object({ topic: Topic.optional().describe('Only tickets about this topic') }))
+    .output(t.array(TicketLine))
+    .reads()
+    .tool({ name: 'list_tickets', tags: ['team'] })
+    .do(async ({ topic }, { context }) => {
+        // highlight-next-line
+        if (!forTheTeam()) return [];
+        const tickets = await context.doc().collection('tickets').find({}).limit(0).all<StoredTicket>();
+        return tickets
+            .filter((ticket) => !topic || ticket.triage?.topics.includes(topic))
+            .map((ticket) => ({ id: ticket.id, email: ticket.email, subject: ticket.subject, status: ticket.status,
+                orderNumber: ticket.triage?.orderNumber ?? null, summary: ticket.triage?.summary ?? null }));
+    })
 ```
 
 `TicketLine` is what a follow-up needs: id, email, subject, status, order number, summary. Not the ticket's body:

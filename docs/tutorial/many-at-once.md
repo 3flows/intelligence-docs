@@ -33,32 +33,36 @@ export const Retriage = t.object({
 export type Retriage = t.infer<typeof Retriage>;
 
 // After a change to the triage policy: triage every routed ticket again, a few at a time, and say what changed.
-handler('retriage', t.object({}).optional(), Retriage, async (_input, trigger) => {
-    const { doc, inference } = trigger.context;
-    const tickets = await doc().collection('tickets').find({ status: { $in: ['open', 'needs-routing'] } }).all<StoredTicket>();
+handler('retriage')
+    .input(t.object({}).optional())
+    .output(Retriage)
+    .changes()
+    .do(async (_input, { context }) => {
+        const { doc, inference } = context;
+        const tickets = await doc().collection('tickets').find({ status: { $in: ['open', 'needs-routing'] } }).all<StoredTicket>();
 
-    // highlight-start
-    const results = await inference()
-        .collection(tickets)
-        .name('retriage')
-        .concurrency(3)              // at most three tickets at the same time
-        .retry({ attempts: 2 })      // a ticket whose triage fails gets a second attempt
-        .map(async (ticket) => ({ ticket, triage: await triage(trigger.context, ticket) }))
-        .settled();                  // every ticket gets a result: fulfilled or rejected
-    // highlight-end
+        // highlight-start
+        const results = await inference()
+            .collection(tickets)
+            .name('retriage')
+            .concurrency(3)              // at most three tickets at the same time
+            .retry({ attempts: 2 })      // a ticket whose triage fails gets a second attempt
+            .map(async (ticket) => ({ ticket, triage: await triage(context, ticket) }))
+            .settled();                  // every ticket gets a result: fulfilled or rejected
+        // highlight-end
 
-    const report: Retriage = { total: tickets.length, moved: [], failed: [] };
-    for (const result of results) {
-        if (result.status === 'rejected') {
-            report.failed.push((result.item as StoredTicket).id);
-            continue;
+        const report: Retriage = { total: tickets.length, moved: [], failed: [] };
+        for (const result of results) {
+            if (result.status === 'rejected') {
+                report.failed.push((result.item as StoredTicket).id);
+                continue;
+            }
+            const { ticket, triage: next } = result.value;
+            if (next.department !== ticket.triage?.department) report.moved.push({ id: ticket.id, from: ticket.triage?.department ?? null, to: next.department });
+            await doc().collection('tickets').by(ticket.id).set({ ...ticket, triage: next, status: statusAfterTriage(next) });
         }
-        const { ticket, triage: next } = result.value;
-        if (next.department !== ticket.triage?.department) report.moved.push({ id: ticket.id, from: ticket.triage?.department ?? null, to: next.department });
-        await doc().collection('tickets').by(ticket.id).set({ ...ticket, triage: next, status: statusAfterTriage(next) });
-    }
-    await trigger.ok(report);
-}),
+        return report;
+    }),
 ```
 
 - **`collection(tickets)`** starts with the items. Nothing runs yet.

@@ -9,13 +9,13 @@ One ticket is a call. Five hundred tickets are a batch, and a batch has problems
 `inference().collection(items)` runs work over many items with a limit, a retry per item and a result per item:
 
 ```ts
-const results = await trigger.context.inference()
+const results = await context.inference()
     .collection(tickets)
     .name('retriage')
     .concurrency(3)
     .retry({ attempts: 2, backoffMs: 500 })
     .map((ticket, _index, context) =>
-        trigger.context.inference()
+        context.inference()
             .choice('department')
             .oneOf(departments)
             .instructions('Which team should handle this ticket?')

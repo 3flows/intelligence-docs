@@ -216,4 +216,4 @@ The highlighted line is the permission list of this chatbot, as a test.
 
 Read the YAML as the contract: the prompt, the tool list and the server. Two questions for a public endpoint. Who may call it? Anyone: the chatbot knows nothing about who a visitor is, so it must not have a tool that needs to. And retention: who deletes sessions, and when?
 
-[Sample: step 26](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/26-a-chatbot) · Next: [Who a turn is for](./who-a-turn-is-for.md)
+[Sample: step 26](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/26-a-chatbot) · Next: [Who a turn is for](./who-a-turn-is-for.md)

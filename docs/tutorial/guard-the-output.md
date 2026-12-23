@@ -42,24 +42,24 @@ export async function review(context: Pick<IntelligenceServiceContext, 'inferenc
 ```
 
 ```ts title="services.ts"
-const history = await chatOf(trigger.context, ticketId);
-const answer = await assistant(trigger.context, ticket, history)
-    .tools(ordersOf(ticket, trigger.context))
+const history = await chatOf(context, ticketId);
+const answer = await assistant(context, ticket, history)
+    .tools(ordersOf(ticket, context))
     .with({ articles })
     .question(message)
     .answer();
 
 // highlight-start
 // After the model: the reply is checked before the customer sees it.
-const checked = await review(trigger.context, answer.text ?? '', articles);
+const checked = await review(context, answer.text ?? '', articles);
 if (!checked.allowed) {
     await tickets.by(ticketId).set({ ...ticket, status: 'needs-human', escalation: checked.reason });
-    return trigger.ok({ answer: HANDOVER, sources: [] });
+    return { answer: HANDOVER, sources: [] };
 }
 // highlight-end
 
-await remember(trigger.context, ticketId, message, answer.text ?? '');
-await trigger.ok({ answer: answer.text ?? '', sources: articles.map((article) => article.id) });
+await remember(context, ticketId, message, answer.text ?? '');
+return { answer: answer.text ?? '', sources: articles.map((article) => article.id) };
 ```
 
 A reply that fails the review isn't sent, and isn't remembered: the chat record holds what the customer actually saw. The customer gets the hand-over; a person gets the ticket, and the reason.

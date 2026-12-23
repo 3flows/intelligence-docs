@@ -73,11 +73,13 @@ import { IntelligenceService, uiTool } from '@3flows/intelligence';
 
 @Register()
 export class ConsoleService extends IntelligenceService {
-    handlers = () => [
-        uiTool.card(),
-        uiTool.keyValueList(),
-        uiTool.confirmation()
-    ];
+    handlers() {
+        return [
+            uiTool.card(),
+            uiTool.keyValueList(),
+            uiTool.confirmation()
+        ];
+    }
 }
 ```
 

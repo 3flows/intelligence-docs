@@ -224,4 +224,4 @@ test('triage, checks and judges run on the triage AI; only the reply runs on DEF
 
 The code change is one `.model(TRIAGE)` per question. The decision to review is in YAML, and it needs the evaluation report next to it: no model change without numbers.
 
-[Sample: step 22](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/22-model-per-job) · Next: [Don't block, expect failure](./dont-block.md)
+[Sample: step 22](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/22-model-per-job) · Next: [Don't block, expect failure](./dont-block.md)

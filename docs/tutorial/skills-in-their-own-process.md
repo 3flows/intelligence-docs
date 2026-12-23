@@ -47,21 +47,24 @@ principal and place.
 ```ts title="shipping.ts"
 @Register()
 export class ShippingService extends IntelligenceService {
-    handlers = () => [
-        tool('trackParcel', t.object({ order: t.string().describe('Order number like A-1042') }), Parcel.nullable(), async ({ order }, trigger) => {
-            // highlight-start
-            // The same turn as in the desk's process: the person, their roles, the place.
-            const turn = currentChatbotTurn();
-            if (!turn?.principal?.roles.includes('support')) return trigger.ok(null);
-            // highlight-end
-            await trigger.ok(PARCELS[order] ?? null);
-        }, {
-            name: 'track_parcel',
-            description: 'Where the parcel of an order is: carrier, status and the last scan. null if it has not been shipped.',
-            readOnly: true,
-            tags: ['shipping']
-        })
-    ];
+    handlers() {
+        return [
+            tool('trackParcel')
+                .describe('Where the parcel of an order is: carrier, status and the last scan. null if it has not been shipped.')
+                .input(t.object({ order: t.string().describe('Order number like A-1042') }))
+                .output(Parcel.nullable())
+                .reads()
+                .tool({ name: 'track_parcel', tags: ['shipping'] })
+                .do(async ({ order }) => {
+                    // highlight-start
+                    // The same turn as in the desk's process: the person, their roles, the place.
+                    const turn = currentChatbotTurn();
+                    if (!turn?.principal?.roles.includes('support')) return null;
+                    // highlight-end
+                    return PARCELS[order] ?? null;
+                })
+        ];
+    }
 }
 
 /** The group's skill, described to whoever asks (`IntelligenceSkillsService`, `skills.describe`). */
@@ -183,7 +186,7 @@ curl -s -X POST localhost:3010/shipping/.jsonrpc -H 'Content-Type: application/j
 ```
 
 ```json
-{"jsonrpc":"2.0","id":1,"error":{"code":"UNAUTHORIZED","message":"trackParcel is called in a turn only: the call has no turn (x-intelligence-turn)"}}
+{"jsonrpc":"2.0","id":1,"error":{"code":"UNAUTHORIZED","message":"trackParcel is called in a turn only: the call has no turn (x-intelligence-turn)","data":{"status":401}}}
 ```
 
 With your own Slack app (`yarn step:35:slack`), ask the assistant in a direct message where the parcel of A-1042 is.

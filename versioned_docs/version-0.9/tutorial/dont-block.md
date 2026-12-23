@@ -143,4 +143,4 @@ test('a failing model leaves the ticket in the general queue', async () => {
 
 The new question: who looks at `triage-failed` tickets? If nobody does, they're lost in a different way. The queue and the retry settings are YAML; the rest is the platform's `mq`, which a reviewer already knows.
 
-[Sample: step 23](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/23-dont-block) · Next: [See what it did](./see-what-it-did.md)
+[Sample: step 23](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/23-dont-block) · Next: [See what it did](./see-what-it-did.md)

@@ -6,7 +6,7 @@ title: What's next
 
 You built an AI support desk, in ten parts:
 
-1. **Build it**: an intelligent service that reaches the model through its trigger context, with prompts as versioned configuration, on any model, tested without one.
+1. **Build it**: an intelligent service that reaches the model through its call's context, with prompts as versioned configuration, on any model, tested without one.
 2. **Understand it**: tickets turned into data, routed, tagged, flagged, scored and extracted, with business rules in code.
 3. **Talk and act**: a chat on every ticket, with its history as the desk's own record, streamed, that looks up the customer's orders.
 4. **Know things**: attachments, a help center searched by meaning, reranked, and cited.

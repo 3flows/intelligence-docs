@@ -186,4 +186,4 @@ Whether search finds the right article for *real* questions is an evaluation que
 
 Everything in the index can end up in an answer. Only public articles belong here; internal notes don't. And somebody has to own keeping it current.
 
-[Sample: step 13](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/13-embeddings) · Next: [Answer from knowledge](./answer-from-knowledge.md)
+[Sample: step 13](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/13-embeddings) · Next: [Answer from knowledge](./answer-from-knowledge.md)

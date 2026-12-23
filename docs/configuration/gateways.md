@@ -8,6 +8,29 @@ The `gateways` section runs an [AI gateway](../concepts/ai-gateway.md): a **data
 answers requests, or a **control plane** that publishes what the data planes run. Since `@3flows/intelligence`
 0.9.7, on `@3flows/platform` 0.9.6.
 
+## Tenants
+
+A request's recording, budget ledger, usage outbox and journal are its tenant's (Platform 0.10, `tenants`). What
+serves every tenant is the cell's: a control plane's cells, templates, data planes, alerts and usage events
+(`publishing.doc`) and the breakers every instance shares (`breakers.kv`). Give those an entry with `shared: true`;
+the gateway writes them in `system()` itself (Intelligence marks its `gateways` service `system: true` where a gateway
+has `role: control-plane` or `breakers.kv`). A control plane in a runtime of its own, of one tenant, needs neither.
+The sweep and the usage report run for every active tenant, each in its context.
+
+```yaml
+docs:
+  - { name: DEFAULT, type: mongo, … } # the tenants'
+  - { name: cell, type: mongo, shared: true, … } # the cell's
+kvs:
+  - { name: breakers, type: redis, shared: true, … }
+gateways:
+  - name: control
+    role: control-plane
+    publishing: { doc: cell, … }
+  - name: cell
+    breakers: { kv: breakers }
+```
+
 ## The client
 
 An application reaches a gateway through an AI of provider `gateway`:
@@ -161,7 +184,7 @@ What `config:` holds inline and what a signed artifact (`intelligence-gateway-co
 
 <!-- generated:content:start -->
 
-_Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`._
+_Generated from `@3flows/intelligence@0.10.0` by `scripts/generate-reference.mjs`._
 
 ```json
 {
@@ -368,7 +391,7 @@ _Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`
 
 <!-- generated:keys:start -->
 
-_Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`._
+_Generated from `@3flows/intelligence@0.10.0` by `scripts/generate-reference.mjs`._
 
 #### `GatewayConfiguration`
 

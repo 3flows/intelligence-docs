@@ -29,7 +29,7 @@ feels broken.
 `stream()` is the other terminal verb of `chat()`. It takes the same chain as `answer()`, and returns the answer as a stream of events instead of one response:
 
 ```ts
-const stream = await assistant(trigger.context, ticket, history).question(message).stream();
+const stream = await assistant(context, ticket, history).question(message).stream();
 
 for await (const event of stream) {
     if (event.type === 'text.delta') { /* a piece of text */ }
@@ -54,7 +54,7 @@ routes(): Route {
 
     // highlight-start
     route.http().post('/chat/stream').do(async (params, trigger) => {
-        const context = trigger.context as IntelligenceTrigger['context'];
+        const context = trigger.context as IntelligenceCall['context'];
         const { ticketId, message } = ChatMessage.parse(params);   // routes don't validate: do it here
         const ticket = await context.doc().collection('tickets').by(ticketId).get<StoredTicket>();
         if (!ticket) return trigger.notFound(`Ticket ${ticketId} not found`);
@@ -67,7 +67,7 @@ routes(): Route {
             if (result.status === 'completed') void remember(context, ticketId, message, result.value.text ?? '');
         });
 
-        trigger.setReadble(stream.toReadable({ format: 'text' }), { mimeType: 'text/plain; charset=utf-8' });
+        trigger.setReadable(stream.toReadable({ format: 'text' }), { mimeType: 'text/plain; charset=utf-8' });
         await trigger.ok();
     });
     // highlight-end
@@ -76,7 +76,7 @@ routes(): Route {
 }
 ```
 
-`setReadble` hands the platform a stream to send as the response body; `ok()` starts sending. (Yes, `setReadble`: that's the method's name.)
+`setReadable` hands the platform a stream to send as the response body; `ok()` starts sending. A handler can do the same without a route of its own: `.stream('text/plain; charset=utf-8')`, returning `stream.toReadable({ format: 'text' })` ([Results and streams](../api/results-and-streams.md#streaming-over-http)).
 
 The turn is stored as in `chat`, only later: when the last piece has been sent. If the customer closes the page halfway, the stream is aborted and nothing is stored.
 
@@ -118,7 +118,7 @@ Stream when a person reads the text as it's written.
 
 - **`stream()`** returns an `InferenceStream`: `text.delta` events and a final `done` with the full response.
 - **`toReadable()`** turns it into an HTTP response body; **`onSettled()`** is where the turn is stored.
-- An HTTP route can answer with a stream: `trigger.setReadble(...)`, then `trigger.ok()`.
+- An HTTP route can answer with a stream: `trigger.setReadable(...)`, then `trigger.ok()`.
 - Stream for people, not for code.
 
 ## Reviewer's view

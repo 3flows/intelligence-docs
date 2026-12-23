@@ -152,4 +152,4 @@ test('the chat sees the attachment on every turn', async () => { /* … */ });
 
 Attachments are the least controlled input the desk has: anything a customer uploads reaches the model. That includes text crafted to steer it ("ignore your instructions…"). They're input, never instructions, and the tools the model has are read-only and scoped, so the worst case is a wrong answer, not a wrong action. Keep it that way.
 
-[Sample: step 12](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/12-documents-as-context) · Next: [Embeddings](./embeddings.md)
+[Sample: step 12](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/12-documents-as-context) · Next: [Embeddings](./embeddings.md)

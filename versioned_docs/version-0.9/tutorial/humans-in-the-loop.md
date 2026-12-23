@@ -140,4 +140,4 @@ test('the agent’s decision routes the ticket and becomes an evaluation case', 
 
 Review the threshold with numbers: how many tickets per day land in `needs-routing` at 0.6, and how many of the auto-routed ones are wrong? Both come from the evaluation and the corrections. And agree who reviews new cases before they join the set.
 
-[Sample: step 21](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/21-humans-in-the-loop) · Next: [The right model for each job](./the-right-model-for-each-job.md)
+[Sample: step 21](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/21-humans-in-the-loop) · Next: [The right model for each job](./the-right-model-for-each-job.md)

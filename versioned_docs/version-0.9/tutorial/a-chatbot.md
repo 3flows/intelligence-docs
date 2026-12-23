@@ -206,4 +206,4 @@ The highlighted line is the permission list of this chatbot, as a test.
 
 Read the YAML as the contract: the prompt, the tool list and the server. Two questions for a public endpoint. Who may call it? That's the platform's `https` configuration. And retention: sessions hold what visitors typed, and they're kept until someone deletes them, with `chatbot.session(id).delete()`. Decide who does that, and when.
 
-[Sample: step 26](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/26-a-chatbot) · Next: [Skills and agents](./skills-and-agents.md)
+[Sample: step 26](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/26-a-chatbot) · Next: [Skills and agents](./skills-and-agents.md)

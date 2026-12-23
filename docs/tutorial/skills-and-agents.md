@@ -37,26 +37,28 @@ The agent needs the ticket's chat and the customer's orders. Both become tools o
 
 ```ts title="services.ts"
 // Tools for the case researcher. The ticket decides whose orders and which chat: the model only names the ticket.
-tool('orderOfTicket', t.object({ ticketId: t.string(), number: t.string().describe('Order number like A-1042') }), Order.nullable(), async ({ ticketId, number }, trigger) => {
-    const ticket = await trigger.context.doc().collection('tickets').by(ticketId).get<StoredTicket>();
-    if (!ticket) return trigger.ok(null);
-    // highlight-next-line
-    await trigger.ok(await trigger.context.service('OrdersService').method('lookupOrder').input({ number, email: ticket.email }).call<Order | null>());
-}, {
-    name: 'order_of_ticket',
-    description: 'Look up an order of the customer who opened the ticket: status, items and shipping date. null if the order is not theirs.',
-    readOnly: true,
-    tags: ['case']
-}),
+tool('orderOfTicket')
+    .describe('Look up an order of the customer who opened the ticket: status, items and shipping date. null if the order is not theirs.')
+    .input(t.object({ ticketId: t.string(), number: t.string().describe('Order number like A-1042') }))
+    .output(Order.nullable())
+    .reads()
+    .tool({ name: 'order_of_ticket', tags: ['case'] })
+    .do(async ({ ticketId, number }, { context }) => {
+        const ticket = await context.doc().collection('tickets').by(ticketId).get<StoredTicket>();
+        if (!ticket) return null;
+        // highlight-next-line
+        return await context.service('OrdersService').method('lookupOrder').input({ number, email: ticket.email }).call<Order | null>();
+    }),
 
-tool('chatOfTicket', t.object({ ticketId: t.string() }), t.array(Message), async ({ ticketId }, trigger) => {
-    await trigger.ok(await chatOf(trigger.context, ticketId));
-}, {
-    name: 'chat_of_ticket',
-    description: 'What the customer and the assistant have written in the chat of a ticket so far.',
-    readOnly: true,
-    tags: ['case']
-}),
+tool('chatOfTicket')
+    .describe('What the customer and the assistant have written in the chat of a ticket so far.')
+    .input(t.object({ ticketId: t.string() }))
+    .output(t.array(Message))
+    .reads()
+    .tool({ name: 'chat_of_ticket', tags: ['case'] })
+    .do(async ({ ticketId }, { context }) => {
+        return await chatOf(context, ticketId);
+    }),
 ```
 
 ### A skill: how to do one kind of work
@@ -119,7 +121,7 @@ entities:
 
 ### Running it
 
-The agent is reached through the trigger context, like `inference()`. It gets a **task** and an **input**:
+The agent is reached through the call's context, like `inference()`. It gets a **task** and an **input**:
 
 ```ts title="services.ts"
 /** What the case researcher found out about a ticket, for the person who takes over. */
@@ -130,37 +132,42 @@ export type Brief = t.infer<typeof Brief>;
 const RESEARCHER = 'case-researcher';
 
 // Before a person takes over: the case researcher collects the facts. One run, with a record of what it did.
-handler('prepareCase', t.object({ ticketId: t.string() }), Brief, async ({ ticketId }, trigger) => {
-    const { doc, agent } = trigger.context;
-    const ticket = await doc().collection('tickets').by(ticketId).get<StoredTicket>();
-    if (!ticket) return trigger.notFound(`Ticket ${ticketId} not found`);
+handler('prepareCase')
+    .input(t.object({ ticketId: t.string() }))
+    .output(Brief)
+    .changes()
+    .errors({ NOT_FOUND: 404 })
+    .do(async ({ ticketId }, { context, fail }) => {
+        const { doc, agent } = context;
+        const ticket = await doc().collection('tickets').by(ticketId).get<StoredTicket>();
+        if (!ticket) return fail('NOT_FOUND', `Ticket ${ticketId} not found`);
 
-    // highlight-start
-    // run() waits for the agent and returns the result. stream() would yield its events while it works.
-    const run = await agent(RESEARCHER)
-        .using(trigger.context)
-        .task('Prepare a brief for the colleague who takes over this ticket.')
-        .input({ ticketId, subject: ticket.subject, body: ticket.body, triage: ticket.triage, escalation: ticket.escalation })
-        .metadata({ subjectType: 'ticket', subjectId: ticketId, purpose: 'case-brief' })
-        .run();
-    // highlight-end
-    if (run.status === 'failed') throw new Error(`The case researcher failed on ticket ${ticketId}`);
+        // highlight-start
+        // run() waits for the agent and returns the result. stream() would yield its events while it works.
+        const run = await agent(RESEARCHER)
+            .using(context)
+            .task('Prepare a brief for the colleague who takes over this ticket.')
+            .input({ ticketId, subject: ticket.subject, body: ticket.body, triage: ticket.triage, escalation: ticket.escalation })
+            .metadata({ subjectType: 'ticket', subjectId: ticketId, purpose: 'case-brief' })
+            .run();
+        // highlight-end
+        if (run.status === 'failed') throw new Error(`The case researcher failed on ticket ${ticketId}`);
 
-    // The run recorded what the agent did: the tools it called, in order.
-    const events = await agent(RESEARCHER).run(run.runId).events();
-    const steps = events.flatMap((event) => (event.type === 'tool.started' ? [event.toolName] : []));
+        // The run recorded what the agent did: the tools it called, in order.
+        const events = await agent(RESEARCHER).run(run.runId).events();
+        const steps = events.flatMap((event) => (event.type === 'tool.started' ? [event.toolName] : []));
 
-    // One brief per ticket: a new one replaces the old one, and the old run goes with it.
-    const previous = await doc().collection('briefs').by(ticketId).get<Brief>();
-    if (previous) await forgetRun(previous.runId);
+        // One brief per ticket: a new one replaces the old one, and the old run goes with it.
+        const previous = await doc().collection('briefs').by(ticketId).get<Brief>();
+        if (previous) await forgetRun(previous.runId);
 
-    const brief: Brief = { ticketId, runId: run.runId, status: run.status, text: run.text ?? '', steps };
-    await doc().collection('briefs').by(ticketId).set(brief);
-    await trigger.ok(brief);
-}),
+        const brief: Brief = { ticketId, runId: run.runId, status: run.status, text: run.text ?? '', steps };
+        await doc().collection('briefs').by(ticketId).set(brief);
+        return brief;
+    }),
 ```
 
-- **`using(trigger.context)`** gives the agent this request's context, so its tools run as part of it.
+- **`using(context)`** gives the agent this request's context, so its tools run as part of it.
 - **`task(...)`** is what to do, **`input(...)`** is what to do it with. The email isn't in the input: the agent doesn't need it, its tools do.
 - An agent has two terminal verbs. **`run()`** waits and returns the result: a `runId`, a `status` and the `text`. **`stream()`** yields events while the agent works, for showing progress.
 - **Every run is recorded.** `agent(name).run(runId).events()` returns what happened, in order: `tool.started`, `tool.completed`, `run.completed`, … The brief keeps the names of the tools that were used to write it.
@@ -255,7 +262,7 @@ async function forgetRun(runId: string): Promise<void> {
 
 - **An agent works on a task in several steps**: it chooses the tools, we choose which tools exist and how far it may go.
 - **A skill** bundles instructions and tool references, for reuse. **`policy`** sets the limits.
-- **`trigger.context.agent(name).using(context).task(…).input(…)`**, then `run()` for the result or `stream()` for progress. `run(runId).events()` returns what the agent did.
+- **`context.agent(name).using(context).task(…).input(…)`**, then `run()` for the result or `stream()` for progress. `run(runId).events()` returns what the agent did.
 - **Tools are scoped by what they look up themselves**, never by an argument the model fills in.
 - **Runs live in the `IntelligenceAgent` domain**; what the desk needs from them, it stores itself.
 

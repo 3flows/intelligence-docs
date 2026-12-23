@@ -18,13 +18,17 @@ import OpenAI from 'openai';
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
-handler('ask', t.object({ question: t.string() }), t.object({ answer: t.string() }), async ({ question }, trigger) => {
-    const completion = await openai.chat.completions.create({
-        model: 'gpt-4.1-mini',
-        messages: [{ role: 'user', content: question }]
+handler('ask')
+    .input(t.object({ question: t.string() }))
+    .output(t.object({ answer: t.string() }))
+    .changes()
+    .do(async ({ question }) => {
+        const completion = await openai.chat.completions.create({
+            model: 'gpt-4.1-mini',
+            messages: [{ role: 'user', content: question }]
+        });
+        return { answer: completion.choices[0].message.content ?? '' };
     });
-    await trigger.ok({ answer: completion.choices[0].message.content ?? '' });
-});
 ```
 
 It's ten lines, and it works.
@@ -45,7 +49,7 @@ The SDK isn't the problem. The problem is that **the vendor is in the code**, an
 
 ## The concept: an intelligent service
 
-On the platform, a service reaches everything it uses through its trigger context: `doc()` for documents, `mq()`
+On the platform, a service reaches everything it uses through its call's context: `doc()` for documents, `mq()`
 for queues, `service()` for other services. An **intelligent service** adds the Intelligence entry points to that
 context. The first one, and the one most of this tutorial is about, is `inference()`.
 
@@ -55,25 +59,26 @@ import { IntelligenceService, handler } from '@3flows/intelligence';
 
 @Register()
 export class SupportService extends IntelligenceService {
-    handlers = () => [
-        handler(
-            'ask',
-            t.object({ question: t.string() }),
-            t.object({ answer: t.string() }),
-            async ({ question }, trigger) => {
-                // highlight-start
-                const { inference } = trigger.context;
-                const answer = await inference().chat().question(question).answer();
-                // highlight-end
-                await trigger.ok({ answer: answer.text ?? '' });
-            }
-        )
-    ];
+    handlers() {
+        return [
+            handler('ask')
+                .input(t.object({ question: t.string() }))
+                .output(t.object({ answer: t.string() }))
+                .changes()
+                .do(async ({ question }, { context }) => {
+                    // highlight-start
+                    const { inference } = context;
+                    const answer = await inference().chat().question(question).answer();
+                    // highlight-end
+                    return { answer: answer.text ?? '' };
+                })
+        ];
+    }
 }
 ```
 
 - **`extends IntelligenceService`** makes the service intelligent. Everything else about it is a platform service:
-  `@Register()`, handlers, schemas, `trigger.ok(...)`.
+  `@Register()`, handlers (`handler(name)…do(fn)`, returning the answer), schemas.
 - **`inference()`** is the entry point for every model capability. `chat()` is the simplest one: text in, text out.
 - **`question(...)`** is what we ask, and **`answer()`** sends the call. `text` can be `undefined` when a model
   answers with something else, like a tool call; we'll get there in chapter 11.
@@ -81,6 +86,13 @@ export class SupportService extends IntelligenceService {
 The model is in YAML, next to the services:
 
 ```yaml title="intelligence.yml"
+schema: 1
+tenants:
+  type: memory
+  level: P1
+  app: supportdesk
+  tenants:
+    - { id: 01a2a3a3-6d0f-7579-b4ab-c68b0d7d0817, name: "support-desk" }
 name: support-desk
 
 services:
@@ -99,6 +111,10 @@ ais:
     connection:
       apiKey: ${{ OPENAI_API_KEY }}
 ```
+
+`schema: 1` is the format of the file, and `tenants` says whose data this runtime keeps: here one customer (a
+*tenant*), so every call is theirs and the code knows nothing of it. Conversations, traces and records are then
+that tenant's; a runtime for several is configuration ([Platform's tenants](https://3flows.github.io/platform-docs/docs/configuration/tenants)).
 
 One entry in `ais` is one **AI**: a name, a provider, a model, and how to connect. The handler doesn't name it. It
 asks for `chat`, and Intelligence picks the AI that can do it, here the only one: **code asks for a capability, YAML
@@ -156,8 +172,8 @@ everyone can reach. [Going live](./going-live.md) adds both.
 
 ## What you learned
 
-- **An intelligent service reaches the model through its trigger context**, like everything else:
-  `trigger.context.inference()`.
+- **An intelligent service reaches the model through its call's context**, like everything else:
+  `context.inference()` (the call's context).
 - **`ais` in YAML decides which model answers.** The code asks for a capability, not a vendor.
 - The answer is in `answer.text`; `answer.usage` counts the tokens.
 

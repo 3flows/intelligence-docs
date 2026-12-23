@@ -90,11 +90,11 @@ const draft = await replies.with(ticket).question('Draft a reply.').answer();
 **Bounded and traceable**
 
 ```ts
-await trigger.context.inference()
+await context.inference()
     .chat()
     .metadata({ subjectType: 'ticket', subjectId: ticket.id, purpose: 'reply' })
     .timeout(10_000)
-    .signal(trigger.signal)
+    .signal(signal)
     .with(ticket)
     .question('Draft a reply.')
     .answer();

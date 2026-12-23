@@ -5,10 +5,10 @@ sidebar_label: Overview
 
 # Fluent API overview
 
-In an intelligent service, the entry points are in the trigger context:
+In an intelligent service, the entry points are in the call's context:
 
 ```ts
-const { inference, prompts, agent, workflow } = trigger.context;
+const { inference, prompts, agent, workflow } = context;
 ```
 
 Outside a service (scripts, evaluations, tests), `Intelligence` has static ones:
@@ -16,11 +16,11 @@ Outside a service (scripts, evaluations, tests), `Intelligence` has static ones:
 ```ts
 import { Intelligence } from '@3flows/intelligence';
 
-Intelligence.inference();   // the same as trigger.context.inference()
+Intelligence.inference();   // the same as context.inference()
 Intelligence.chatbots();    // the configured chatbots
 ```
 
-The examples below use `Intelligence.inference()`; inside a service, read it as `trigger.context.inference()`.
+The examples below use `Intelligence.inference()`; inside a service, read it as `context.inference()` (a handler's call: `.do(async (input, { context, signal }) => …)`).
 
 The grammar and the reasoning behind it are explained in [The fluent API](../concepts/the-fluent-api.md). This section is the reference.
 
@@ -44,7 +44,7 @@ Every chain starts with a capability and ends with a verb. Nothing is sent befor
 | `inference().moderation()` | `.moderate()` | `{ flagged, results }` | [moderation](./moderation.md) |
 | `inference().collection(items)` | `.all()` / `.settled()` / `.reduce(…)`, after `.map(…)`, `.filter(…)`, `.batch(n)` | the results, per item | [collections](../concepts/collections.md) |
 
-Beyond single calls, the trigger context has:
+Beyond single calls, the call's context has:
 
 | Entry point | For | |
 |---|---|---|
@@ -73,7 +73,7 @@ Intelligence.inspect();                              // version, AIs, prompts, c
 | `.withBlob(container, path, meta?)` / `.withBlob({ blob?, container, path }, meta?)` | Add a file from `blobs` |
 | `.options(options: AIRequestOptions)` | Per-call settings, merged over the AI's `defaults` |
 | `.timeout(ms: number)` | A deadline for this call |
-| `.signal(signal?: AbortSignal)` | Cancel the call with the caller: `.signal(trigger.signal)` |
+| `.signal(signal?: AbortSignal)` | Cancel the call with the caller: `.signal(signal)` (the call's) |
 | `.metadata(metadata: Record<string, unknown>)` | Stored with the trace records and passed to the tracer. `subjectType`, `subjectId`, `purpose` and `correlationId` link a call to your domain |
 | `.labels(...labels: string[])` | Tags for the request |
 | `.context(context)`, `.chatContext(context)` | Free-form context passed to the provider and tracer |

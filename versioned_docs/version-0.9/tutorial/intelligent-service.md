@@ -119,4 +119,4 @@ How that works, with no model and no key, is chapter 4. Until then, `yarn test` 
 
 One handler that forwards a question to a model. Two things to see: the model is `gpt-4.1-mini` at OpenAI, so questions leave our system to OpenAI; and anyone who can reach the API can spend tokens. For a demo that's fine. For production, see [Going live](./going-live.md).
 
-[Sample: step 01](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/01-intelligent-service) · Next: [Anatomy of a call](./anatomy-of-a-call.md)
+[Sample: step 01](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/01-intelligent-service) · Next: [Anatomy of a call](./anatomy-of-a-call.md)

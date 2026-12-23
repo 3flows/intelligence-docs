@@ -13,7 +13,7 @@ title: 11. Act
 Put the customer's orders into the conversation, so the model knows them:
 
 ```ts title="services.ts (the obvious way)"
-const orders = await trigger.context.doc().collection('orders').find({ email: ticket.email }).all();
+const orders = await context.doc().collection('orders').find({ email: ticket.email }).all();
 const answer = await chat.with(orders).messages(history).answer();
 ```
 
@@ -45,19 +45,20 @@ export type Order = t.infer<typeof Order>;
 
 @Register()
 export class OrdersService extends Service {
-    handlers = () => [
-        handler(
-            'lookupOrder',
-            t.object({ number: t.string().describe('Order number like A-1042'), email: t.string() }),
-            Order.nullable(),
-            async ({ number, email }, trigger) => {
-                const order = await trigger.context.doc().collection('orders').by(number).get<Order>();
-                // Only the customer who placed the order gets to see it.
-                await trigger.ok(order && order.email === email ? order : null);
-            },
-            'Look up an order by its number: status, items and shipping date. Returns null if there is no such order for this customer.'
-        )
-    ];
+    handlers() {
+        return [
+            handler('lookupOrder')
+                .describe('Look up an order by its number: status, items and shipping date. Returns null if there is no such order for this customer.')
+                .input(t.object({ number: t.string().describe('Order number like A-1042'), email: t.string() }))
+                .output(Order.nullable())
+                .reads()
+                .do(async ({ number, email }, { context }) => {
+                    const order = await context.doc().collection('orders').by(number).get<Order>();
+                    // Only the customer who placed the order gets to see it.
+                    return order && order.email === email ? order : null;
+                })
+        ];
+    }
 }
 ```
 
@@ -66,7 +67,7 @@ export class OrdersService extends Service {
 A handler becomes a tool with one line:
 
 ```ts
-assistant(trigger.context, ticket, history).service('OrdersService', 'lookupOrder').question(message).answer();
+assistant(context, ticket, history).service('OrdersService', 'lookupOrder').question(message).answer();
 ```
 
 The model gets `OrdersService_lookupOrder` with the handler's description and input schema, and calls go through the platform's service calls, locally or to another process. For tools that are safe with any input (search the help center, list opening hours) that's all you need.
@@ -75,7 +76,7 @@ But `lookupOrder` takes an `email`, and the model fills in **every** argument. A
 
 ### A scoped tool
 
-So we give the model a tool with only the argument it should choose, and fill in the rest ourselves, from the ticket. The call itself goes through the trigger context's `service(...)`, like any service-to-service call:
+So we give the model a tool with only the argument it should choose, and fill in the rest ourselves, from the ticket. The call itself goes through the call's context's `service(...)`, like any service-to-service call:
 
 ```ts title="services.ts"
 import { TriggerContext } from '@3flows/platform';
@@ -100,19 +101,24 @@ const ordersOf = (ticket: StoredTicket, context: TriggerContext): InferenceTool 
 ```
 
 ```ts title="services.ts"
-handler('chat', ChatMessage, ChatAnswer, async ({ ticketId, message }, trigger) => {
-    const ticket = await trigger.context.doc().collection('tickets').by(ticketId).get<StoredTicket>();
-    if (!ticket) return trigger.notFound(`Ticket ${ticketId} not found`);
+handler('chat')
+    .input(ChatMessage)
+    .output(ChatAnswer)
+    .changes()
+    .errors({ NOT_FOUND: 404 })
+    .do(async ({ ticketId, message }, { context, fail }) => {
+        const ticket = await context.doc().collection('tickets').by(ticketId).get<StoredTicket>();
+        if (!ticket) return fail('NOT_FOUND', `Ticket ${ticketId} not found`);
 
-    const history = await chatOf(trigger.context, ticketId);
-    const answer = await assistant(trigger.context, ticket, history)
-        // highlight-next-line
-        .tools(ordersOf(ticket, trigger.context))
-        .question(message)
-        .answer();
-    await remember(trigger.context, ticketId, message, answer.text ?? '');
-    await trigger.ok({ answer: answer.text ?? '' });
-})
+        const history = await chatOf(context, ticketId);
+        const answer = await assistant(context, ticket, history)
+            // highlight-next-line
+            .tools(ordersOf(ticket, context))
+            .question(message)
+            .answer();
+        await remember(context, ticketId, message, answer.text ?? '');
+        return { answer: answer.text ?? '' };
+    })
 ```
 
 The call is still the platform's service call, with the handler's validation. Only the email is ours.

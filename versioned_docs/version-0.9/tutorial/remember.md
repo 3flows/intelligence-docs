@@ -158,4 +158,4 @@ And the record stores what customers typed, which is personal data with a retent
 
 The key question is the id. It decides who shares a history: anyone who can call `chat` with a ticket id can read and continue that chat. In production, `chat` must check that the caller owns the ticket. The second question is retention: who deletes the chats of closed tickets? [Chapter 25](./going-live.md) answers it.
 
-[Sample: step 09](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/09-remember) · Next: [Stream](./stream.md)
+[Sample: step 09](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/09-remember) · Next: [Stream](./stream.md)

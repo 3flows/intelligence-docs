@@ -114,4 +114,4 @@ test('records which prompt and version were used', async () => {
 
 The four rules are what to review. They're short, testable and complete enough that an agent reading a draft knows what to expect. The code change is one line.
 
-[Sample: step 03](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/03-prompts-as-configuration) · Next: [Swap the model, test without one](./swap-and-test.md)
+[Sample: step 03](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/03-prompts-as-configuration) · Next: [Swap the model, test without one](./swap-and-test.md)

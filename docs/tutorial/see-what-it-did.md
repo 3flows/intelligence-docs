@@ -87,16 +87,20 @@ async function callsOf(ticketId: string) {
 ```ts title="services.ts"
 const Usage = t.object({ calls: t.number(), inputTokens: t.number(), outputTokens: t.number(), byJob: t.record(t.string(), t.number()) });
 
-handler('ticketUsage', t.object({ ticketId: t.string() }), Usage, async ({ ticketId }, trigger) => {
-    const calls = await callsOf(ticketId);
-    const usage = { calls: calls.length, inputTokens: 0, outputTokens: 0, byJob: {} as Record<string, number> };
-    for (const { run, call } of calls) {
-        usage.inputTokens += call.inputTokens ?? 0;
-        usage.outputTokens += call.outputTokens ?? 0;
-        usage.byJob[run.purpose ?? 'other'] = (usage.byJob[run.purpose ?? 'other'] ?? 0) + (call.totalTokens ?? 0);
-    }
-    await trigger.ok(usage);
-})
+handler('ticketUsage')
+    .input(t.object({ ticketId: t.string() }))
+    .output(Usage)
+    .changes()
+    .do(async ({ ticketId }) => {
+        const calls = await callsOf(ticketId);
+        const usage = { calls: calls.length, inputTokens: 0, outputTokens: 0, byJob: {} as Record<string, number> };
+        for (const { run, call } of calls) {
+            usage.inputTokens += call.inputTokens ?? 0;
+            usage.outputTokens += call.outputTokens ?? 0;
+            usage.byJob[run.purpose ?? 'other'] = (usage.byJob[run.purpose ?? 'other'] ?? 0) + (call.totalTokens ?? 0);
+        }
+        return usage;
+    })
 ```
 
 One ticket and one chat message, offline with the scripted provider, which reports 12 tokens per call:

@@ -105,7 +105,7 @@ await Intelligence.run('./intelligence.yml');
 | `Intelligence.withRuntime(runtime, fn)` | Run `fn` with `runtime` as the current one |
 | `Intelligence.shutdown(runtime?)` | Stop a runtime; by default the current one |
 
-Inside a service, none of this is needed: `trigger.context` belongs to the runtime the service runs in.
+Inside a service, none of this is needed: a handler's `call.context` (a route's `trigger.context`) belongs to the runtime the service runs in.
 
 ## Secrets
 

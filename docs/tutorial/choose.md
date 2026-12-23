@@ -21,13 +21,17 @@ export const Ticket = t.object({
 
 export const StoredTicket = Ticket.extend({ id: t.string(), triage: Triage });
 
-handler('createTicket', Ticket, StoredTicket, async (ticket, trigger) => {
-    // The model decides what the ticket means ...
-    const stored: StoredTicket = { id: randomUUID(), ...ticket, triage: await triage(trigger.context, ticket) };
-    // ... the code decides what happens with it.
-    await trigger.context.doc().collection('tickets').by(stored.id).set(stored);
-    await trigger.ok(stored);
-})
+handler('createTicket')
+    .input(Ticket)
+    .output(StoredTicket)
+    .changes()
+    .do(async (ticket, { context }) => {
+        // The model decides what the ticket means ...
+        const stored: StoredTicket = { id: randomUUID(), ...ticket, triage: await triage(context, ticket) };
+        // ... the code decides what happens with it.
+        await context.doc().collection('tickets').by(stored.id).set(stored);
+        return stored;
+    })
 ```
 
 `triage(...)` lives in its own file, `triage.ts`. In this part, **each chapter changes only that file.** It becomes the desk's AI policy: everything the model decides about a ticket, in one place.
@@ -134,12 +138,16 @@ We only send subject and body. The customer's email isn't needed to route a tick
 And once text is data, a report is ordinary code:
 
 ```ts title="services.ts"
-handler('topicReport', t.object({}).optional(), t.record(t.string(), t.number()), async (_input, trigger) => {
-    const tickets = await trigger.context.doc().collection('tickets').find({}).all<StoredTicket>();
-    const counts: Record<string, number> = {};
-    for (const topic of tickets.flatMap((ticket) => ticket.triage.topics)) counts[topic] = (counts[topic] ?? 0) + 1;
-    await trigger.ok(counts);
-})
+handler('topicReport')
+    .input(t.object({}).optional())
+    .output(t.record(t.string(), t.number()))
+    .changes()
+    .do(async (_input, { context }) => {
+        const tickets = await context.doc().collection('tickets').find({}).all<StoredTicket>();
+        const counts: Record<string, number> = {};
+        for (const topic of tickets.flatMap((ticket) => ticket.triage.topics)) counts[topic] = (counts[topic] ?? 0) + 1;
+        return counts;
+    })
 ```
 
 ## Try it

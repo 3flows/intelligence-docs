@@ -158,4 +158,4 @@ test('the record keeps the request as the model got it, redacted, and goes after
 Check which aliases redact: every one that customer text can reach. Check `recording.content` against what may be
 kept, and `retention` against the strictest application. And check where the journal's keys and store are.
 
-[Sample: step 40](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/40-a-record-of-every-call) · Next: [What's next](./whats-next.md)
+[Sample: step 40](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/40-a-record-of-every-call) · Next: [What's next](./whats-next.md)

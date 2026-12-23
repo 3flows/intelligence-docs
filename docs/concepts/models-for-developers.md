@@ -22,7 +22,7 @@ A model remembers nothing between calls. If it "remembers" what the customer sai
 
 That's why Intelligence separates:
 
-- `trigger.context.inference().chat()` is **one call**. Nothing is remembered.
+- `context.inference().chat()` is **one call**. Nothing is remembered.
 - `chat().messages(history)` sends what was said before. The application stores it, and decides how much of it the model sees.
 - A [chatbot](./chatbots.md) does that for you, for a conversation that needs no application around it.
 

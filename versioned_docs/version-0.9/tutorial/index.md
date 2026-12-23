@@ -117,7 +117,7 @@ Up to here, every feature is a call: we decide what the model gets, and it answe
 
 ## The samples
 
-Every chapter has a complete project in the [intelligence-samples](https://github.com/3flows/intelligence-samples/tree/main/support-desk) repository.
+Every chapter has a complete project in the [intelligence-samples](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk) repository.
 
 - **Tests need no model and no key.** `yarn test` runs every step against a scripted model; chapter 4 explains how.
 - **Running a step** talks to a real model: OpenAI by default, or a [local model](../guides/local-models.md).

@@ -50,10 +50,10 @@ A chain's system message is its `instructions`, then its prompts in the order of
 
 ## From code
 
-In a service, the catalog is in the trigger context:
+In a service, the catalog is in the call's context:
 
 ```ts
-const prompts = trigger.context.prompts();
+const prompts = context.prompts();
 
 prompts.prompt('support.reply').exists();                                             // true
 const rendered = await prompts.prompt('support.reply').variables({ shop: 'Velo Bikes' }).render();
@@ -69,7 +69,7 @@ Every key of the section, read off the published build with its doc comment. Nes
 
 <!-- generated:keys:start -->
 
-_Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`._
+_Generated from `@3flows/intelligence@0.10.0` by `scripts/generate-reference.mjs`._
 
 #### `PromptConfiguration`
 

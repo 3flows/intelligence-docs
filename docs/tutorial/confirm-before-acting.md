@@ -28,19 +28,19 @@ The action becomes a tool, marked with **`requiresConfirmation`**:
 
 ```ts title="services.ts"
 // The one thing the researcher may do for a customer. It reaches the customer, so a person says yes first.
-tool('sendReturnLabel', t.object({ ticketId: t.string() }), t.object({ sent: t.boolean() }), async ({ ticketId }, trigger) => {
-    const ticket = await trigger.context.doc().collection('tickets').by(ticketId).get<StoredTicket>();
-    if (!ticket) return trigger.ok({ sent: false });
-    // Stands in for the shop's shipping system.
-    await trigger.context.doc().collection('labels').by(ticketId).set({ ticketId, email: ticket.email, sentAt: new Date().toISOString() });
-    await trigger.ok({ sent: true });
-}, {
-    name: 'send_return_label',
-    description: 'Send the customer who opened the ticket a prepaid return label by email.',
-    // highlight-next-line
-    requiresConfirmation: true,
-    tags: ['case-action']
-}),
+tool('sendReturnLabel')
+    .describe('Send the customer who opened the ticket a prepaid return label by email.')
+    .input(t.object({ ticketId: t.string() }))
+    .output(t.object({ sent: t.boolean() }))
+    .changes()
+    .tool({ name: 'send_return_label', requiresConfirmation: true, tags: ['case-action'] })
+    .do(async ({ ticketId }, { context }) => {
+        const ticket = await context.doc().collection('tickets').by(ticketId).get<StoredTicket>();
+        if (!ticket) return { sent: false };
+        // Stands in for the shop's shipping system.
+        await context.doc().collection('labels').by(ticketId).set({ ticketId, email: ticket.email, sentAt: new Date().toISOString() });
+        return { sent: true };
+    }),
 ```
 
 The researcher gets it through a skill that says when to use it:
@@ -116,21 +116,26 @@ A colleague sees the brief, and what it's waiting for: *send a return label for 
 
 ```ts title="services.ts"
 // A person answers what the agent is waiting for. Yes: the run goes on, and this time the tool runs. No: the run stops.
-handler('decideCase', t.object({ ticketId: t.string(), approve: t.boolean() }), Brief, async ({ ticketId, approve }, trigger) => {
-    const { doc, agent } = trigger.context;
-    const brief = await doc().collection('briefs').by(ticketId).get<Brief>();
-    if (!brief) return trigger.notFound(`Ticket ${ticketId} has no brief`);
-    if (brief.status !== 'waiting') return trigger.notFound(`The brief of ticket ${ticketId} isn't waiting for a decision`);
+handler('decideCase')
+    .input(t.object({ ticketId: t.string(), approve: t.boolean() }))
+    .output(Brief)
+    .changes()
+    .errors({ NOT_FOUND: 404 })
+    .do(async ({ ticketId, approve }, { context, fail }) => {
+        const { doc, agent } = context;
+        const brief = await doc().collection('briefs').by(ticketId).get<Brief>();
+        if (!brief) return fail('NOT_FOUND', `Ticket ${ticketId} has no brief`);
+        if (brief.status !== 'waiting') return fail('NOT_FOUND', `The brief of ticket ${ticketId} isn't waiting for a decision`);
 
-    const run = agent(RESEARCHER).using(trigger.context).run(brief.runId);
-    // highlight-start
-    const result = approve
-        ? await run.resume().context({ confirmedTools: brief.waitingFor.map((interaction) => interaction.tool) }).submit()
-        : await run.reason('declined by the team').stop();
-    // highlight-end
+        const run = agent(RESEARCHER).using(context).run(brief.runId);
+        // highlight-start
+        const result = approve
+            ? await run.resume().context({ confirmedTools: brief.waitingFor.map((interaction) => interaction.tool) }).submit()
+            : await run.reason('declined by the team').stop();
+        // highlight-end
 
-    await trigger.ok(await this.keepBrief(trigger.context, ticketId, result));
-}),
+        return await this.keepBrief(context, ticketId, result);
+    }),
 ```
 
 - **`run(runId)`** addresses the run that waits.

@@ -107,4 +107,4 @@ test('a very frustrated customer comes first in the queue', async () => {
 
 Two things to review, in different places: the anchors of the frustration scale (what the model measures) and `priorityOf` (what we do with it). Changing one doesn't require changing the other.
 
-[Sample: step 08](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/08-meaning-and-action) · Next: [Remember](./remember.md)
+[Sample: step 08](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/08-meaning-and-action) · Next: [Remember](./remember.md)

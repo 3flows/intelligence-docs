@@ -118,4 +118,4 @@ test('an ungrounded reply is replaced too, and the judge saw the reply and the s
 
 Ask for the numbers: how many good replies does the gate stop? `yarn eval:18` with the gate's judges answers that. And check the escalation reasons in production: a spike in `reply-not-grounded` usually means the help center is missing an article.
 
-[Sample: step 20](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/20-guard-the-output) · Next: [Humans in the loop](./humans-in-the-loop.md)
+[Sample: step 20](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/20-guard-the-output) · Next: [Humans in the loop](./humans-in-the-loop.md)

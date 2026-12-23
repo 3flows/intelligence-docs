@@ -44,8 +44,8 @@ The platform's vector store takes an embedding function. This is the bridge:
 const embed = async (text: string) =>
     (await Intelligence.inference().embedding().with(text).embed()).vector!;
 
-await trigger.context.vector().index('help-center').documents(articles).embedding(embed).put();
-const hits = await trigger.context.vector().index('help-center').query(question).embedding(embed).limit(5).find();
+await context.vector().index('help-center').documents(articles).embedding(embed).put();
+const hits = await context.vector().index('help-center').query(question).embedding(embed).limit(5).find();
 ```
 
 Use the **same** embedding AI for indexing and querying. When you change it, rebuild the index.

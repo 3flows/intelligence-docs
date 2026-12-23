@@ -154,14 +154,20 @@ skills:
 And the tool checks again, as in step 27:
 
 ```ts title="team.ts"
-tool('lookupAnyOrder', t.object({ number: t.string().describe('Order number like A-1042') }), Order.nullable(), async ({ number }, trigger) => {
-    // The skill's condition is the first lock; this is the second. The turn, not the model, says who asks, and where.
-    // highlight-start
-    const turn = currentChatbotTurn();
-    if (!turn?.principal?.roles.includes('support') || turn.place !== 'private') return trigger.ok(null);
-    // highlight-end
-    await trigger.ok((await trigger.context.doc().collection('orders').by(number).get<Order>()) ?? null);
-}, { name: 'look_up_order', description: 'Look up any customer order by its number: …', readOnly: true, tags: ['team'] })
+tool('lookupAnyOrder')
+    .describe('Look up any customer order by its number: …')
+    .input(t.object({ number: t.string().describe('Order number like A-1042') }))
+    .output(Order.nullable())
+    .reads()
+    .tool({ name: 'look_up_order', tags: ['team'] })
+    .do(async ({ number }, { context }) => {
+        // The skill's condition is the first lock; this is the second. The turn, not the model, says who asks, and where.
+        // highlight-start
+        const turn = currentChatbotTurn();
+        if (!turn?.principal?.roles.includes('support') || turn.place !== 'private') return null;
+        // highlight-end
+        return (await context.doc().collection('orders').by(number).get<Order>()) ?? null;
+    })
 ```
 
 | Who | Where | Gets |

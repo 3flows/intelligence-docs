@@ -41,11 +41,11 @@ Every field is described in the [configuration reference](../configuration/skill
 
 ## Running an agent
 
-An agent is reached through the trigger context. It gets a task, and an input to work on:
+An agent is reached through the call's context. It gets a task, and an input to work on:
 
 ```ts
-const result = await trigger.context.agent('case-researcher')
-    .using(trigger.context)
+const result = await context.agent('case-researcher')
+    .using(context)
     .task('Prepare a brief for the colleague who takes over this ticket.')
     .input({ ticketId, subject: ticket.subject, body: ticket.body })
     .run();
@@ -63,7 +63,7 @@ There are two terminal verbs:
 Either way, the events are recorded with the run: `run(id).events()` returns what the agent did, tool by tool.
 
 ```ts
-for await (const event of trigger.context.agent('case-researcher').using(trigger.context).task(task).input(input).stream()) {
+for await (const event of context.agent('case-researcher').using(context).task(task).input(input).stream()) {
     if (event.type === 'tool.started') console.log(event.toolName);
     if (event.type === 'run.completed') console.log(event.result.text);
 }
@@ -72,7 +72,7 @@ for await (const event of trigger.context.agent('case-researcher').using(trigger
 A run that already exists is addressed by its id:
 
 ```ts
-const run = trigger.context.agent('case-researcher').run(runId);
+const run = context.agent('case-researcher').run(runId);
 
 await run.status();                                  // the current result
 await run.events();                                  // the events recorded so far
@@ -106,7 +106,7 @@ An agent can ask another one. `peers` gives the model a tool for each peer (`ask
 A tool marked `requiresConfirmation` doesn't run when an agent calls it. The run ends as `waiting`, with the pending call in `result.metadata.pendingInteractions`. A person decides; then the run is resumed with the confirmation, or stopped:
 
 ```ts
-const run = trigger.context.agent('case-researcher').using(trigger.context).run(runId);
+const run = context.agent('case-researcher').using(context).run(runId);
 
 await run.resume().context({ confirmedTools: ['send_return_label'] }).submit();   // yes: the agent works again, and the tool runs
 await run.reason('declined').stop();                                              // no

@@ -171,4 +171,4 @@ test('every model call of the ticket is counted, by job', async () => {
 
 Two things to check. Traces and runs can contain customer data: the tracing backend needs the same access control and retention as the ticket database. And somebody should look at `ticketUsage` numbers before the bill does.
 
-[Sample: step 24](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/24-see-what-it-did) · Next: [Going live](./going-live.md)
+[Sample: step 24](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/24-see-what-it-did) · Next: [Going live](./going-live.md)

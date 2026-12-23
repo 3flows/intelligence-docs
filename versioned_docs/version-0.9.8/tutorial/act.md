@@ -189,4 +189,4 @@ assert.equal(ScriptedAI.requests[1].messages.at(-1)?.content, 'null');
 
 Read `.tools(...)` and `.service(...)` as the permission list: this is everything the model can do. For each tool, ask *what's the worst input the model could pass?* Here: another order number, which returns `null`. Read-only tools with scoped input are low risk. A tool that writes (refunds, cancellations) deserves a much harder look; see [Tools and responsibility](../concepts/tools.md#tools-and-responsibility).
 
-[Sample: step 11](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/11-act) · Next: [Documents as context](./documents-as-context.md)
+[Sample: step 11](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/11-act) · Next: [Documents as context](./documents-as-context.md)

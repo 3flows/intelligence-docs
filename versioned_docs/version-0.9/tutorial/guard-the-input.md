@@ -161,4 +161,4 @@ No single layer is enough; together they make the worst case a hand-over to a pe
 
 Review the red lines: is *payment details* the only thing the assistant must never handle? Legal threats, data deletion requests and complaints about staff are candidates. And check that `needs-human` has an owner, which is [chapter 21](./humans-in-the-loop.md).
 
-[Sample: step 19](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/19-guard-the-input) · Next: [Guard the output](./guard-the-output.md)
+[Sample: step 19](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/19-guard-the-input) · Next: [Guard the output](./guard-the-output.md)

@@ -46,7 +46,7 @@ agents:
 
 | Field | Description |
 |---|---|
-| `name` | The agent's name: `trigger.context.agent(name)` |
+| `name` | The agent's name: `context.agent(name)` |
 | `displayName`, `description`, `capabilities`, `tags` | What the agent is and can do. Used for its card, and for the tools other agents get to call it |
 | `model` | An AI from [`ais`](./ais.md) |
 | `instructions` | Text or a list |
@@ -116,7 +116,7 @@ Every key of the section, read off the published build with its doc comment. Nes
 
 <!-- generated:keys:start -->
 
-_Generated from `@3flows/intelligence@0.9.8` by `scripts/generate-reference.mjs`._
+_Generated from `@3flows/intelligence@0.10.0` by `scripts/generate-reference.mjs`._
 
 #### `SkillConfiguration`
 

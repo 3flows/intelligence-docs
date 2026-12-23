@@ -98,16 +98,15 @@ import { IntelligenceServiceContext, IntelligenceService, handler, tool } from '
 
 // A tool is a handler with a description for the model. Whoever is given this service's tools gets this one.
 // highlight-next-line
-tool('searchArticles', SearchQuery, t.array(Passage), async ({ query, limit = 5 }, trigger) => {
-    // … the search, unchanged
-}, {
-    // highlight-start
-    name: 'search_help_center',
-    description: 'Search the Velo help center: returns, shipping, assembly, sizes and care. Returns the most relevant passages with the title of their article.',
-    readOnly: true,
-    tags: ['public']
-    // highlight-end
-})
+tool('searchArticles')
+    .describe('Search the Velo help center: returns, shipping, assembly, sizes and care. Returns the most relevant passages with the title of their article.')
+    .input(SearchQuery)
+    .output(t.array(Passage))
+    .reads()
+    .tool({ name: 'search_help_center', tags: ['public'] })
+    .do(async ({ query, limit = 5 }) => {
+        // … the search, unchanged
+    })
 ```
 
 It's still a handler: `SupportService` calls it as before. What's new is the metadata: a name and a description written for a model, `readOnly`, and tags.

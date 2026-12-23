@@ -149,4 +149,4 @@ test('grounded: the judge gets the reply and exactly the sources it may rely on'
 
 The judges' questions are policy, like any prompt. Review them for what they *don't* say: q07 failed because *"leaving things out is fine"* wasn't written down.
 
-[Sample: step 18](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/18-judge-the-answers) · Next: [Guard the input](./guard-the-input.md)
+[Sample: step 18](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/18-judge-the-answers) · Next: [Guard the input](./guard-the-input.md)

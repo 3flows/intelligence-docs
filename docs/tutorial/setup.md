@@ -52,8 +52,8 @@ It's the [platform starter](https://3flows.github.io/platform-docs/docs/tutorial
     "test": "yarn build && node --test dist/*.test.js"
   },
   "dependencies": {
-    "@3flows/intelligence": "0.9.8",
-    "@3flows/platform": "0.9.6"
+    "@3flows/intelligence": "0.10.0",
+    "@3flows/platform": "0.10.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -72,6 +72,13 @@ Unchanged from the [platform setup](https://3flows.github.io/platform-docs/docs/
 ### `intelligence.yml`
 
 ```yaml title="intelligence.yml"
+schema: 1
+tenants:
+  type: memory
+  level: P1
+  app: myintelligenceapp
+  tenants:
+    - { id: 01a2a3a3-83a4-756c-bdf5-8c40ba25c92e, name: "my-intelligence-app" }
 name: my-intelligence-app
 
 https:

@@ -78,17 +78,22 @@ const assistant = (context: Pick<IntelligenceServiceContext, 'inference'>, ticke
 export const ChatMessage = t.object({ ticketId: t.string(), message: t.string() });
 export const ChatAnswer = t.object({ answer: t.string() });
 
-handler('chat', ChatMessage, ChatAnswer, async ({ ticketId, message }, trigger) => {
-    const ticket = await trigger.context.doc().collection('tickets').by(ticketId).get<StoredTicket>();
-    if (!ticket) return trigger.notFound(`Ticket ${ticketId} not found`);
+handler('chat')
+    .input(ChatMessage)
+    .output(ChatAnswer)
+    .changes()
+    .errors({ NOT_FOUND: 404 })
+    .do(async ({ ticketId, message }, { context, fail }) => {
+        const ticket = await context.doc().collection('tickets').by(ticketId).get<StoredTicket>();
+        if (!ticket) return fail('NOT_FOUND', `Ticket ${ticketId} not found`);
 
-    // highlight-start
-    const history = await chatOf(trigger.context, ticketId);
-    const answer = await assistant(trigger.context, ticket, history).question(message).answer();
-    await remember(trigger.context, ticketId, message, answer.text ?? '');
-    // highlight-end
-    await trigger.ok({ answer: answer.text ?? '' });
-})
+        // highlight-start
+        const history = await chatOf(context, ticketId);
+        const answer = await assistant(context, ticket, history).question(message).answer();
+        await remember(context, ticketId, message, answer.text ?? '');
+        // highlight-end
+        return { answer: answer.text ?? '' };
+    })
 ```
 
 - **The history** (Ada's messages and the assistant's answers) goes in `messages(...)`. The model sees it as the conversation so far.
@@ -113,9 +118,13 @@ Because the chat is our own data, the agents can read it next to the ticket, wit
 ```ts title="services.ts"
 const Message = t.object({ role: t.string(), content: t.string() });
 
-handler('transcript', t.object({ ticketId: t.string() }), t.array(Message), async ({ ticketId }, trigger) => {
-    await trigger.ok(await chatOf(trigger.context, ticketId));
-})
+handler('transcript')
+    .input(t.object({ ticketId: t.string() }))
+    .output(t.array(Message))
+    .changes()
+    .do(async ({ ticketId }, { context }) => {
+        return await chatOf(context, ticketId);
+    })
 ```
 
 `docs` is `memory` in this step: fine for a demo, gone on restart. [Chapter 25](./going-live.md) moves it to a database, without touching this code.

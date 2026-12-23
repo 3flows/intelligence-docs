@@ -304,4 +304,4 @@ test('the same agent has run routes and a card over HTTP', async () => { /* … 
 
 A second server and a third are two more ways in. Who can reach port 3004, and who 3003? The assistant reads any ticket whose id is in the state: the console must only send ids the colleague may see, and for stricter rules the tools check it themselves. And `state` comes from a browser. It's data for the model, but the model acts on it: treat it like any other input from outside.
 
-[Sample: step 36](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/36-a-console) · Next: [Many at once](./many-at-once.md)
+[Sample: step 36](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/36-a-console) · Next: [Many at once](./many-at-once.md)

@@ -80,22 +80,27 @@ ais:
 The chat screens first. When the assistant may not answer, the customer gets a fixed text, written by us, and the ticket gets a person:
 
 ```ts title="services.ts"
-handler('chat', ChatMessage, ChatAnswer, async ({ ticketId, message }, trigger) => {
-    const tickets = trigger.context.doc().collection('tickets');
-    const ticket = await tickets.by(ticketId).get<StoredTicket>();
-    if (!ticket) return trigger.notFound(`Ticket ${ticketId} not found`);
+handler('chat')
+    .input(ChatMessage)
+    .output(ChatAnswer)
+    .changes()
+    .errors({ NOT_FOUND: 404 })
+    .do(async ({ ticketId, message }, { context, fail }) => {
+        const tickets = context.doc().collection('tickets');
+        const ticket = await tickets.by(ticketId).get<StoredTicket>();
+        if (!ticket) return fail('NOT_FOUND', `Ticket ${ticketId} not found`);
 
-    // highlight-start
-    // Before the model: some messages must not reach the assistant at all.
-    const verdict = await screen(trigger.context, message);
-    if (!verdict.allowed) {
-        await tickets.by(ticketId).set({ ...ticket, status: 'needs-human', escalation: verdict.reason });
-        return trigger.ok({ answer: HANDOVER, sources: [] });
-    }
-    // highlight-end
+        // highlight-start
+        // Before the model: some messages must not reach the assistant at all.
+        const verdict = await screen(context, message);
+        if (!verdict.allowed) {
+            await tickets.by(ticketId).set({ ...ticket, status: 'needs-human', escalation: verdict.reason });
+            return { answer: HANDOVER, sources: [] };
+        }
+        // highlight-end
 
-    // … retrieval and the assistant, as before
-})
+        // … retrieval and the assistant, as before
+    })
 ```
 
 The ticket gets a status and a reason:

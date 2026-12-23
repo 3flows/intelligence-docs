@@ -43,7 +43,7 @@ Every peer call is recorded as an `AgentDelegation` in the `IntelligenceAgent` d
 Every agent has a **card**: what it says about itself to others. It has the shape of the A2A agent card.
 
 ```ts
-const card = trigger.context.agent('policy-advisor').card();
+const card = context.agent('policy-advisor').card();
 
 card.name;           // 'Policy Advisor': displayName, or the name
 card.description;
@@ -60,7 +60,7 @@ The card is derived from the agent's configuration. `a2a.card` overrides parts o
 Agents with `a2a.discoverable: true` can be listed and searched:
 
 ```ts
-const agents = trigger.context.agents();
+const agents = context.agents();
 
 agents.cards().list();                            // every discoverable agent, with its card
 agents.cards().includePrivate().list();           // all agents

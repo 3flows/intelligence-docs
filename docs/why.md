@@ -25,7 +25,7 @@ Every one of these is an ordinary feature of an ordinary service. What's differe
 **A fluent API.** Every capability follows the same grammar: *what* you want, *with what* input, then a terminal verb.
 
 ```ts
-const ai = trigger.context.inference();
+const ai = context.inference();
 
 await ai.chat().instructions('You are a support agent.').with(ticket).question('Draft a reply.').answer();
 await ai.choice('department').oneOf(['billing', 'technical']).instructions('Who handles this?').state(ticket.body).decide();
@@ -80,12 +80,12 @@ A reviewer needs to answer these questions in one read. That's what the vocabula
 The fluent API is written for the human who has to understand and approve the feature.
 
 ```ts
-await trigger.context.inference()
+await context.inference()
     .chat()
     .prompt('support.chat', { shop: 'Velo' })
     .messages(recent(history))
     .with(ticket)
-    .tools(ordersOf(ticket, trigger.context))
+    .tools(ordersOf(ticket, context))
     .question(message)
     .answer();
 ```

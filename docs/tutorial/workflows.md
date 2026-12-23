@@ -116,7 +116,7 @@ Workflows are built on the platform's [flows](https://3flows.github.io/platform-
 
 ### Registering and running it
 
-A workflow is registered once, and then run by name through the trigger context, like an agent:
+A workflow is registered once, and then run by name through the call's context, like an agent:
 
 ```ts title="services.ts"
 /** The workflow is registered once, when the service is set up. */
@@ -154,14 +154,18 @@ The queue handler shrinks to one call. And because the workflow has a name, a pe
 ```ts title="services.ts"
 // Intake from the queue: the workflow does the work, the report says how far it got.
 route.mq().queue('ticket-created').do(async (message, trigger) => {
-    const context = trigger.context as IntelligenceTrigger['context'];
+    const context = trigger.context as IntelligenceCall['context'];
     await this.runIntake(context, (message as { id: string }).id);
 });
 
 // Run the intake again, for a ticket whose triage failed. The same workflow, started by a person.
-handler('retryIntake', t.object({ ticketId: t.string() }), IntakeReport, async ({ ticketId }, trigger) => {
-    await trigger.ok(await this.runIntake(trigger.context, ticketId));
-}),
+handler('retryIntake')
+    .input(t.object({ ticketId: t.string() }))
+    .output(IntakeReport)
+    .changes()
+    .do(async ({ ticketId }, { context }) => {
+        return await this.runIntake(context, ticketId);
+    }),
 ```
 
 ## Call, agent, or workflow?

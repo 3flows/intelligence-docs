@@ -127,4 +127,4 @@ Stream when a person reads the text as it's written.
 
 Same history, same prompt, same context as `chat`; only the delivery changes. The route needs the same ownership check as `chat`.
 
-[Sample: step 10](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/10-stream) · Next: [Act](./act.md)
+[Sample: step 10](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/10-stream) · Next: [Act](./act.md)

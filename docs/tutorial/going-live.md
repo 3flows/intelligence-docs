@@ -139,17 +139,22 @@ async function forgetCallsOf(subjectType: string, subjectId: string): Promise<vo
 }
 
 // Retention: when a ticket is closed, what the customer wrote goes: the chat, and what was recorded of the model calls.
-handler('closeTicket', t.object({ ticketId: t.string() }), t.object({ closed: t.boolean() }), async ({ ticketId }, trigger) => {
-    const { doc } = trigger.context;
-    const ticket = await doc().collection('tickets').by(ticketId).get<StoredTicket>();
-    if (!ticket) return trigger.notFound(`Ticket ${ticketId} not found`);
+handler('closeTicket')
+    .input(t.object({ ticketId: t.string() }))
+    .output(t.object({ closed: t.boolean() }))
+    .changes()
+    .errors({ NOT_FOUND: 404 })
+    .do(async ({ ticketId }, { context, fail }) => {
+        const { doc } = context;
+        const ticket = await doc().collection('tickets').by(ticketId).get<StoredTicket>();
+        if (!ticket) return fail('NOT_FOUND', `Ticket ${ticketId} not found`);
 
-    // highlight-start
-    await doc().collection('chats').by(ticketId).remove();
-    await forgetCallsOf('ticket', ticketId);
-    // highlight-end
-    await trigger.ok({ closed: true });
-})
+        // highlight-start
+        await doc().collection('chats').by(ticketId).remove();
+        await forgetCallsOf('ticket', ticketId);
+        // highlight-end
+        return { closed: true };
+    })
 ```
 
 The `subjectType` and `subjectId` from [chapter 24](./see-what-it-did.md) pay off a second time: what was tagged with the ticket can be found, and deleted, with the ticket. Traces in the tracing backend have their own retention; set it there.

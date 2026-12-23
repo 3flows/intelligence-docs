@@ -145,4 +145,4 @@ test('an invented order number is dropped by our rule', async () => {
 
 This is what an AI change should look like in review: small diffs, the numbers before and after, and the regressions named. Ask for the evaluation report with every change to triage policy, the same way you'd ask for tests with every code change.
 
-[Sample: step 17](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/17-improve-with-evidence) · Next: [Judge the answers](./judge-the-answers.md)
+[Sample: step 17](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/17-improve-with-evidence) · Next: [Judge the answers](./judge-the-answers.md)

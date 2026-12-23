@@ -64,7 +64,7 @@ Workflows are built on the platform's [flows](https://3flows.github.io/platform-
 
 ## Registering and running
 
-A workflow is registered once, by a service, and then run by name through the trigger context:
+A workflow is registered once, by a service, and then run by name through the call's context:
 
 ```ts
 @Register()
@@ -76,9 +76,9 @@ export class SupportService extends IntelligenceService {
 ```
 
 ```ts
-const result = await trigger.context.workflow('support.intake').input({ ticketId }).run();
+const result = await context.workflow('support.intake').input({ ticketId }).run();
 
-const report = await trigger.context.workflow('support.intake').input({ ticketId }).report();
+const report = await context.workflow('support.intake').input({ ticketId }).report();
 report.status;                 // 'succeeded' or 'failed'
 report.steps.triage.status;    // 'succeeded', 'failed' or 'skipped'
 report.output;                 // the result, when it succeeded

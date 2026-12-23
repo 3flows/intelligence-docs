@@ -149,4 +149,4 @@ No key, no network, the same result every time. From here on, every chapter ends
 
 The tests read as the feature's contract: *prompt `support.reply` for Velo, ticket as input, draft as reply, errors reported.* When the next change touches the call, one of these tests should change with it. If none does, ask why.
 
-[Sample: step 04](https://github.com/3flows/intelligence-samples/tree/main/support-desk/steps/04-swap-and-test) · Next: [Choose](./choose.md)
+[Sample: step 04](https://github.com/3flows/intelligence-samples/tree/0.9/support-desk/steps/04-swap-and-test) · Next: [Choose](./choose.md)

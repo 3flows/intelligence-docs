@@ -121,12 +121,18 @@ import { Register, t } from '@3flows/platform';
 
 @Register()
 export class SupportService extends IntelligenceService {
-    handlers = () => [
-        handler('draftReply', Ticket, Reply, async (ticket, trigger) => {
-            const { inference } = trigger.context;
-            // …
-        })
-    ];
+    handlers() {
+        return [
+            handler('draftReply')
+                .input(Ticket)
+                .output(Reply)
+                .changes()
+                .do(async (ticket, { context }) => {
+                    const { inference } = context;
+                    // …
+                })
+        ];
+    }
 }
 ```
 
@@ -239,16 +245,19 @@ import { IntelligenceService, tool } from '@3flows/intelligence';
 
 @Register()
 export class OrdersService extends IntelligenceService {
-    handlers = () => [
-        tool('lookupOrder', OrderQuery, Order.nullable(), async ({ number }, trigger) => {
-            await trigger.ok(await findOrder(trigger.context, number));
-        }, {
-            name: 'lookup_order',
-            description: 'Look up an order by number: status, items and shipping date.',
-            readOnly: true,
-            tags: ['orders']
-        })
-    ];
+    handlers() {
+        return [
+            tool('lookupOrder')
+                .describe('Look up an order by number: status, items and shipping date.')
+                .input(OrderQuery)
+                .output(Order.nullable())
+                .reads()
+                .tool({ name: 'lookup_order', tags: ['orders'] })
+                .do(async ({ number }, { context }) => {
+                    return await findOrder(context, number);
+                })
+        ];
+    }
 }
 ```
 

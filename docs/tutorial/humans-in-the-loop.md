@@ -41,7 +41,7 @@ and a rule decides:
 /** Business rule: below this, a person routes the ticket. */
 const ROUTING_CONFIDENCE = 0.6;
 
-const result = await triage(trigger.context, received);
+const result = await triage(context, received);
 // Act only when sure: below the threshold, a person confirms the model's suggestion.
 const status = result.departmentConfidence >= ROUTING_CONFIDENCE ? 'open' : 'needs-routing';
 ```
@@ -50,9 +50,13 @@ const status = result.departmentConfidence >= ROUTING_CONFIDENCE ? 'open' : 'nee
 
 ```ts title="services.ts"
 // Everything a person has to look at: unsure routing, and messages or replies the guardrails stopped.
-handler('generalQueue', t.object({}).optional(), t.array(StoredTicket), async (_input, trigger) => {
-    await trigger.ok(await trigger.context.doc().collection('tickets').find({ status: { $ne: 'open' } }).all<StoredTicket>());
-})
+handler('generalQueue')
+    .input(t.object({}).optional())
+    .output(t.array(StoredTicket))
+    .changes()
+    .do(async (_input, { context }) => {
+        return await context.doc().collection('tickets').find({ status: { $ne: 'open' } }).all<StoredTicket>();
+    })
 ```
 
 With a chat model, `confidence` is the model's own estimate: good for sorting and thresholds, not a calibrated probability. Pick the threshold with the evaluation: run it, and look at the confidence of the cases the model got wrong.
@@ -63,35 +67,44 @@ When an agent routes a ticket differently from the model, that's the most valuab
 
 ```ts title="services.ts"
 // An agent routes a ticket. Where that differs from the model, it's recorded as a correction.
-handler('routeTicket', t.object({ ticketId: t.string(), department: Department }), StoredTicket, async ({ ticketId, department }, trigger) => {
-    const { doc } = trigger.context;
-    const ticket = await doc().collection('tickets').by(ticketId).get<StoredTicket>();
-    if (!ticket) return trigger.notFound(`Ticket ${ticketId} not found`);
+handler('routeTicket')
+    .input(t.object({ ticketId: t.string(), department: Department }))
+    .output(StoredTicket)
+    .changes()
+    .errors({ NOT_FOUND: 404 })
+    .do(async ({ ticketId, department }, { context, fail }) => {
+        const { doc } = context;
+        const ticket = await doc().collection('tickets').by(ticketId).get<StoredTicket>();
+        if (!ticket) return fail('NOT_FOUND', `Ticket ${ticketId} not found`);
 
-    if (department !== ticket.triage.department) {
-        const correction: Correction = {
-            ticketId, subject: ticket.subject, body: ticket.body,
-            suggested: ticket.triage.department, chosen: department, at: new Date().toISOString()
-        };
-        await doc().collection('corrections').by(ticketId).set(correction);
-    }
+        if (department !== ticket.triage.department) {
+            const correction: Correction = {
+                ticketId, subject: ticket.subject, body: ticket.body,
+                suggested: ticket.triage.department, chosen: department, at: new Date().toISOString()
+            };
+            await doc().collection('corrections').by(ticketId).set(correction);
+        }
 
-    const routed: StoredTicket = { ...ticket, status: 'open', escalation: null, triage: { ...ticket.triage, department } };
-    await doc().collection('tickets').by(ticketId).set(routed);
-    await trigger.ok(routed);
-})
+        const routed: StoredTicket = { ...ticket, status: 'open', escalation: null, triage: { ...ticket.triage, department } };
+        await doc().collection('tickets').by(ticketId).set(routed);
+        return routed;
+    })
 ```
 
 And the corrections come out in the format of the evaluation set:
 
 ```ts title="services.ts"
 // Corrections in the format of evals/tickets.json: the evaluation set grows with real cases.
-handler('evaluationCases', t.object({}).optional(), t.object({ cases: t.array(t.any()) }), async (_input, trigger) => {
-    const corrections = await trigger.context.doc().collection('corrections').find({}).all<Correction>();
-    await trigger.ok({
-        cases: corrections.map((c) => ({ id: `correction-${c.ticketId}`, input: { subject: c.subject, body: c.body }, expected: { department: c.chosen } }))
-    });
-})
+handler('evaluationCases')
+    .input(t.object({}).optional())
+    .output(t.object({ cases: t.array(t.any()) }))
+    .changes()
+    .do(async (_input, { context }) => {
+        const corrections = await context.doc().collection('corrections').find({}).all<Correction>();
+        return {
+            cases: corrections.map((c) => ({ id: `correction-${c.ticketId}`, input: { subject: c.subject, body: c.body }, expected: { department: c.chosen } }))
+        };
+    })
 ```
 
 That closes the loop of Parts 5 and 6: **measure → improve → guard → learn from people → measure again.** The set grows with exactly the tickets the desk found hard, which is what keeps [chapter 17](./improve-with-evidence.md) from tuning against a fixed set forever. Review new cases before adding them: an agent's quick re-route isn't always the team's policy.

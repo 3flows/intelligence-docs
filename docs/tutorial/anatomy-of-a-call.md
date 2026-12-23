@@ -54,26 +54,30 @@ export const Ticket = t.object({
     body: t.string()
 });
 
-handler('draftReply', Ticket, t.object({ reply: t.string() }), async (ticket, trigger) => {
-    const { inference } = trigger.context;
+handler('draftReply')
+    .input(Ticket)
+    .output(t.object({ reply: t.string() }))
+    .changes()
+    .do(async (ticket, { context }) => {
+        const { inference } = context;
 
-    const answer = await inference()
-        .chat()
-        // highlight-start
-        // Instructions: policy, the same for every ticket.
-        .instructions(
-            'You draft replies for the support team of Velo, a bike shop.',
-            'Be brief, friendly and concrete. Never promise refunds or delivery dates.'
-        )
-        // Input: the data this call works on.
-        .with(ticket)
-        // Question: the task of this call.
-        .question('Draft a reply to this ticket.')
-        .answer();
-        // highlight-end
+        const answer = await inference()
+            .chat()
+            // highlight-start
+            // Instructions: policy, the same for every ticket.
+            .instructions(
+                'You draft replies for the support team of Velo, a bike shop.',
+                'Be brief, friendly and concrete. Never promise refunds or delivery dates.'
+            )
+            // Input: the data this call works on.
+            .with(ticket)
+            // Question: the task of this call.
+            .question('Draft a reply to this ticket.')
+            .answer();
+            // highlight-end
 
-    await trigger.ok({ reply: answer.text ?? '' });
-})
+        return { reply: answer.text ?? '' };
+    })
 ```
 
 - **Instructions** become the system message: the model gives them more weight than anything a customer writes.

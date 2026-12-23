@@ -38,21 +38,25 @@ export const StoredTicket = Ticket.omit({ attachments: true }).extend({
     escalation: t.string().nullable()
 });
 
-handler('createTicket', Ticket, StoredTicket, async ({ attachments = [], ...ticket }, trigger) => {
-    // … attachments into blobs, as before
-    // Received is what the customer needs to know. Triage follows from the queue.
-    const stored: StoredTicket = { id, ...ticket, attachments: attachments.map((a) => a.name), triage: null, status: 'new', escalation: null };
-    await doc().collection('tickets').by(id).set(stored);
-    // highlight-next-line
-    await trigger.context.mq().queue('ticket-created').send({ id });
-    await trigger.ok(stored);
-})
+handler('createTicket')
+    .input(Ticket)
+    .output(StoredTicket)
+    .changes()
+    .do(async ({ attachments = [], ...ticket }, { context }) => {
+        // … attachments into blobs, as before
+        // Received is what the customer needs to know. Triage follows from the queue.
+        const stored: StoredTicket = { id, ...ticket, attachments: attachments.map((a) => a.name), triage: null, status: 'new', escalation: null };
+        await doc().collection('tickets').by(id).set(stored);
+        // highlight-next-line
+        await context.mq().queue('ticket-created').send({ id });
+        return stored;
+    })
 ```
 
 ```ts title="services.ts"
 // Triage from the queue. A failed model call is a state, not a lost ticket.
 route.mq().queue('ticket-created').do(async (message, trigger) => {
-    const context = trigger.context as IntelligenceTrigger['context'];
+    const context = trigger.context as IntelligenceCall['context'];
     const tickets = context.doc().collection('tickets');
     const ticket = await tickets.by((message as { id: string }).id).get<StoredTicket>();
     if (!ticket) return;

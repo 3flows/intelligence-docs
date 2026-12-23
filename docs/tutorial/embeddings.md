@@ -82,33 +82,43 @@ export function passagesOf(article: Article): Passage[] {
 
 @Register()
 export class HelpCenterService extends IntelligenceService {
-    handlers = () => [
-        handler('importArticles', t.object({ articles: t.array(Article) }), t.object({ passages: t.number() }), async ({ articles }, trigger) => {
-            const passages = articles.flatMap(passagesOf);
-            // highlight-start
-            await trigger.context.vector().index('help-center')
-                .documents(passages.map(({ id, articleId, title, text }) => ({
-                    id,
-                    text: `${title}\n${text}`,
-                    metadata: { articleId, title }
-                })))
-                .embedding(embedder(trigger.context))
-                .put();
-            // highlight-end
-            await trigger.ok({ passages: passages.length });
-        }),
+    handlers() {
+        return [
+            handler('importArticles')
+                .input(t.object({ articles: t.array(Article) }))
+                .output(t.object({ passages: t.number() }))
+                .changes()
+                .do(async ({ articles }, { context }) => {
+                    const passages = articles.flatMap(passagesOf);
+                    // highlight-start
+                    await context.vector().index('help-center')
+                        .documents(passages.map(({ id, articleId, title, text }) => ({
+                            id,
+                            text: `${title}\n${text}`,
+                            metadata: { articleId, title }
+                        })))
+                        .embedding(embedder(context))
+                        .put();
+                    // highlight-end
+                    return { passages: passages.length };
+                }),
 
-        handler('searchArticles', SearchQuery, t.array(Passage), async ({ query, limit = 5 }, trigger) => {
-            // highlight-start
-            const hits = await trigger.context.vector().index('help-center')
-                .query(query)
-                .embedding(embedder(trigger.context))
-                .limit(limit)
-                .find();
-            // highlight-end
-            await trigger.ok(hits.map(toPassage));
-        })
-    ];
+            handler('searchArticles')
+                .input(SearchQuery)
+                .output(t.array(Passage))
+                .reads()
+                .do(async ({ query, limit = 5 }, { context }) => {
+                    // highlight-start
+                    const hits = await context.vector().index('help-center')
+                        .query(query)
+                        .embedding(embedder(context))
+                        .limit(limit)
+                        .find();
+                    // highlight-end
+                    return hits.map(toPassage);
+                })
+        ];
+    }
 }
 ```
 
