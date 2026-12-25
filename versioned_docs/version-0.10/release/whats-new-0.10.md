@@ -4,6 +4,12 @@ title: What's new in 0.10
 
 # What's new in 0.10
 
+## 0.10.1
+
+On `@3flows/platform` 0.10.1, a security fix: a service's `auths` now hold at its root too (a route `GET /` under a
+basepath answered without a token, where `auths` had no `includes`). Pin both at 0.10.1:
+`"@3flows/intelligence": "0.10.1"`, `"@3flows/platform": "0.10.1"`.
+
 0.10 is Intelligence on `@3flows/platform` 0.10, Platform's breaking release: one handler chain for everything a
 service offers, error codes instead of status codes, and **tenants** in every configuration. Pin both, exactly:
 
@@ -22,29 +28,37 @@ Platform's codemod migrates most of an application, Intelligence's tools include
 
 ```ts
 // 0.9.8
-tool('lookupOrder', LookupInput, Order, async ({ number }, trigger) => {
+tool(
+  "lookupOrder",
+  LookupInput,
+  Order,
+  async ({ number }, trigger) => {
     await trigger.ok(await orders(trigger.context).by(number).get());
-}, { description: 'Looks up an order by its number', readOnly: true });
+  },
+  { description: "Looks up an order by its number", readOnly: true },
+);
 
 // 0.10
-tool('lookupOrder')
-    .describe('Looks up an order by its number')
-    .input(LookupInput)
-    .output(Order)
-    .reads()
-    .do(async ({ number }, { context }) => await orders(context).by(number).get());
+tool("lookupOrder")
+  .describe("Looks up an order by its number")
+  .input(LookupInput)
+  .output(Order)
+  .reads()
+  .do(
+    async ({ number }, { context }) => await orders(context).by(number).get(),
+  );
 ```
 
-| 0.9.8 | 0.10 |
-|---|---|
-| `tool(method, input, output, fn, options)` | `tool(method).input(…).output(…).do(fn)` |
-| `description` | `.describe(…)` |
-| `readOnly: true` | `.reads()`; one that changes something: `.changes()` (without a step it counts as changing) |
-| `destructive: true` | `.destroys()` |
-| `retry: 'safe'` | `.idempotent()` |
-| `tags`, `grounded`, `requiresConfirmation`, another `name` | `.tool({ … })` |
-| `IntelligenceTrigger`, `trigger.context` | `IntelligenceCall`, `call.context` |
-| `await trigger.ok(answer)` | `return answer` |
+| 0.9.8                                                      | 0.10                                                                                        |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `tool(method, input, output, fn, options)`                 | `tool(method).input(…).output(…).do(fn)`                                                    |
+| `description`                                              | `.describe(…)`                                                                              |
+| `readOnly: true`                                           | `.reads()`; one that changes something: `.changes()` (without a step it counts as changing) |
+| `destructive: true`                                        | `.destroys()`                                                                               |
+| `retry: 'safe'`                                            | `.idempotent()`                                                                             |
+| `tags`, `grounded`, `requiresConfirmation`, another `name` | `.tool({ … })`                                                                              |
+| `IntelligenceTrigger`, `trigger.context`                   | `IntelligenceCall`, `call.context`                                                          |
+| `await trigger.ok(answer)`                                 | `return answer`                                                                             |
 
 A tool still runs in its turn and, with an effect, once per call. `handler(name)` is the same chain without the tool;
 its call's `context` is Intelligence's (`inference()`, `agent(…)`, `workflow(…)`).
