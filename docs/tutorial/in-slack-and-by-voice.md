@@ -293,6 +293,7 @@ bytes, so a test can read what would have been heard.
 - **Tokens from a vault**, not the environment: `botToken: { $vault: { path: slack-support, key: botToken } }`.
 - **Who may write at all.** `inbound.channels` and `inbound.senders` (`allow: ['*@velo.example']`) limit the channel
   before any model is asked; an event that's refused is kept as ignored, and answered by nobody.
+  In a runtime of many tenants, an entry can be the tenant's setting: `allow: [{ $setting: mail.allowedSenders }]`.
 - **Voice costs, twice.** Transcription and speech are billed per minute and per character. `speech.when: voice` (the
   default) speaks only answers to voice clips; `maxCharacters` caps a long answer.
 - **Other channels.** The same chatbot can have more connector channels: WhatsApp, a phone line, mail. Each adapter
