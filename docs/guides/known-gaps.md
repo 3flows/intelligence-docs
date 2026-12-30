@@ -54,7 +54,6 @@ There's no evaluation API in the library. The samples have a small harness (`_sh
   those).
 - **Redaction is by patterns** (e-mail addresses, IBANs, card numbers, phone numbers, secret-looking tokens): what
   they don't match goes upstream as it is.
-- **No file inputs** through the gateway: pass their text.
 - **Without a recording store**, a data plane's usage outbox is in memory: what wasn't sent is lost at a restart.
 
 ## Local models

@@ -103,6 +103,12 @@ gateways:
 | `controlPlane` | Where the data plane reports: `service`, `path`, `cell`, `policyBundle`, `advertise`, `heartbeat`, `flush` |
 
 Candidates: `upstream` (an `ais[].name`, never a gateway client), `weight`, `priority` (lower first), `region`.
+
+**Files.** A file input (`AIInputs.file(…)`, a chatbot's attachment, a PDF a skill reads) travels within the request
+as a `data:` URL, with its name, type and size, and reaches the upstream as it is: the upstream's provider decides
+whether it takes it (`openai`, `openai-compatible`, `azureai` with `api: responses` take PDFs and images). The server
+the gateway is on must take the request's size (`https[].security.limitJsonBody`: base64 is a third larger than the
+file; 16 kB by default). A recording keeps a file by its name, type, size and SHA-256, never its contents.
 Budgets: `name`, `limit` (in the currency), `per` (`tenant`, `cell`, `principal`, `actor`, `session`, `run`,
 `alias`, `upstream`), `period` (`month`, `day`; UTC), `aliases`, `onExceeded` (`deny`, `downgrade` with
 `downgradeTo`), `shared` (one budget across cells, `per: []` or `[tenant]`).
